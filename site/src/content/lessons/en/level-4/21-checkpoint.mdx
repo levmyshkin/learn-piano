@@ -1,0 +1,74 @@
+---
+title: Level 4 checkpoint
+description: A daily routine for the end of the second year, and the test of everything an intermediate pianist should be able to do.
+level: 4
+order: 21
+---
+
+import ScaleTrainer from '@/components/trainers/scale/ScaleTrainer';
+import ChordTrainer from '@/components/trainers/chords/ChordTrainer';
+import EarTrainer from '@/components/trainers/ear/EarTrainer';
+import SightReadingTrainer from '@/components/trainers/sight-reading/SightReadingTrainer';
+import EvennessTrainer from '@/components/trainers/evenness/EvennessTrainer';
+
+This is the end of Level 4 and of the course's second year. Use this page as your **daily routine** for the last weeks
+and as the **test** of an intermediate pianist. Take your time — a solid Level 4 means you can learn almost any
+intermediate piece on your own.
+
+## Daily routine (60 minutes)
+
+| Minutes | Activity |
+|---------|----------|
+| 10 | **Technique**: a major and a harmonic minor scale, 3 octaves hands together; an arpeggio; octaves or contrary motion |
+| 5 | **Sight-reading**: two trainer melodies and a page of easy music |
+| 35 | **Program**: the invention, the sonatina movement and the Romantic piece — one in detail, the others played through |
+| 5 | **Musicianship**: a progression by ear, a song by ear, or jazz voicings |
+| 5 | **Your own music**: improvise or work on your composition |
+
+## Test 1 — Technique
+
+Goal: all major and harmonic minor scales, **3 octaves, hands together, ♩ = 63+ in eighths**; arpeggios over 3 octaves;
+sixteenths even at 60.
+
+<ScaleTrainer client:visible lang="en" picker scale="B" kind="major" octaves={3} />
+
+<EvennessTrainer client:visible lang="en" bpm={63} perBeat={4} count={32} />
+
+## Test 2 — Harmony
+
+Goal: build and name seventh, ninth and thirteenth chords, secondary dominants and jazz voicings within a few seconds.
+
+<ChordTrainer client:visible lang="en" chords={['D7', 'E7', 'A7', 'Cmaj9', 'Dm9', 'G13', 'Cadd9', 'G7sus4', 'Bm7b5', 'Fmaj7']} modes={['identify', 'build']} />
+
+## Test 3 — Ear
+
+Goal: 10 in a row — chord progressions, bass lines and 8-note melodic dictation.
+
+<EarTrainer client:visible lang="en" modes={['progression', 'bass']} />
+
+<EarTrainer client:visible lang="en" modes={['echo']} echoLength={8} dictation />
+
+## Test 4 — Sight-reading
+
+Goal: five new melodies in a row with no more than one wrong note each, without looking at your hands — then a Level-2
+piece read fluently at a slow tempo.
+
+<SightReadingTrainer client:visible lang="en" keys={['C', 'G', 'F', 'D', 'Bb']} />
+
+## Test 5 — Playing
+
+- [ ] **A two-part invention** played cleanly with independent voices
+- [ ] **A full sonatina movement** in sonata form, from memory
+- [ ] **A Romantic or Impressionist piece** with voicing, pedal and rubato
+- [ ] **A program of 3–4 pieces** from different styles, played from memory for someone (or recorded)
+- [ ] **A song by ear** with melody and chords, and a **ii–V–I** with jazz voicings
+- [ ] **Your own piece** of 16–32 bars, written down and recorded
+
+## When everything is ticked
+
+Congratulations — you're an **intermediate pianist**. You can read in every key, play polyphony and sonatas, voice a
+melody, use the pedal with taste, understand harmony and form, play by ear, comp jazz chords and write your own music.
+
+From here the path is wider than a single course: Bach's *Sinfonias* and easier preludes and fugues, the easier Beethoven
+sonatas, Chopin's waltzes and nocturnes, Schumann's *Kinderszenen*, Debussy's *Children's Corner*, jazz standards and your
+own arrangements. Keep the daily routine — technique, reading, repertoire, musicianship — and keep playing for people.

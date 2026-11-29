@@ -15,6 +15,7 @@ import KeySignatureTrainer from './key-signatures/KeySignatureTrainer';
 import EvennessTrainer from './evenness/EvennessTrainer';
 import TransposeTrainer from './transpose/TransposeTrainer';
 import RhythmDictationTrainer from './rhythm-dictation/RhythmDictationTrainer';
+import SightReadingTrainer from './sight-reading/SightReadingTrainer';
 import Metronome from '@/components/piano/Metronome';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -33,6 +34,7 @@ const COMPONENTS: Record<string, ComponentType<any>> = {
   evenness: EvennessTrainer,
   transpose: TransposeTrainer,
   'rhythm-dictation': RhythmDictationTrainer,
+  'sight-reading': SightReadingTrainer,
   metronome: Metronome,
 };
 

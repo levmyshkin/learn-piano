@@ -1,0 +1,66 @@
+---
+title: Composing a short piece
+description: Write your own 16–32-bar piano piece in ABA form — motif, phrases, question and answer, harmony, a contrasting middle and the return — with a worked example.
+level: 4
+order: 18
+---
+
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+
+Composing pulls together everything you've learned — keys, phrases, cadences, chords, form, texture. A short piece in
+**ABA form** (16–32 bars) is the perfect first project: clear, achievable in a few weeks, and you'll understand the music
+you play far better afterwards. Nobody expects a masterpiece; the goal is a **finished** piece you can play and record.
+
+## Step by step
+
+1. **Decide the frame**: key (C, G or A minor are good), time signature, tempo and **mood** (a song? a march? a
+   lullaby?). Give it a working title.
+2. **Invent a motif** — 2 bars, 4–8 notes, with a recognisable rhythm. Sing it, play it, change it until you like it.
+3. **Build a phrase** (4 bars) from the motif: repeat it, repeat it a step higher (**sequence**), or vary its ending.
+4. **Question and answer**: phrase 1 ends **open** (half cadence on V), phrase 2 ends **closed** (V – I). Together they
+   form the **A section** (8 bars).
+5. **Choose chords** under the melody: mostly I, IV, V, vi — one or two per bar. Check that the melody's strong-beat
+   notes belong to the chord.
+6. **Write the B section** (4–8 bars) as a **contrast**: a new key (the relative minor or IV), longer or shorter notes,
+   a different register or texture. End it on the **V of the home key**, ready for the return.
+7. **Return**: A again — exactly, or shortened (A′), finishing with a strong final cadence. Add a short **coda** if you
+   like.
+8. **Accompaniment**: pick one left-hand pattern for A (block chords, broken chords, ballad pattern) and a different one
+   for B.
+9. **Write it down**: on manuscript paper or in a free notation program such as **MuseScore**. Add title, tempo, dynamics,
+   pedal and fingering.
+10. **Play, record, revise**: listen after a day. Fix the bars that don't feel right — composers revise a lot.
+
+## Worked example: a 16-bar ABA piece
+
+Written for this lesson. The left-hand chords are played automatically from the chord symbols.
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" tempo={92} accompany title="Little Song in C (ABA, 16 bars)"
+  notes="!mf [C] C5 E5 G5 E5 | [F] F5 A5 G5 F5 | [C] E5 G5 E5 C5 | [G] D5:4 | [C] C5 E5 G5 E5 | [F] F5 A5 G5 F5 | [G7] D5 F5 E5 D5 | [C] C5:4 | !p [Am] A4:2 C5:2 | [Dm] D5:2 F5:2 | [E7] E5:2 D5 B4 | [G7] B4:2 D5:2 | !mf [C] C5 E5 G5 E5 | [F] F5 A5 G5 F5 | [G7] D5 F5 E5 D5 | {fermata}[C] C5:4"
+/>
+
+| Bars | Section | What happens |
+|------|---------|--------------|
+| 1–4 | **A**, phrase 1 (question) | motif C–E–G–E, answered a step higher; ends on **D over G** — half cadence |
+| 5–8 | **A**, phrase 2 (answer) | same start, new ending over G7 → **C**: full cadence |
+| 9–12 | **B** | **A minor**, softer (*p*), half notes instead of quarters; Am – Dm – E7, then **G7** leads home |
+| 13–16 | **A′** | the answer phrase returns, *mf*, with a held final C |
+
+Notice how little material there is: one motif, one variation, one contrasting idea. Good short pieces are built from
+**repetition with small changes**.
+
+## Ideas when you're stuck
+
+- Take the **rhythm** of a melody you like and invent new pitches for it.
+- Use a **sequence**: copy the motif one step lower, twice.
+- Start the B section on **vi** (the relative minor) — instant contrast, easy way back.
+- Limit yourself: only five notes (C–G), or only half and quarter notes. Limits make ideas.
+- **Improvise** over the chords (pentatonic, Level 3) and keep the phrases you like.
+
+## Checkpoint
+
+- [ ] I invented a 2-bar motif and built a 4-bar phrase from it
+- [ ] My A section has a question phrase (half cadence) and an answer phrase (full cadence)
+- [ ] My B section contrasts in key, rhythm or texture and leads back to A
+- [ ] I have written down, played and recorded my own 16–32-bar piece

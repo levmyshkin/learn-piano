@@ -264,6 +264,20 @@ export const trainers: TrainerInfo[] = [
     ],
   },
   {
+    id: 'sight-reading',
+    level: 4,
+    title: { en: 'Sight-reading', ru: 'Чтение с листа' },
+    description: {
+      en: 'A new short melody every time — play it straight through without stopping; wrong notes turn red. Accuracy and time at the end.',
+      ru: 'Каждый раз новая короткая мелодия — сыграйте её подряд без остановок; неверные ноты становятся красными. В конце — точность и время.',
+    },
+    instances: [
+      { label: { en: 'Right hand, steps only (C, G, F)', ru: 'Правая рука, только шаги (До, Соль, Фа)' }, props: { stepsOnly: true } },
+      { label: { en: 'Right hand, steps and skips', ru: 'Правая рука, шаги и скачки' }, props: { keys: ['C', 'G', 'F', 'D', 'Bb'] } },
+      { label: { en: 'Left hand, bass clef', ru: 'Левая рука, басовый ключ' }, props: { hand: 'left' } },
+    ],
+  },
+  {
     id: 'metronome',
     level: 1,
     title: { en: 'Metronome', ru: 'Метроном' },

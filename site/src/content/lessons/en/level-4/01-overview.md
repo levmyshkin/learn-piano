@@ -32,11 +32,11 @@ From now on a keyboard with **at least 61 keys** (ideally 88, with a sustain ped
 | 14 | [Ear training: progressions and melodic dictation](/en/lessons/level-4/14-ear-progressions-and-dictation/) | Hearing I–IV–V–vi and ii–V–I, writing down melodies |
 | 15 | [Playing songs by ear](/en/lessons/level-4/15-playing-by-ear/) | Melody and chords without sheet music |
 | 16 | [Jazz piano basics](/en/lessons/level-4/16-jazz-basics/) | Shell voicings, rootless voicings, comping |
-| 17 | Pop and ballad piano *(coming soon)* | Arpeggiated patterns, fills, intros and endings |
-| 18 | Composing a short piece *(coming soon)* | A 16–32-bar piece in ABA form |
-| 19 | Sight-reading *(coming soon)* | Reading new music fluently at a slow tempo |
-| 20 | Level 4 repertoire *(coming soon)* | Clementi, Kuhlau, Bach, Beethoven, Chopin, Mozart, Debussy |
-| 21 | Level 4 checkpoint *(coming soon)* | Daily routine and the end-of-year test |
+| 17 | [Pop and ballad piano](/en/lessons/level-4/17-pop-and-ballad/) | Arpeggiated patterns, fills, intros and endings |
+| 18 | [Composing a short piece](/en/lessons/level-4/18-composing/) | A 16–32-bar piece in ABA form |
+| 19 | [Sight-reading](/en/lessons/level-4/19-sight-reading/) | Reading new music fluently at a slow tempo |
+| 20 | [Level 4 repertoire](/en/lessons/level-4/20-repertoire/) | Clementi, Kuhlau, Bach, Beethoven, Chopin, Mozart, Debussy |
+| 21 | [Level 4 checkpoint](/en/lessons/level-4/21-checkpoint/) | Daily routine and the end-of-year test |
 
 ## How to practise Level 4 (45–60 minutes)
 

@@ -1,0 +1,75 @@
+---
+title: Sight-reading
+description: Playing music you've never seen before at a steady tempo — what to check before you start, how to read ahead and keep going, and a daily routine with a trainer that never repeats.
+level: 4
+order: 19
+---
+
+import SightReadingTrainer from '@/components/trainers/sight-reading/SightReadingTrainer';
+import NoteReadingTrainer from '@/components/trainers/note-reading/NoteReadingTrainer';
+import Metronome from '@/components/piano/Metronome';
+
+**Sight-reading** means playing a piece you've never seen before, at first sight, without stopping. It's a different
+skill from learning a piece: speed of recognition, reading ahead, and the courage to keep going. Good sight-readers
+learn new pieces much faster — and it's the key to playing with other musicians. Like a language, it improves with
+**a little reading every day** of music that is **easier** than your current pieces.
+
+## Before you play: 30 seconds
+
+Look at the music first and check, in this order:
+
+1. **Key signature** — which notes are sharp or flat? Say them: "F sharp".
+2. **Time signature** and the **tempo** marking.
+3. **The first notes** of each hand and the **hand positions**.
+4. **Patterns**: scales, chords, repeated bars, sequences — what's the shape?
+5. **Danger spots**: accidentals, leaps, rhythm you need to count, clef changes.
+6. **Choose a tempo** you can keep to the end — slower than you think.
+
+## While you play: the rules
+
+- **Never stop, never go back.** A wrong note is gone; a stop breaks the music. Keep the beat going.
+- **Rhythm before notes.** If you must leave something out, leave out notes (play only the melody or the bass) — not beats.
+- **Read ahead.** Your eyes should be at least a beat or two ahead of your fingers — the next note, the next bar.
+- **Don't look at your hands.** Keep your eyes on the music; feel the keys (the black-key groups are your landmarks).
+- **Read shapes, not single notes.** Steps, skips, chords, scale passages — recognise the pattern and the first note.
+- **Count** — out loud at first, with a slow metronome.
+
+<Metronome client:visible lang="en" bpm={60} beats={4} />
+
+## Practise: sight-reading trainer
+
+Every melody is new. Look at it for a few seconds, then play it straight through. Keep the keyboard picture **off** if
+you have a MIDI keyboard — that's how you learn not to look at your hands.
+
+Right hand, steps only:
+
+<SightReadingTrainer client:visible lang="en" stepsOnly />
+
+Right hand, steps and skips, more keys:
+
+<SightReadingTrainer client:visible lang="en" keys={['C', 'G', 'F', 'D', 'Bb']} />
+
+Left hand in the bass clef:
+
+<SightReadingTrainer client:visible lang="en" hand="left" />
+
+Fast note recognition helps everything — the grand staff, all notes from G2 to C6:
+
+<NoteReadingTrainer client:visible lang="en" clef="grand" notes="G2 A2 B2 C3 D3 E3 F3 G3 A3 B3 C4 D4 E4 F4 G4 A4 B4 C5 D5 E5 F5 G5 A5 B5 C6" />
+
+## A daily routine (5 minutes)
+
+1. **Two melodies** in the trainer, one hand each.
+2. **One page of real music** at least two levels easier than your current pieces — hymn books, easy collections,
+   method books from earlier levels, duets. Play it once, straight through, then put it away.
+3. Once a week: something with **both hands** (Level 1–2 pieces from this course, which you haven't played for a while).
+
+Materials: easy pieces from IMSLP (Czerny Op. 599, Gurlitt, Türk, Bartók *Mikrokosmos*), graded sight-reading books,
+hymnals and folk-song books — anything with lots of short pieces.
+
+## Checkpoint
+
+- [ ] I check key, time, first notes and patterns before playing
+- [ ] I play through a new melody without stopping, keeping the beat
+- [ ] Most of my trainer results are correct (one or two mistakes at most) without looking at my hands
+- [ ] I can sight-read a Level-2 piece fluently at a slow tempo
