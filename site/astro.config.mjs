@@ -18,7 +18,6 @@ export default defineConfig({
   integrations: [react(), mdx(), baseLinks({ base: base === '/' ? '' : base })],
   // Languages are routed by the site itself, not by Astro's `i18n` option: English (the default, src/i18n/config.ts)
   // at /lessons/…, other languages with a prefix: /ru/lessons/… (src/pages/[...lang]/ and localizePath()).
-  // Astro's i18n middleware would also blank the redirect pages for the old /en/… addresses (src/pages/en/).
   vite: {
     // Tone.js is imported lazily (on the first click); pre-bundle it so the dev server serves it right away.
     optimizeDeps: { include: ['tone', 'vexflow/bravura'] },

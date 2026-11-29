@@ -66,23 +66,65 @@ Update Node first (https://nodejs.org), then run `npx @astrojs/upgrade`.
 
 ## Publishing (GitHub Pages)
 
-The site is published automatically by GitHub Actions (`.github/workflows/deploy.yml`):
-every push to the `main` branch builds `site/` and deploys it to GitHub Pages at
-`https://<github-user>.github.io/<repository>/`. You can also start it by hand under **Actions → Deploy to GitHub Pages →
-Run workflow**.
+The live site is **https://levmyshkin.github.io/learn-piano/** (repository: https://github.com/levmyshkin/learn-piano).
+It is built and published by the GitHub Actions workflow `.github/workflows/deploy.yml`, which runs **only when you
+start it** — pushing to `main` uploads the code but does not change the live site.
 
-The workflow sets `SITE_URL` and `BASE_PATH` from the repository's owner and name, so the site works from that
-sub-folder. Locally the site stays at `/`. To try a sub-folder build on your computer:
+### 1. Build and check the site on your computer
 
 ```sh
 cd site
-SITE_URL=https://user.github.io BASE_PATH=/learn-piano npx astro build && npx astro preview
+npm run verify      # type check, music lint, build, link check — must end with "All checks passed"
+npm run build       # builds the site into site/dist/
+npm run preview     # serves site/dist/ at http://localhost:4321
 ```
 
-(In Git Bash on Windows, put `MSYS_NO_PATHCONV=1` in front, or Git Bash turns `/learn-piano` into a Windows path.)
+To build exactly as GitHub Pages does (in the `/learn-piano/` sub-folder, with ads), set the same variables as the
+workflow. PowerShell:
 
-Links in lessons are written as `/lessons/…` (English) or `/ru/lessons/…`; a small build step (`site/plugins/base-links.mjs`) adds the base path,
-and components build links with `localizePath()` / `withBase()` from `site/src/i18n/utils.ts`.
+```powershell
+cd site
+$env:SITE_URL = "https://levmyshkin.github.io"; $env:BASE_PATH = "/learn-piano"; $env:PUBLIC_ADSENSE_CLIENT = "ca-pub-1015104863221116"
+npx astro build
+npx astro preview          # open http://localhost:4321/learn-piano/
+Remove-Item Env:SITE_URL, Env:BASE_PATH, Env:PUBLIC_ADSENSE_CLIENT   # back to normal local builds
+```
+
+Git Bash (`MSYS_NO_PATHCONV=1` stops Git Bash from turning `/learn-piano` into a Windows path):
+
+```sh
+cd site
+MSYS_NO_PATHCONV=1 SITE_URL=https://levmyshkin.github.io BASE_PATH=/learn-piano npx astro build && npx astro preview
+```
+
+### 2. Upload the code
+
+```sh
+git add -A
+git commit -m "Describe the change"
+git push
+```
+
+### 3. Deploy to GitHub Pages
+
+With the [GitHub CLI](https://cli.github.com/) (`gh`; if it isn't on PATH, use `"C:\Program Files\GitHub CLI\gh.exe"`):
+
+```sh
+gh workflow run deploy.yml -R levmyshkin/learn-piano     # start the build and deployment of the main branch
+gh run watch -R levmyshkin/learn-piano                   # follow it; about a minute
+```
+
+Or on the website: **Actions → Deploy to GitHub Pages → Run workflow**. The workflow runs `npm ci`, the music lint and
+`astro build`, then publishes `site/dist/`. If a step fails, `gh run view --log-failed -R levmyshkin/learn-piano` shows
+why. The first login for `gh` is `gh auth login` (it needs the `workflow` scope: `gh auth refresh -s workflow`).
+
+### How the sub-folder works
+
+The workflow sets `SITE_URL` and `BASE_PATH` from the repository's owner and name, so the site works from
+`https://<owner>.github.io/<repository>/`. Locally the site stays at `/`. English pages have no language prefix
+(`/lessons/…`), Russian ones do (`/ru/lessons/…`). Links in lessons are written as `/lessons/…` or `/ru/lessons/…`;
+a small build step (`site/plugins/base-links.mjs`) adds the base path, and components build links with
+`localizePath()` / `withBase()` from `site/src/i18n/utils.ts`.
 
 ### Ads (Google AdSense)
 

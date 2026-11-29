@@ -41,11 +41,10 @@ src/
 ├── layouts/BaseLayout.astro
 ├── lib/lessons.ts             ← loads lessons per language, with English fallback
 └── pages/
-    ├── [...lang]/             ← every page exists once per language (empty lang = English)
-    │   ├── index.astro, privacy.astro
-    │   ├── lessons/index.astro, [...slug].astro
-    │   └── trainers/index.astro, [id].astro
-    └── en/[...path].astro     ← redirects old /en/… addresses to the English pages
+    └── [...lang]/             ← every page exists once per language (empty lang = English)
+        ├── index.astro, privacy.astro
+        ├── lessons/index.astro, [...slug].astro
+        └── trainers/index.astro, [id].astro
 ```
 
 URLs: English has no language prefix, other languages do — `/lessons/level-0/05-keyboard-geography/` and
