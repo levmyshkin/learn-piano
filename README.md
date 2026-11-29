@@ -2,6 +2,8 @@
 
 A free piano course for adult beginners, from the first notes to intermediate level, and the website for it (English and Russian).
 
+**Live site: <https://levmyshkin.github.io/learn-piano/>**
+
 - [`COURSE.md`](COURSE.md): the course plan (levels, topics, checklists, sources)
 - [`site/`](site/): the website (Astro, Markdown lessons, React trainers, English and Russian).
   Its [README](site/README.md) explains how to add lessons, trainers and translations.
