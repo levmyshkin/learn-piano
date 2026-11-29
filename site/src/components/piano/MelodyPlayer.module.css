@@ -1,7 +1,9 @@
 .player {
-  background: var(--surface);
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
   padding: 14px 16px 16px;
   margin: 16px 0 24px;
 }
@@ -21,9 +23,11 @@
   padding: 6px 16px;
   border-radius: 999px;
   border: none;
-  background: var(--accent);
-  color: var(--bg);
+  background: linear-gradient(135deg, var(--from), var(--to));
+  color: #fff;
+  font-weight: 600;
   cursor: pointer;
+  box-shadow: 0 8px 22px -10px color-mix(in srgb, var(--from) 80%, transparent);
 }
 
 .tempo {
@@ -47,6 +51,7 @@
 
 .bar {
   display: flex;
+  flex-wrap: wrap;
   gap: 4px;
   padding: 0 10px;
   border-left: 2px solid var(--border);
@@ -69,9 +74,15 @@
 }
 
 .current {
-  background: #9cc3ea;
-  border-color: #2f6db0;
+  background: #c9bcff;
+  border-color: var(--from);
   color: #111;
+}
+
+@media (max-width: 480px) {
+  .bar {
+    padding: 0 6px;
+  }
 }
 
 .rest {

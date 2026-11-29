@@ -20,7 +20,7 @@ const lessons = await getLessons(lang);
     t.levels.map((level, i) => {
       const levelLessons = lessons.filter((l) => l.entry.data.level === i);
       return (
-        <section class="card">
+        <section class="card" id={`level-${i}`}>
           <h2>
             {t.lessons.level(i)}. {level.name}
           </h2>

@@ -2,7 +2,9 @@
 import '@/styles/global.css';
 import { languages, langList, type Lang } from '@/i18n/config';
 import { useTranslations } from '@/i18n/ui';
-import { localizePath, switchLangPath, withBase } from '@/i18n/utils';
+import { localizePath, switchLangPath, withBase, WORKOUT_PATH } from '@/i18n/utils';
+import { MIDI_GUIDE_PATH } from '@/components/piano/midi';
+import Logo from '@/components/Logo.astro';
 
 interface Props {
   lang: Lang;
@@ -14,6 +16,8 @@ const { lang, title, description } = Astro.props;
 const t = useTranslations(lang);
 const pageTitle = title ? `${title} — ${t.site.title}` : t.site.title;
 const pathname = Astro.url.pathname;
+// Highlights the current section in the header: '/ru/lessons/…' → 'lessons'.
+const section = /\/(lessons|trainers)(\/|$)/.exec(pathname)?.[1];
 // Google AdSense publisher ID (ca-pub-…). Set only in the GitHub Pages build, so local dev shows no ads.
 const adsClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
 // Google tag container (GTM-…) that sends page views to Google Analytics. Also set only in the GitHub Pages build.
@@ -37,7 +41,10 @@ const googleTag = import.meta.env.PUBLIC_GOOGLE_TAG_ID;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
-    <link rel="icon" href={withBase("/favicon.ico")} />
+    <meta name="theme-color" content="#0b0b1a" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
     <meta name="generator" content={Astro.generator} />
     <title>{pageTitle}</title>
     <meta name="description" content={description ?? t.site.tagline} />
@@ -55,17 +62,25 @@ const googleTag = import.meta.env.PUBLIC_GOOGLE_TAG_ID;
     }
   </head>
   <body>
+    <!-- Soft coloured lights drifting behind the page (same as the front page levmyshkin.github.io) -->
+    <div class="aurora" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
     <header class="site-header">
-      <a class="brand" href={localizePath(lang)}>{t.site.title}</a>
-      <nav>
-        <a href={localizePath(lang, 'lessons')}>{t.nav.lessons}</a>
-        <a href={localizePath(lang, 'trainers')}>{t.nav.trainers}</a>
+      <a class="brand" href={localizePath(lang)}>
+        <Logo />
+        <span class="brand-name">{t.site.title}</span>
+      </a>
+      <nav class="site-nav">
+        <a href={localizePath(lang, 'lessons')} aria-current={section === 'lessons' ? 'page' : undefined}>{t.nav.lessons}</a>
+        <a href={localizePath(lang, 'trainers')} aria-current={section === 'trainers' ? 'page' : undefined}>{t.nav.trainers}</a>
       </nav>
       <nav class="lang-switcher" aria-label={t.nav.language}>
         {
           langList.map((l) => (
             <a href={switchLangPath(pathname, l)} hreflang={l} aria-current={l === lang ? 'true' : undefined}>
-              {languages[l]}
+              <span class="lang-full">{languages[l]}</span>
+              <span class="lang-short">{l.toUpperCase()}</span>
             </a>
           ))
         }
@@ -75,9 +90,39 @@ const googleTag = import.meta.env.PUBLIC_GOOGLE_TAG_ID;
       <slot />
     </main>
     <footer class="site-footer">
-      {t.footer.text} ·{" "}
-      <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">{t.footer.license}</a> ·{" "}
-      <a href={localizePath(lang, 'privacy')}>{t.footer.privacy}</a>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href={localizePath(lang)}>
+            <Logo />
+            <span>{t.site.title}</span>
+          </a>
+          <p>{t.footer.about}</p>
+        </div>
+        <nav aria-labelledby="footer-course">
+          <h2 id="footer-course">{t.footer.course}</h2>
+          <ul>
+            <li><a href={localizePath(lang, 'lessons')}>{t.footer.allLessons}</a></li>
+            <li><a href={localizePath(lang, 'trainers')}>{t.nav.trainers}</a></li>
+            <li><a href={localizePath(lang, WORKOUT_PATH)}>{t.home.dailyWorkout}</a></li>
+            <li><a href={localizePath(lang, MIDI_GUIDE_PATH)}>{t.footer.midiGuide}</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="footer-more">
+          <h2 id="footer-more">{t.footer.moreCourses}</h2>
+          <ul>
+            <li><a href="https://levmyshkin.github.io/">{t.footer.allCourses}</a></li>
+            <li><a href="https://drupalbook.org/drupal/drupal-book">{t.footer.learnDrupal}</a></li>
+            <li><a href="https://github.com/levmyshkin/learn-piano" rel="noopener">{t.footer.sourceCode}</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 <a href="https://github.com/levmyshkin" rel="noopener">{t.footer.author}</a></span>
+        <nav>
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">{t.footer.license}</a>
+          <a href={localizePath(lang, 'privacy')}>{t.footer.privacy}</a>
+        </nav>
+      </div>
     </footer>
   </body>
 </html>

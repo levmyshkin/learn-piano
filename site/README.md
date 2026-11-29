@@ -51,6 +51,21 @@ URLs: English has no language prefix, other languages do — `/lessons/level-0/0
 `/ru/lessons/level-0/05-keyboard-geography/`. Pages get the language with `langFromParams(Astro.params)` and list
 their routes with `langStaticPaths()` / `langParam(lang)`; links are built with `localizePath(lang, 'lessons/…')`.
 
+## Design
+
+The site looks like the front page https://levmyshkin.github.io/ : drifting coloured lights behind the page
+(`.aurora` in `BaseLayout.astro`), glass panels, violet → pink gradients and the Outfit font (Google Fonts). It follows
+the system's dark or light mode.
+
+- All colours are tokens in `src/styles/global.css`: `--bg`, `--surface` (solid panels, SVG fills), `--glass`
+  (see-through cards), `--text`, `--muted`, `--border`, `--accent` (links), `--from` / `--to` (the gradient),
+  `--correct`, `--wrong`, `--radius`, `--radius-lg`, `--shadow`. Components and diagrams use only these tokens, so new
+  ones should too — then they work in both modes.
+- Shared classes: `.card` (glass panel), `.notice` (panel with a gradient edge), `.button` and `.button.secondary`,
+  `.gradient-text`, `.muted`.
+- The logo is `src/components/Logo.astro`; `public/favicon.svg` is the same drawing.
+- The footer links come from `footer` in `src/i18n/ui.ts`.
+
 ## Adding a lesson
 
 1. Create `src/content/lessons/en/level-1/01-reading-the-staff.md` with this front matter:

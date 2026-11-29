@@ -10,37 +10,60 @@ export function getStaticPaths() {
 
 const lang = langFromParams(Astro.params);
 const t = useTranslations(lang);
+
+// Hero keyboard: 8 white keys (C to C) and 5 black keys; C, E, G, C "play" in turn.
+const whiteKeys = Array.from({ length: 8 }, (_, i) => 1 + i * 40);
+const blackKeys = [28, 68, 148, 188, 228];
+const chordDelay: Record<number, number> = { 0: 0, 2: 0.4, 4: 0.8, 7: 1.2 };
 ---
 
 <BaseLayout lang={lang}>
-  <h1>{t.site.title}</h1>
-  <p>{t.site.tagline}</p>
-  <p class="muted">{t.home.intro}</p>
-  <p>
-    <a class="button" href={localizePath(lang, 'lessons')}>{t.home.startLearning}</a>
-    &nbsp;
-    <a href={localizePath(lang, 'trainers')}>{t.home.openTrainers}</a>
-  </p>
+  <section class="hero">
+    <p class="eyebrow">{t.home.eyebrow}</p>
+    <h1 class="gradient-text">{t.site.title}</h1>
+    <p class="lead">{t.site.tagline}. {t.home.intro}</p>
+    <div class="actions">
+      <a class="button" href={localizePath(lang, 'lessons')}>{t.home.startLearning} →</a>
+      <a class="button secondary" href={localizePath(lang, 'trainers')}>{t.home.openTrainers}</a>
+    </div>
+
+    <!-- An octave of keys; C, E, G and the top C light up one after another -->
+    <svg class="hero-keys" viewBox="0 0 320 110" aria-hidden="true">
+      <g>
+        {
+          whiteKeys.map((x, i) => (
+            <rect
+              class:list={['key-white', { plays: chordDelay[i] !== undefined }]}
+              style={chordDelay[i] !== undefined ? `animation-delay: ${chordDelay[i]}s` : undefined}
+              x={x}
+              y="0"
+              width="38"
+              height="108"
+              rx="6"
+              fill="#fff"
+            />
+          ))
+        }
+      </g>
+      <g fill="#17162e">{blackKeys.map((x) => <rect x={x} y="0" width="24" height="64" rx="4" />)}</g>
+    </svg>
+  </section>
+
   <p class="notice">
     ⏱ <a href={localizePath(lang, WORKOUT_PATH)}>{t.home.dailyWorkout}</a>
   </p>
 
   <h2>{t.home.courseMap}</h2>
-  <table>
-    <tbody>
-      {
-        t.levels.map((level, i) => (
-          <tr>
-            <td>{t.lessons.level(i)}</td>
-            <td>
-              <strong>{level.name}</strong>
-              <br />
-              <span class="muted">{level.goal}</span>
-            </td>
-            <td class="muted">{level.time}</td>
-          </tr>
-        ))
-      }
-    </tbody>
-  </table>
+  <div class="levels">
+    {
+      t.levels.map((level, i) => (
+        <a class="level-card" href={`${localizePath(lang, 'lessons')}#level-${i}`}>
+          <span class="badge">{i}</span>
+          <strong>{level.name}</strong>
+          <span class="time">{level.time}</span>
+          <span class="goal">{level.goal}</span>
+        </a>
+      ))
+    }
+  </div>
 </BaseLayout>
