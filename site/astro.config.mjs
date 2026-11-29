@@ -16,6 +16,12 @@ export default defineConfig({
   base,
   // baseLinks: lessons write links as "/lessons/…" or "/ru/lessons/…" — add the base path in front when the site lives in a sub-folder.
   integrations: [react(), mdx(), baseLinks({ base: base === '/' ? '' : base })],
+  build: {
+    // Put the CSS (~10 KB, ~3 KB gzipped) inside each page instead of a separate .css file. GitHub Pages serves every
+    // file with a 10-minute cache (Cache-Control: max-age=600) and doesn't allow custom headers, so a separate
+    // stylesheet is re-downloaded on repeat visits and blocks the first paint ("long cache lifetime" warning).
+    inlineStylesheets: 'always',
+  },
   // Languages are routed by the site itself, not by Astro's `i18n` option: English (the default, src/i18n/config.ts)
   // at /lessons/…, other languages with a prefix: /ru/lessons/… (src/pages/[...lang]/ and localizePath()).
   vite: {
