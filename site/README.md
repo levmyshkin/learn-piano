@@ -205,6 +205,9 @@ import MelodyPlayer from '@/components/piano/MelodyPlayer';
   (early/late in ms) and, with MIDI, its velocity.
 - `TransposeTrainer` (`melodies` in C major, `keys`): play a melody in another key; uses `transposeNotation()` from
   `trainers/scale/scales.ts`, which keeps correct spelling (F♯ in G, B♭ in F).
+- `SightReadingTrainer` (`keys`, `hand`, `bars`, `stepsOnly`): a new random melody every time (built from
+  `buildScale`); play it through without stopping — wrong notes turn red but the melody goes on; the result shows right
+  notes and seconds. Toggles hide the on-screen keyboard and accept any octave.
 - `KeySignatureTrainer` (`keys`, `minor`, `clefs`): name the major key (or relative minor) from a key signature;
   answers by button or by playing the tonic on MIDI, then shows the rule (last sharp + half step, second-to-last flat).
 - `ChordTrainer` (`chords`, `modes`: `build` | `identify` | `inversion`): play, name or invert chords.
