@@ -1,0 +1,103 @@
+---
+// Privacy policy. Required by Google AdSense: it must say that third parties (Google) use cookies to show ads.
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { langStaticPaths, type Lang } from '@/i18n/config';
+
+export function getStaticPaths() {
+  return langStaticPaths();
+}
+
+const lang = Astro.params.lang as Lang;
+
+const text = {
+  en: {
+    title: 'Privacy policy',
+    updated: 'Last updated: 29 November 2026',
+    sections: [
+      {
+        h: 'In short',
+        p: [
+          'Learn Piano is a free course. There are no accounts and no sign-up, and we do not collect your name, e-mail or any other personal data ourselves.',
+        ],
+      },
+      {
+        h: 'What stays in your browser',
+        p: [
+          'The trainers run entirely in your browser. Notes you play on a MIDI keyboard or on the screen are processed on your device and are never sent anywhere.',
+          'A few settings (sound on/off, MIDI options, daily-workout progress) are saved in your browser’s local storage so they are still there next time. You can delete them at any time by clearing this site’s data in your browser.',
+          'Piano sounds are loaded from a public sample library (Tone.js / Salamander piano samples), which, like any web server, sees your IP address when the files are downloaded.',
+        ],
+      },
+      {
+        h: 'Advertising (Google AdSense)',
+        p: [
+          'The site shows ads from Google AdSense to cover its costs. Third-party vendors, including Google, use cookies to serve ads based on your previous visits to this and other websites.',
+          'Google’s advertising cookies let Google and its partners show ads based on your visits to this site and/or other sites on the internet. You can opt out of personalised advertising in <a href="https://adssettings.google.com/" target="_blank" rel="noopener">Google Ads Settings</a>, or opt out of some third-party vendors’ cookies at <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">aboutads.info</a>.',
+          'Visitors from the European Economic Area, the UK and Switzerland are asked for consent before personalised ads are shown. More about how Google uses data: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from sites that use its services</a>.',
+        ],
+      },
+      {
+        h: 'Hosting',
+        p: [
+          'The site is hosted on GitHub Pages. GitHub may log technical data such as IP addresses for security; see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub Privacy Statement</a>.',
+        ],
+      },
+      {
+        h: 'Contact',
+        p: ['Questions about this policy can be asked by opening an issue in the site’s GitHub repository.'],
+      },
+    ],
+  },
+  ru: {
+    title: 'Политика конфиденциальности',
+    updated: 'Обновлено: 29 ноября 2026 г.',
+    sections: [
+      {
+        h: 'Коротко',
+        p: [
+          'Learn Piano — бесплатный курс. Здесь нет аккаунтов и регистрации, и мы сами не собираем ваше имя, e-mail или другие персональные данные.',
+        ],
+      },
+      {
+        h: 'Что остаётся в вашем браузере',
+        p: [
+          'Тренажёры работают полностью в браузере. Звуки, которые вы играете на MIDI-клавиатуре или на экране, обрабатываются на вашем устройстве и никуда не отправляются.',
+          'Несколько настроек (звук, параметры MIDI, прогресс ежедневной разминки) сохраняются в локальном хранилище браузера, чтобы они остались в следующий раз. Их можно удалить в любой момент, очистив данные этого сайта в браузере.',
+          'Звуки фортепиано загружаются из публичной библиотеки сэмплов (Tone.js / Salamander), которая, как любой веб-сервер, видит ваш IP-адрес при загрузке файлов.',
+        ],
+      },
+      {
+        h: 'Реклама (Google AdSense)',
+        p: [
+          'На сайте показывается реклама Google AdSense, чтобы покрывать его расходы. Сторонние поставщики, в том числе Google, используют файлы cookie, чтобы показывать рекламу на основе ваших предыдущих посещений этого и других сайтов.',
+          'Рекламные cookie Google позволяют Google и его партнёрам показывать рекламу на основе ваших посещений этого и/или других сайтов в интернете. Отказаться от персонализированной рекламы можно в <a href="https://adssettings.google.com/" target="_blank" rel="noopener">настройках рекламы Google</a>, а от cookie некоторых сторонних поставщиков — на <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">aboutads.info</a>.',
+          'Посетителей из Европейской экономической зоны, Великобритании и Швейцарии спрашивают согласия, прежде чем показывать персонализированную рекламу. Подробнее о том, как Google использует данные: <a href="https://policies.google.com/technologies/partner-sites?hl=ru" target="_blank" rel="noopener">Как Google использует информацию с сайтов, использующих его сервисы</a>.',
+        ],
+      },
+      {
+        h: 'Хостинг',
+        p: [
+          'Сайт размещён на GitHub Pages. GitHub может записывать технические данные, например IP-адреса, в целях безопасности; см. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">заявление GitHub о конфиденциальности</a>.',
+        ],
+      },
+      {
+        h: 'Связь',
+        p: ['Вопросы об этой политике можно задать, открыв issue в GitHub-репозитории сайта.'],
+      },
+    ],
+  },
+}[lang];
+---
+
+<BaseLayout lang={lang} title={text.title}>
+  <h1>{text.title}</h1>
+  <p class="muted">{text.updated}</p>
+  {
+    text.sections.map((s) => (
+      <>
+        <h2>{s.h}</h2>
+        {s.p.map((p) => <p set:html={p} />)}
+      </>
+    ))
+  }
+</BaseLayout>

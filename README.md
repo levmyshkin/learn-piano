@@ -82,6 +82,14 @@ SITE_URL=https://user.github.io BASE_PATH=/learn-piano npx astro build && npx as
 Links in lessons are written as `/en/lessons/…`; a small build step (`site/plugins/base-links.mjs`) adds the base path,
 and components build links with `localizePath()` / `withBase()` from `site/src/i18n/utils.ts`.
 
+### Ads (Google AdSense)
+
+The workflow also sets `PUBLIC_ADSENSE_CLIENT` (the AdSense publisher ID). When it is set, `BaseLayout.astro` adds the
+AdSense script and the `google-adsense-account` meta tag to every page; where ads appear is chosen in AdSense
+(**Ads → Auto ads**). Local builds don't set it, so `npm run dev` shows no ads. `site/public/ads.txt` lists the
+publisher ID — crawlers only read it at the root of a domain, so it takes effect with a custom domain. The privacy
+policy that AdSense requires is `site/src/pages/[lang]/privacy.astro` (linked in the footer).
+
 ## License
 
 - **Lessons and course content** (`COURSE.md`, `site/src/content/`, lesson diagrams): **CC BY-SA 4.0** — see

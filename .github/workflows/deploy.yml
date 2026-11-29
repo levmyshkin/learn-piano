@@ -27,6 +27,8 @@ jobs:
       # The site is served from a sub-folder named after the repository.
       SITE_URL: https://${{ github.repository_owner }}.github.io
       BASE_PATH: /${{ github.event.repository.name }}
+      # Google AdSense publisher ID: adds the AdSense script to every page (left out in local dev).
+      PUBLIC_ADSENSE_CLIENT: ca-pub-1015104863221116
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

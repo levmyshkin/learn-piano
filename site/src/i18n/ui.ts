@@ -48,6 +48,7 @@ const en = {
   footer: {
     text: 'Learn Piano — a free piano course',
     license: 'Lessons: CC BY-SA 4.0 · Code: MIT',
+    privacy: 'Privacy',
   },
 };
 
@@ -97,6 +98,7 @@ const ru: typeof en = {
   footer: {
     text: 'Учимся играть на фортепиано — бесплатный курс',
     license: 'Уроки: CC BY-SA 4.0 · Код: MIT',
+    privacy: 'Конфиденциальность',
   },
 };
 

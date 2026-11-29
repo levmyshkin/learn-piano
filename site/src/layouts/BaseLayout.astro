@@ -14,6 +14,8 @@ const { lang, title, description } = Astro.props;
 const t = useTranslations(lang);
 const pageTitle = title ? `${title} — ${t.site.title}` : t.site.title;
 const pathname = Astro.url.pathname;
+// Google AdSense publisher ID (ca-pub-…). Set only in the GitHub Pages build, so local dev shows no ads.
+const adsClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
 ---
 
 <html lang={lang}>
@@ -26,6 +28,17 @@ const pathname = Astro.url.pathname;
     <title>{pageTitle}</title>
     <meta name="description" content={description ?? t.site.tagline} />
     {langList.map((l) => <link rel="alternate" hreflang={l} href={switchLangPath(pathname, l)} />)}
+    {adsClient && <meta name="google-adsense-account" content={adsClient} />}
+    {
+      adsClient && (
+        <script
+          is:inline
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsClient}`}
+          crossorigin="anonymous"
+        />
+      )
+    }
   </head>
   <body>
     <header class="site-header">
@@ -49,7 +62,8 @@ const pathname = Astro.url.pathname;
     </main>
     <footer class="site-footer">
       {t.footer.text} ·{" "}
-      <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">{t.footer.license}</a>
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">{t.footer.license}</a> ·{" "}
+      <a href={localizePath(lang, 'privacy')}>{t.footer.privacy}</a>
     </footer>
   </body>
 </html>
