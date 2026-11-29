@@ -1,0 +1,167 @@
+---
+title: Hand shape and finger numbers
+description: Curved fingers, finger numbers 1–5, and where to put your hands on the keys.
+level: 0
+order: 4
+---
+
+import Hands from '@/components/piano/Hands';
+import HandShapeDiagram from '@/components/diagrams/HandShapeDiagram.astro';
+import KeyboardDiagram from '@/components/diagrams/KeyboardDiagram.astro';
+import FingerNumbersTrainer from '@/components/trainers/finger-numbers/FingerNumbersTrainer';
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+
+## Finger numbers
+
+Pianists number fingers from **1 to 5**, the same way on both hands:
+**1 = thumb, 2 = index, 3 = middle, 4 = ring, 5 = little finger.**
+
+<Hands lang="en" />
+
+Because the hands are mirror images, the numbers run in opposite directions on the keyboard:
+in the **right hand** they go up from left to right (1 → 5), in the **left hand** from right to left.
+In sheet music, small numbers above or below the notes (**fingering**) tell you which finger to use.
+
+### Knee tapping
+
+Rest both hands on your knees and tap the fingers your teacher (or the trainer below) calls out:
+first the same finger in both hands ("both hands 3"), then different ones ("left 5 + right 2").
+A minute a day for a week, and the numbers become automatic.
+
+## Hand shape
+
+Let your arms hang loosely at your sides. Your hands curve **naturally**: that relaxed curve is the shape
+you want on the keys. Pianists often describe it as **holding a small ball** or an orange.
+
+<HandShapeDiagram lang="en" />
+
+- Play on the **fingertips**, close to the nail (not on the flat pad).
+- The **thumb** plays on the outer corner of its tip, lying slightly on its side.
+- The **wrist** stays level with the knuckles: not dropped below the keys, not raised high.
+- The **nail joint** stays firm. If it bends inwards (collapses), the finger has no strength.
+- Fingers that are not playing **rest lightly** on their keys, without pressing.
+
+## Where to put the hands: C position
+
+The first hand position in most courses is the **C position**. Five fingers cover five white keys, C to G:
+
+- **Right hand:** thumb (1) on Middle C, then 2-3-4-5 on D, E, F, G.
+- **Left hand:** little finger (5) on the C below Middle C, then 4-3-2-1 on D, E, F, G. The thumb ends on G.
+
+<KeyboardDiagram
+  lang="en" from="C3" to="B4" labels="white"
+  highlight={[{ notes: ['C3', 'D3', 'E3', 'F3', 'G3'], color: 'blue' }, { notes: ['C4', 'D4', 'E4', 'F4', 'G4'], color: 'green' }]}
+  fingers={[
+    { note: 'C3', finger: 5 }, { note: 'D3', finger: 4 }, { note: 'E3', finger: 3 }, { note: 'F3', finger: 2 }, { note: 'G3', finger: 1 },
+    { note: 'C4', finger: 1 }, { note: 'D4', finger: 2 }, { note: 'E4', finger: 3 }, { note: 'F4', finger: 4 }, { note: 'G4', finger: 5 },
+  ]}
+  markers={[{ note: 'E3', label: 'Left hand' }, { note: 'E4', label: 'Right hand' }]}
+  caption="C position: left hand (blue) on C3–G3, right hand (green) on C4–G4. Numbers show the fingers."
+/>
+
+## How to press a key
+
+1. Rest the fingertip on the key.
+2. Let the **weight of the arm** drop into the fingertip. The key goes down and the sound starts. No hitting from above.
+3. Keep the key down as long as the note should sound, without squeezing.
+4. **Release** by letting the key lift your finger back up.
+
+**Finger drops:** in C position, play each finger 4 times, slowly: 1-1-1-1, 2-2-2-2 … 5-5-5-5.
+The other fingers rest on their keys. First the right hand, then the left, then both together.
+Listen: every note should be equally loud.
+
+## Black keys: which fingers?
+
+Black keys are shorter and higher than white keys, and they sit further back. That decides which fingers play them best.
+
+| Finger | On black keys |
+|--------|---------------|
+| **2, 3, 4** (index, middle, ring) | **The main black-key fingers.** They are long, so they reach the black keys without moving the hand. |
+| **1** (thumb) | Usually stays on **white keys**. It is short: on a black key it pulls the whole hand forward. In scales the thumb almost never plays a black key. |
+| **5** (little finger) | Mostly **white keys**. It can play a black key when the music needs it (a chord, a position), but it is the weakest finger. |
+
+### The groups of black keys
+
+- **Group of two** (C♯, D♯): right hand **2-3**, left hand **3-2**.
+- **Group of three** (F♯, G♯, A♯): right hand **2-3-4**, left hand **4-3-2**.
+
+<KeyboardDiagram
+  lang="en" from="C3" to="B4"
+  highlight={[{ notes: ['C#', 'D#'], color: 'blue' }, { notes: ['F#', 'G#', 'A#'], color: 'yellow' }]}
+  fingers={[
+    { note: 'C#3', finger: 3 }, { note: 'D#3', finger: 2 }, { note: 'F#3', finger: 4 }, { note: 'G#3', finger: 3 }, { note: 'A#3', finger: 2 },
+    { note: 'C#4', finger: 2 }, { note: 'D#4', finger: 3 }, { note: 'F#4', finger: 2 }, { note: 'G#4', finger: 3 }, { note: 'A#4', finger: 4 },
+  ]}
+  markers={[{ note: 'G3', label: 'Left hand: 3-2, 4-3-2' }, { note: 'G4', label: 'Right hand: 2-3, 2-3-4' }]}
+  caption="Black-key groups: fingers 2-3 for two keys and 2-3-4 for three keys (left hand mirrored)."
+/>
+
+### How to play a black key
+
+- Move the hand **a little forward**, towards the back of the keys. Fingers that play white keys then press them **between** the black keys.
+- Keep the fingers **curved**. On a black key the finger can be a little flatter, but the nail joint stays firm.
+- Press the black key near its **middle**, not at the very front edge, where your finger can slip off.
+- Don't lift the wrist. The arm moves forward, the wrist stays level.
+
+### Five-finger positions with a black key
+
+When a hand position includes a black key, the finger that lands on it is usually **2, 3 or 4**:
+
+- **D position** (D E F♯ G A): F♯ is played by finger **3** in both hands.
+
+<KeyboardDiagram
+  lang="en" from="C3" to="B4" labels="all"
+  highlight={[{ notes: ['F#3', 'F#4'], color: 'yellow' }, { notes: ['D3', 'E3', 'G3', 'A3'], color: 'blue' }, { notes: ['D4', 'E4', 'G4', 'A4'], color: 'green' }]}
+  fingers={[
+    { note: 'D3', finger: 5 }, { note: 'E3', finger: 4 }, { note: 'F#3', finger: 3 }, { note: 'G3', finger: 2 }, { note: 'A3', finger: 1 },
+    { note: 'D4', finger: 1 }, { note: 'E4', finger: 2 }, { note: 'F#4', finger: 3 }, { note: 'G4', finger: 4 }, { note: 'A4', finger: 5 },
+  ]}
+  markers={[{ note: 'F#3', label: 'LH: F♯ = 3' }, { note: 'F#4', label: 'RH: F♯ = 3' }]}
+  caption="D position: left hand 5-4-3-2-1, right hand 1-2-3-4-5. The black key F♯ is under finger 3."
+/>
+
+- **F position** (F G A B♭ C): B♭ is played by right-hand finger **4** and left-hand finger **2**.
+
+<KeyboardDiagram
+  lang="en" from="C3" to="B4" labels="all"
+  highlight={[{ notes: ['A#3', 'A#4'], color: 'yellow' }, { notes: ['F3', 'G3', 'A3', 'C4'], color: 'blue' }, { notes: ['F4', 'G4', 'A4'], color: 'green' }]}
+  fingers={[
+    { note: 'F3', finger: 5 }, { note: 'G3', finger: 4 }, { note: 'A3', finger: 3 }, { note: 'A#3', finger: 2 }, { note: 'C4', finger: 1 },
+    { note: 'F4', finger: 1 }, { note: 'G4', finger: 2 }, { note: 'A4', finger: 3 }, { note: 'A#4', finger: 4 },
+  ]}
+  markers={[{ note: 'A#3', label: 'LH: B♭ = 2' }, { note: 'A#4', label: 'RH: B♭ = 4' }]}
+  caption="F position: left hand 5-4-3-2-1 on F G A B♭ C, right hand 1-2-3-4 on F G A B♭. The black key B♭ is under finger 2 (left) and 4 (right)."
+/>
+
+Some positions put the thumb or little finger on a black key (for example D♭ position). That's allowed:
+just move the whole hand further forward so the short finger can reach.
+
+### Listen and play
+
+First, black-key groups with fingers 2-3-4 and 2-3. Then the D position with F♯ under finger 3:
+
+<MelodyPlayer
+  client:visible lang="en" tempo={80}
+  notes="F#4 G#4 A#4 G#4 | F#4:2 r:2 | C#4 D#4 C#4 D#4 | C#4:2 r:2"
+  fingers="2 3 4 3 2 2 3 2 3 2"
+/>
+
+<MelodyPlayer
+  client:visible lang="en" tempo={80}
+  notes="D4 E4 F#4 G4 | A4 G4 F#4 E4 | D4:2 r:2"
+  fingers="1 2 3 4 5 4 3 2 1"
+/>
+
+## Practise: finger numbers
+
+Use **Quiz** to learn the numbers, then **Call-out** to move your real fingers at the speed of the calls.
+
+<FingerNumbersTrainer client:visible lang="en" />
+
+## Checkpoint
+
+- [ ] I know the number of every finger on both hands without thinking
+- [ ] My fingers are curved and I play on the fingertips
+- [ ] I can put both hands in C position without looking at the diagram
+- [ ] I can play finger drops with a steady, even sound
+- [ ] I play black keys mostly with fingers 2, 3 and 4, moving my hand forward

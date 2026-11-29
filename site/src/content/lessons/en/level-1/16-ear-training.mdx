@@ -1,0 +1,56 @@
+---
+title: Ear training
+description: Higher or lower, steps and skips by ear, singing, and playing back short melodies.
+level: 1
+order: 16
+---
+
+import EarTrainer from '@/components/trainers/ear/EarTrainer';
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+
+Reading tells your fingers *what* to play; your **ear** tells you *whether it sounds right*.
+A trained ear lets you notice mistakes, play melodies you know without music, and enjoy music more.
+A few minutes every day are enough.
+
+## 1. Higher or lower
+
+The first skill: hear the **direction**. Is the second note higher, lower or the same?
+Tip: draw the movement in the air with your hand while you listen.
+
+<EarTrainer client:visible lang="en" modes={['highLow']} />
+
+## 2. Steps and skips by ear
+
+A **step** sounds like the notes are neighbours, a **skip** has a small "jump" in between.
+
+<EarTrainer client:visible lang="en" modes={['interval']} maxInterval={3} />
+
+## 3. Sing it
+
+Singing connects your ear and your playing. Don't worry about how your voice sounds — nobody is listening.
+
+1. Play Middle C and **hum** it. Match the sound.
+2. Play **C D E** slowly and sing "1 – 2 – 3" (or the note names). Then **C E G**: "1 – 3 – 5".
+3. Sing first, then **check** on the keyboard.
+
+<MelodyPlayer client:visible lang="en" clef="treble" tempo={70} title="Sing along: 1 2 3 2 1 and 1 3 5 3 1" notes="C4 D4 E4 D4 C4:2 r:2 C4 E4 G4 E4 C4:2" />
+
+## 4. Echo — play back what you hear
+
+The trainer plays a short melody that starts on the **yellow key**. Play it back, on the screen or your MIDI keyboard.
+Start with 3 notes; when it gets easy, try the 5-note version on the Trainers page.
+
+<EarTrainer client:visible lang="en" modes={['echo']} echoLength={3} />
+
+## 5. Play songs by ear
+
+Pick a song you know well — *Happy Birthday*, *Jingle Bells*, a song from your country.
+Find the first note anywhere, then **guess each next note**: higher or lower? step or skip? Correct yourself by listening.
+It's slow at first, and that's normal: this is exactly how the ear gets trained.
+
+## Checkpoint
+
+- [ ] I hear higher / lower / same almost always correctly
+- [ ] I can tell steps from skips by ear
+- [ ] I can play back 3-note melodies in C position
+- [ ] I can play the first line of a song I know by ear

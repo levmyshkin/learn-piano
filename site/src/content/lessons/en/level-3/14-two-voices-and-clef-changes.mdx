@@ -1,0 +1,135 @@
+---
+title: Two voices and clef changes
+description: Reading and playing two parts in one hand (stems up and down), and music where the clefs change — both hands in the treble or bass clef, and clef changes in the middle of a line.
+level: 3
+order: 14
+---
+
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+import NoteReadingTrainer from '@/components/trainers/note-reading/NoteReadingTrainer';
+
+So far each staff had one part: the right hand on top, the left hand below. Real piano music is more flexible. One
+hand often plays **two voices** at once — a melody and a second line under it — and the hands move to wherever the
+music is, so the **clefs change**.
+
+## Two voices on one staff
+
+When one staff carries two independent parts, they are written with **stems in opposite directions**:
+
+- **Upper voice: stems up** — usually the melody.
+- **Lower voice: stems down** — a second part, often longer notes.
+
+Each voice has its own rhythm and its own rests, so **each voice must add up to a full bar by itself**. Read the
+stems-up notes as one line and the stems-down notes as another.
+
+### Hold one note, move the others
+
+The first skill: **hold a note with one finger while the other fingers move**. Here the thumb holds C (stems down)
+while fingers 3-4-5 play the melody:
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" tempo={70} title="Thumb holds, fingers move"
+  notes="E4 F4 G4 F4 | E4 D4 E4:2"
+  voice2="C4:4 | C4:4"
+  fingers="3 4 5 4 3 2 3"
+/>
+
+The other way round: finger 5 holds G on top, while 1-2-3-4 play a line underneath (the lower voice):
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" tempo={70} title="Finger 5 holds, the lower voice moves"
+  notes="G4:4~ | G4:4"
+  voice2="C4 D4 E4 F4 | E4 D4 C4:2"
+  fingers="5"
+/>
+
+Lower voice fingering: 1 2 3 4 | 3 2 1. Press the held key **once** and keep it down — don't re-strike it with the
+moving notes.
+
+### A melody with a second voice
+
+*Ode to Joy* with an **alto voice** under it — both in the right hand. The alto plays half notes and the melody keeps
+moving; the left hand adds the bass:
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={80} title="Ode to Joy — two voices in the right hand"
+  notes="E4 E4 F4 G4 | G4 F4 E4 D4 | C4 C4 D4 E4 | E4:1.5 D4:0.5 D4:2"
+  voice2="C4:2 C4:2 | C4:2 B3:2 | A3:2 G3:2 | G3:4"
+  fingers="3 3 4 5 5 4 3 2 2 2 4 5 5 4 4"
+  lh="C3:4 | C3:2 G2:2 | A2:2 G2:2 | G2:4"
+  lhFingers="1 1 5 2 5 5"
+/>
+
+Right-hand thumb: C (bars 1–2), then B, A and G — it moves down with the alto while fingers 2–5 play the melody.
+
+How to practise two voices:
+
+1. Play the **upper voice** alone (with the fingering of the two-voice version).
+2. Play the **lower voice** alone, holding each note for its full length.
+3. Together, very slowly. Listen: the held notes must **keep sounding** under the moving ones.
+4. Then **voice** it: the melody (upper voice) a little louder than the alto.
+
+## Both hands in the same clef
+
+The clef tells you **where** the notes are — not which hand plays them. When the left hand plays high, its staff can
+switch to the **treble clef**; when the right hand plays low, its staff can switch to the **bass clef**.
+
+Here both staves use the treble clef — the left hand plays around and above Middle C:
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={80} lhClef="treble" title="Both hands in the treble clef"
+  notes="C5 C5 G5 G5 | A5 A5 G5:2 | F5 F5 E5 E5 | D5 D5 C5:2"
+  fingers="1 1 4 4 5 5 4 3 3 2 2 1 1 1"
+  lh="C4+E4:2 C4+G4:2 | C4+F4:2 C4+E4:2 | B3+D4:2 C4+E4:2 | B3+F4:2 C4+E4:2"
+  lhFingers="5+3 5+1 5+2 5+3 5+3 5+3 5+1 5+3"
+/>
+
+And both in the bass clef — the right hand plays a low melody:
+
+<MelodyPlayer
+  client:visible lang="en" clef="bass" time="4/4" tempo={70} title="Both hands in the bass clef"
+  notes="G3 A3 B3 C4 | D4:2 B3:2 | C4 B3 A3 F#3 | G3:4"
+  fingers="1 2 3 4 5 3 4 3 2 1 2"
+  lh="G2:4 | G2:2 G2:2 | A2:2 D2:2 | G2:4"
+  lhFingers="1 1 1 1 5 1"
+/>
+
+## Clef changes inside a line
+
+A **small clef** in the middle of a staff changes the clef from that point on. It's common for left-hand arpeggios that
+climb high — the music switches to the treble clef to avoid many ledger lines, and back again:
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={60} title="Left hand climbs: bass → treble → bass"
+  notes="r:4 | r:4"
+  lh="C3:0.5 G3:0.5 C4:0.5 {treble} E4:0.5 G4:0.5 C5:0.5 G4:0.5 E4:0.5 | {bass} C4:0.5 G3:0.5 E3:0.5 C3:0.5 G2:0.5 E2:0.5 C2"
+  lhFingers="5 2 1 3 2 1 2 3 1 2 4 1 2 4 5"
+/>
+
+(Here the right hand rests. Left-hand fingering: cross 3 over the thumb going up, and the thumb under going down.)
+
+### Reading tips
+
+1. **Look at the clef at the start of every line** before you read the notes — the clef may have changed on the
+   previous line.
+2. Watch for **small clefs** in the middle of a line.
+3. The **upper staff is usually the right hand** — but when the hands cross or both play high, editors mark
+   *r.h.* / *l.h.* (or *m.d.* / *m.s.* in Italian and French editions).
+4. Middle C is the bridge: C4 is the **first ledger line below** the treble staff and the **first ledger line above** the
+   bass staff. Notes near Middle C can be written in either clef.
+
+## Practise: notes around Middle C in both clefs
+
+The same notes, written in the **bass clef** (high, with ledger lines above) and in the **treble clef** (low, with
+ledger lines below):
+
+<NoteReadingTrainer client:visible lang="en" clef="bass" notes="A3 B3 C4 D4 E4 F4 G4" />
+
+<NoteReadingTrainer client:visible lang="en" clef="treble" notes="F3 G3 A3 B3 C4 D4 E4" />
+
+## Checkpoint
+
+- [ ] I read two voices on one staff (stems up and down), each with its own rhythm
+- [ ] I hold a note with one finger while the others play, without re-striking it
+- [ ] I play *Ode to Joy* with the alto voice in the right hand
+- [ ] I read music where both hands use the same clef, and notice clef changes inside a line

@@ -1,0 +1,76 @@
+---
+title: Level 2 checkpoint
+description: A daily routine for Level 2, and a test of everything you need before moving to Level 3.
+level: 2
+order: 18
+---
+
+import ScaleTrainer from '@/components/trainers/scale/ScaleTrainer';
+import ChordTrainer from '@/components/trainers/chords/ChordTrainer';
+import RhythmTapTrainer from '@/components/trainers/rhythm-tap/RhythmTapTrainer';
+import NoteReadingTrainer from '@/components/trainers/note-reading/NoteReadingTrainer';
+import EarTrainer from '@/components/trainers/ear/EarTrainer';
+
+You've reached the end of Level 2. Use this page as your **daily routine** for the last weeks
+and as the **test** for moving on to Level 3.
+
+## Daily routine (30 minutes)
+
+| Minutes | Activity |
+|---------|----------|
+| 5 | Scales: one key, each hand, slowly and legato (trainer below) |
+| 4 | Chords: I – IV – V7 – I with inversions in the scale's key |
+| 4 | Reading with a key signature, rhythm with eighths and dotted notes |
+| 14 | Pieces: one new, one you know |
+| 3 | Ear: major/minor and cadences |
+
+## Test 1 — Scales
+
+Goal: C, G, D and F major, each hand, **without a mistake**, with the next-key hint **turned off**.
+
+<ScaleTrainer client:visible lang="en" scale="G" hand="right" />
+
+<ScaleTrainer client:visible lang="en" scale="F" hand="right" />
+
+<ScaleTrainer client:visible lang="en" scale="C" hand="left" />
+
+Use the [scale trainer page](/en/trainers/scale/) for the other keys and hands.
+
+## Test 2 — Chords
+
+Goal: build every chord within 3 seconds, and name inversions correctly 10 times in a row.
+
+<ChordTrainer client:visible lang="en" chords={['C', 'F', 'G', 'G7', 'D', 'D7', 'Bb', 'C7', 'Am', 'Dm', 'Em']} modes={['build', 'inversion']} />
+
+## Test 3 — Reading and rhythm
+
+Goal: 20 notes in a row in G major and in F major; every rhythm perfect at 80 BPM.
+
+<NoteReadingTrainer client:visible lang="en" clef="grand" keySig="G" notes="G2 A2 B2 C3 D3 E3 F#3 G3 A3 B3 C4 D4 E4 F#4 G4 A4 B4 C5 D5 E5 F#5 G5" />
+
+<RhythmTapTrainer
+  client:visible lang="en" bpm={80}
+  patterns={[
+    "C4:1.5 C4:0.5 C4 C4:0.5 C4:0.5 | C4:2 C4:2",
+    "r C4:0.5 C4:0.5 C4:1.5 C4:0.5 | C4:4",
+    "C4:0.5 C4 C4:0.5 C4:2 | C4:0.5 C4:0.5 C4 C4:2",
+  ]}
+/>
+
+## Test 4 — Ear
+
+Goal: 10 in a row for major/minor and for cadences.
+
+<EarTrainer client:visible lang="en" modes={['chordQuality', 'cadence']} />
+
+## Test 5 — Playing
+
+- [ ] A piece with a key signature and eighth notes (*Minuet in G* or *Greensleeves*)
+- [ ] A lead sheet accompanied with left-hand chords and the pedal (*Amazing Grace*)
+- [ ] I – V – vi – IV in two different accompaniment patterns
+- [ ] One piece from memory, recorded and listened back to
+
+## When everything is ticked
+
+Well done — you can play scales, chords, accompaniments and real pieces with both hands!
+**[Level 3](/en/lessons/level-3/01-overview/)** brings all major scales, minor keys, seventh chords and your first sonatina.

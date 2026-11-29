@@ -1,0 +1,143 @@
+---
+title: The circle of fifths and all key signatures
+description: How the 15 key signatures are built, how to name any key in seconds, relative minor keys, and the circle of fifths that connects them.
+level: 3
+order: 6
+---
+
+import Staff from '@/components/notation/Staff';
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+import KeyboardDiagram from '@/components/diagrams/KeyboardDiagram.astro';
+import CircleOfFifths from '@/components/diagrams/CircleOfFifths.astro';
+import KeySignatureTrainer from '@/components/trainers/key-signatures/KeySignatureTrainer';
+
+In Level 2 you met three key signatures: G (1♯), D (2♯) and F (1♭). There are **15** in total, and they follow such
+a simple pattern that after this lesson you can name any of them in a few seconds. The pattern is the **circle of
+fifths**.
+
+## Up a fifth: one more sharp
+
+Start on C and go **up a fifth** (7 half steps, five letter names: C D E F **G**). The major scale on G needs **one**
+sharp. Go up another fifth to D: **two** sharps. Then A: three. Each step up a fifth adds one sharp.
+
+<KeyboardDiagram
+  lang="en" from="C3" to="B4" labels="white"
+  highlight={[{ notes: ['C3', 'G3', 'D4', 'A4'], color: 'yellow' }]}
+  arcs={[{ from: 'C3', to: 'G3', label: '5th' }, { from: 'G3', to: 'D4', label: '5th' }, { from: 'D4', to: 'A4', label: '5th' }]}
+  caption="C → G → D → A: each step is a fifth up, and each new key has one more sharp."
+/>
+
+Going the other way — **down a fifth** (C → F → B♭ → E♭…) — adds one **flat** each time.
+
+## The circle
+
+Put all the keys in a ring, a fifth apart, and you get the **circle of fifths**. **Clockwise**: one more sharp.
+**Anticlockwise**: one more flat. At the bottom the two sides meet: those keys can be written either way (B = C♭,
+F♯ = G♭, D♭ = C♯).
+
+<CircleOfFifths
+  lang="en" highlight={['C', 'G', 'D', 'A', 'F', 'Bb', 'Eb']}
+  caption="Outer ring: major keys. Inner ring: their relative minor keys. Edge: the number of sharps or flats. Coloured: the keys of Level 3 reading (up to 3 sharps and 3 flats)."
+/>
+
+## Sharp keys
+
+Sharps are always added in the same order: **F C G D A E B** — "**F**ather **C**harles **G**oes **D**own **A**nd
+**E**nds **B**attle". A key with 3 sharps has the first three: F♯, C♯, G♯.
+
+<Staff client:visible lang="en" clef="treble" keySig="C#" notes="C#5:4" caption="C♯ major: all seven sharps, in order — F C G D A E B." />
+
+**Rule**: the **last sharp** is the 7th note of the scale. Go **a half step up** from it and you have the key.
+
+| Sharps | Last sharp | + half step | Key |
+|--------|------------|-------------|-----|
+| 1 | F♯ | G | **G major** |
+| 2 | C♯ | D | **D major** |
+| 3 | G♯ | A | **A major** |
+| 4 | D♯ | E | **E major** |
+| 5 | A♯ | B | **B major** |
+| 6 | E♯ | F♯ | **F♯ major** |
+| 7 | B♯ | C♯ | **C♯ major** |
+
+## Flat keys
+
+Flats come in the **reverse** order: **B E A D G C F** — "**B**attle **E**nds **A**nd **D**own **G**oes
+**C**harles' **F**ather". The first four spell the word **BEAD**.
+
+<Staff client:visible lang="en" clef="treble" keySig="Cb" notes="Cb5:4" caption="C♭ major: all seven flats — B E A D G C F." />
+
+**Rule**: the **second-to-last flat** is the name of the key. Only **one flat** has no second-to-last — just remember
+it: **1 flat = F major**.
+
+| Flats | Second-to-last flat | Key |
+|-------|---------------------|-----|
+| 1 | — | **F major** |
+| 2 | B♭ | **B♭ major** |
+| 3 | E♭ | **E♭ major** |
+| 4 | A♭ | **A♭ major** |
+| 5 | D♭ | **D♭ major** |
+| 6 | G♭ | **G♭ major** |
+| 7 | C♭ | **C♭ major** |
+
+## Relative minor keys
+
+Every key signature belongs to **two** keys: a major key and its **relative minor**. The relative minor starts on the
+**6th note** of the major scale — or, easier to find, **3 half steps below** the major tonic. C major → A minor,
+G major → E minor, F major → D minor.
+
+<KeyboardDiagram
+  lang="en" from="F3" to="E4" labels="white"
+  highlight={[{ notes: ['C4'], color: 'yellow' }, { notes: ['A3'], color: 'blue' }]}
+  arcs={[{ from: 'A3', to: 'C4', label: '3 half steps' }]}
+  markers={[{ note: 'C4', label: 'C major' }, { note: 'A3', label: 'A minor' }]}
+  caption="C major and A minor share the same key signature (none). The minor tonic is 3 half steps below."
+/>
+
+### Major or minor?
+
+The key signature alone can't tell you. Look for these clues:
+
+1. **The last note** (especially in the bass) is almost always the tonic.
+2. **A raised 7th**: minor pieces often add an accidental a half step below the tonic — G♯ in A minor, D♯ in E minor.
+3. **The first and last chord.**
+
+The same key signature (one sharp), two tunes. The first ends on G — G major. The second has a **D♯** and ends on E —
+E minor:
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" keySig="G" tempo={90} title="In G major"
+  notes="G4 A4 B4 C5 | D5:2 C5 B4 | A4 F#4 G4:2"
+/>
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" keySig="G" tempo={90} title="In E minor"
+  notes="E4 F#4 G4 A4 | B4:2 A4 G4 | F#4 D#4 E4:2"
+/>
+
+## Using the circle
+
+- **Practise keys in circle order**: C, G, D, A, E… then F, B♭, E♭… Each new key changes only **one** note.
+- **Neighbours are related**: the key clockwise from yours is its **V** (dominant), the one anticlockwise its **IV**
+  (subdominant). In C: G is V, F is IV — the primary chords from Level 2 sit right next to each other on the circle.
+- **Chord progressions often move anticlockwise** (E → A → D → G → C): you'll use this in the ii–V–I lesson.
+
+## Practise: name the key
+
+Start with up to 3 sharps and 3 flats, then all keys. Say the rule out loud while you answer.
+
+<KeySignatureTrainer client:visible lang="en" keys={['C', 'G', 'D', 'A', 'F', 'Bb', 'Eb']} />
+
+All 15 major keys:
+
+<KeySignatureTrainer client:visible lang="en" />
+
+Relative minor keys — find the major key first, then go 3 half steps down:
+
+<KeySignatureTrainer client:visible lang="en" minor />
+
+## Checkpoint
+
+- [ ] I can say the order of sharps (F C G D A E B) and flats (B E A D G C F)
+- [ ] I name any major key from its key signature in under 5 seconds
+- [ ] I find the relative minor of any major key
+- [ ] I can tell whether a short piece is in the major key or its relative minor

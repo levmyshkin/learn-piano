@@ -1,0 +1,140 @@
+---
+title: Ornaments
+description: Trill, mordent, upper mordent, turn, appoggiatura and acciaccatura — what the signs mean, how they sound, and how to play them in Baroque and Classical music.
+level: 4
+order: 4
+---
+
+import Staff from '@/components/notation/Staff';
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+
+**Ornaments** are small decorations written as **signs** above a note instead of in full notes. In Baroque music
+(Bach, Handel, Couperin) they are everywhere; in Classical music (Mozart, Haydn, Clementi) they are common too. Bach
+even wrote an ornament table for his son, explaining how to play each sign. Here are the six you'll meet most often —
+each with its sign, its sound, and how it's written out in full.
+
+The players below play the ornaments for you, always using the **notes of the key** (in G major, the note below G is
+F♯).
+
+## Trill (tr)
+
+The **trill** alternates rapidly between the main note and the **note above** it. In Baroque music it **starts on the
+upper note**, on the beat, and ends on the main note.
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" keySig="G" tempo={60} title="Trill on D"
+  notes="B4 C5 {tr}D5:2 | G4:4"
+/>
+
+<Staff
+  client:visible lang="en" clef="treble" time="4/4" keySig="G"
+  notes="B4 C5 E5:0.25 D5:0.25 E5:0.25 D5:0.25 E5:0.25 D5:0.25 E5:0.25 D5:0.25 | G4:4"
+  caption="Written out (simplified): the trill starts on E, the note above D, and alternates."
+/>
+
+## Mordent
+
+The **mordent** (sign with a vertical stroke) is a quick **main – lower – main**: the note "bites" down to its lower
+neighbour and back.
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" keySig="G" tempo={60} title="Mordent on G"
+  notes="{mordent}G4:2 {mordent}A4:2 | {mordent}B4:2 r:2"
+/>
+
+<Staff
+  client:visible lang="en" clef="treble" time="4/4" keySig="G"
+  notes="G4:0.25 F#4:0.25 G4:1.5 A4:0.25 G4:0.25 A4:1.5 | B4:0.25 A4:0.25 B4:1.5 r:2"
+  caption="Written out: main – lower – main, the last note held. (F♯ is the note below G in G major.)"
+/>
+
+## Upper mordent (short trill)
+
+Without the stroke, the sign means the opposite direction: **main – upper – main**. In Baroque music it's a short
+trill; Classical composers use it as a quick flick to the upper note.
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" keySig="G" tempo={60} title="Upper mordent on B"
+  notes="G4 {prall}B4 D5 {prall}B4 | G4:4"
+/>
+
+## Turn
+
+The **turn** (sign like a sideways S) circles around the main note: **upper – main – lower – main**.
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" keySig="G" tempo={60} title="Turn on D"
+  notes="B4 {turn}D5:2 C5 | B4:4"
+/>
+
+<Staff
+  client:visible lang="en" clef="treble" time="4/4" keySig="G"
+  notes="B4 E5:0.25 D5:0.25 C5:0.25 D5:0.25~ D5 C5 | B4:4"
+  caption="Written out: E – D – C – D (upper, main, lower, main)."
+/>
+
+## Appoggiatura
+
+An **appoggiatura** is a small grace note **without a slash**. It's played **on the beat** and takes about **half the
+value** of the main note — a dissonance that resolves, like a sigh.
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" keySig="G" tempo={60} title="Appoggiaturas"
+  notes="D5 {appo:C5}B4:2 G4 | {appo:B4}A4:2 {appo:G4}F#4:2"
+/>
+
+<Staff
+  client:visible lang="en" clef="treble" time="4/4" keySig="G"
+  notes="D5 C5 B4 G4 | B4 A4 G4 F#4"
+  caption="Written out: the small note takes the first half of the beat value, the main note the second."
+/>
+
+## Acciaccatura
+
+An **acciaccatura** ("crushed note") is a small grace note **with a slash**. It's played **as quickly as possible**,
+almost together with the main note — a little "crunch" before it.
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" keySig="G" tempo={70} title="Acciaccaturas"
+  notes="{grace:F#4}G4 {grace:A4}B4 {grace:C#5}D5:2 | {grace:F#5}G5:4"
+/>
+
+## Summary
+
+| Ornament | Sound | Starts |
+|----------|-------|--------|
+| **Trill** (tr) | upper – main – upper – main … – main | Baroque: on the upper note; later music: often on the main note |
+| **Mordent** (with stroke) | main – lower – main | on the main note, on the beat |
+| **Upper mordent** (no stroke) | main – upper – main | on the main note, on the beat |
+| **Turn** | upper – main – lower – main | on the upper note |
+| **Appoggiatura** (no slash) | grace note on the beat, half the value, then the main note | on the beat |
+| **Acciaccatura** (slash) | grace note as short as possible | just before / on the beat |
+
+Ornaments always use the notes of the **key** — unless the composer writes an accidental above or below the sign.
+
+## In context: a minuet-style phrase
+
+An 8-bar exercise in the style of a Baroque minuet, with a mordent, an appoggiatura and a final trill:
+
+<MelodyPlayer
+  client:visible lang="en" time="3/4" keySig="G" tempo={100} title="Minuet-style phrase with ornaments (exercise)"
+  notes="D5 B4 G4 | C5 A4 F#4 | G4 {mordent}B4 D5 | {appo:E5}D5:3 | E5 C5 A4 | D5 B4 G4 | C5 A4 {tr}F#4 | G4:3"
+  fingers="5 3 1 5 3 1 2 3 5 5 5 3 1 4 2 1 5 3 2 3"
+  lh="G3:3 | D3:3 | B2:3 | G2:3 | C3:3 | B2:3 | D3:3 | G2:3"
+  lhFingers="1 1 2 5 1 2 1 5"
+/>
+
+## How to practise ornaments
+
+1. Learn the piece **without** the ornaments first, so the rhythm is secure.
+2. Write the ornament out (or say it: "E-D-E-D") and practise it **slowly, in rhythm** — count the small notes.
+3. Use **strong neighbouring fingers** for trills: 2–3 or 3–4 (or 1–3), never a tired combination.
+4. Keep ornaments **light** — they decorate the melody, they shouldn't sound louder than it.
+5. Then speed up. A clean short ornament is better than a messy long one.
+
+## Checkpoint
+
+- [ ] I recognise the signs for trill, mordent, upper mordent and turn
+- [ ] I can tell an appoggiatura (on the beat, half the value) from an acciaccatura (crushed)
+- [ ] I play a Baroque trill starting on the upper note, evenly, with fingers 2–3 or 3–4
+- [ ] I play the minuet-style phrase with all its ornaments

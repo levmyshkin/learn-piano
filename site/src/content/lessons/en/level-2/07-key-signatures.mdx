@@ -1,0 +1,85 @@
+---
+title: Key signatures
+description: Sharps and flats written once at the start of every line — how to read music in G, D and F major.
+level: 2
+order: 7
+---
+
+import Staff from '@/components/notation/Staff';
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+import NoteReadingTrainer from '@/components/trainers/note-reading/NoteReadingTrainer';
+
+A piece in G major would need a ♯ in front of every F. Instead, the sharp is written **once**, right after the clef,
+at the start of **every line**. This is the **key signature**.
+
+## How a key signature works
+
+- It applies to **every note with that letter**, in **every octave**, for the **whole piece**.
+- With one sharp on the F line, **all F's are F♯** — also the F's in the spaces and on ledger lines.
+- A **natural sign** in the music cancels it until the bar line.
+
+<Staff
+  client:visible lang="en" clef="treble" time="4/4" keySig="G" labels
+  notes="G4 F#4 E4 F#4 | G4 A4 B4 C5 | D5 E5 F#5 G5 | F#4 G4 Fn4:2"
+  caption="Key of G: every F is F♯ without its own sign — until the natural sign in the last bar."
+/>
+
+## The three key signatures of Level 2
+
+| Key signature | Key | Changed notes |
+|---------------|-----|---------------|
+| none | **C major** | — |
+| 1 sharp | **G major** | F → F♯ |
+| 2 sharps | **D major** | F → F♯, C → C♯ |
+| 1 flat | **F major** | B → B♭ |
+
+<Staff client:visible lang="en" clef="treble" keySig="G" notes="G4:4" caption="G major: one sharp, on the F line." />
+<Staff client:visible lang="en" clef="treble" keySig="D" notes="D4:4" caption="D major: two sharps, F♯ and C♯." />
+<Staff client:visible lang="en" clef="treble" keySig="F" notes="F4:4" caption="F major: one flat, on the B line." />
+
+Sharps are always added in the same order — **F C G D A E B** — and flats in the reverse order — **B E A D G C F**.
+You'll meet more of them in Level 3.
+
+## Before you play: a 10-second check
+
+1. Look at the key signature: **which notes change?** Say it: "All F's are sharp."
+2. Find those notes in the first lines and imagine the black keys.
+3. Put your hand in position **including** the black key (for example D position: F♯ under finger 3).
+
+## Practise: read in a key
+
+In G major — the staff shows only the key signature, so remember: every F is F♯:
+
+<NoteReadingTrainer client:visible lang="en" clef="treble" keySig="G" notes="D4 E4 F#4 G4 A4 B4 C5 D5 E5 F#5 G5" />
+
+In F major — every B is B♭:
+
+<NoteReadingTrainer client:visible lang="en" clef="treble" keySig="F" notes="C4 D4 E4 F4 G4 A4 Bb4 C5 D5 E5 F5" />
+
+## Pieces with key signatures
+
+*Morning song* from Level 1, now written in **D major**: the F♯ comes from the key signature.
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" tempo={90} keySig="D" labels title="Morning song (D major)"
+  notes="D4 E4 F#4 G4 | A4:2 A4:2 | G4 F#4 E4 G4 | F#4:4 | D4 E4 F#4 G4 | A4:2 F#4:2 | E4 F#4 E4 D4 | D4:4"
+  fingers="1 2 3 4 5 5 4 3 2 4 3 1 2 3 4 5 3 2 3 2 1 1"
+  lh="D3:4 | D3:4 | A2:4 | D3:4 | D3:4 | D3:4 | A2:4 | D3:4"
+  lhFingers="1 1 4 1 1 1 4 1"
+/>
+
+A melody in **F position** (F G A B♭ C) — B♭ is under finger 4:
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="3/4" tempo={100} keySig="F" labels title="Little waltz in F"
+  notes="F4 A4 C5 | Bb4:2 G4 | A4 G4 F4 | G4:3 | F4 A4 C5 | Bb4:2 G4 | A4 G4 G4 | F4:3"
+  fingers="1 3 5 4 2 3 2 1 2 1 3 5 4 2 3 2 2 1"
+  lh="F3:3 | C3:3 | F3:3 | C3:3 | F3:3 | C3:3 | C3:3 | F3:3"
+  lhFingers="1 5 1 5 1 5 5 1"
+/>
+
+## Checkpoint
+
+- [ ] I can say which notes a key signature changes, and that it counts in every octave
+- [ ] I recognise the key signatures of C, G, D and F major
+- [ ] I can read and play a piece in G, D or F major without forgetting the sharps or flats

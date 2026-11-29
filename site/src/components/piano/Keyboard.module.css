@@ -1,0 +1,70 @@
+.keyboard {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 180px;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.key {
+  margin: 0;
+  padding: 0;
+  border: 1px solid #333;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  font: inherit;
+  transition: background-color 0.15s;
+}
+
+.white {
+  height: 100%;
+  background: #fff;
+  border-radius: 0 0 6px 6px;
+  color: #333;
+}
+
+.white:hover {
+  background: #f0f0f0;
+}
+
+.black {
+  position: absolute;
+  overflow: visible;
+  top: 0;
+  height: 62%;
+  z-index: 1;
+  background: #222;
+  border-radius: 0 0 4px 4px;
+  color: #eee;
+}
+
+.black:hover {
+  background: #444;
+}
+
+.label {
+  font-size: 0.7rem;
+  line-height: 1.25;
+  text-align: center;
+  padding-bottom: 6px;
+  pointer-events: none;
+}
+
+.target {
+  background: #ffe08a !important;
+}
+
+.active {
+  background: #9cc3ea !important;
+}
+
+.correct {
+  background: #7ccf9a !important;
+}
+
+.wrong {
+  background: #f08a7e !important;
+}

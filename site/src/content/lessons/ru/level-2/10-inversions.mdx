@@ -1,0 +1,92 @@
+---
+title: Обращения аккордов
+description: Тот же аккорд с другой нижней нотой — и как обращения позволяют руке оставаться на месте.
+level: 2
+order: 10
+---
+
+import Staff from '@/components/notation/Staff';
+import KeyboardDiagram from '@/components/diagrams/KeyboardDiagram.astro';
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+import ChordTrainer from '@/components/trainers/chords/ChordTrainer';
+
+**Обращение** — те же ноты аккорда, но **внизу другая нота**. Это всё тот же аккорд.
+
+## Основной вид, первое и второе обращение
+
+| Название | Нижняя нота | До мажор |
+|----------|-------------|----------|
+| **Основной вид** | основной тон | До – Ми – Соль |
+| **Секстаккорд** (1-е обращение) | терция | Ми – Соль – До |
+| **Квартсекстаккорд** (2-е обращение) | квинта | Соль – До – Ми |
+
+<Staff
+  client:visible lang="ru" clef="treble" labels
+  notes="[C] C4+E4+G4:2 [C/E] E4+G4+C5:2 [C/G] G4+C5+E5:2"
+  caption="До мажор тремя способами: основной вид, секстаккорд (Ми внизу), квартсекстаккорд (Соль внизу)."
+/>
+
+Как получить обращение: перенесите **нижнюю ноту на октаву вверх**. Ещё раз — следующее обращение.
+Как узнать: в обращении всегда есть **кварта** (большой промежуток) — **основной тон — верхняя нота этой кварты**.
+
+<KeyboardDiagram
+  lang="ru" from="C4" to="B5" labels="white"
+  highlight={[{ notes: ['E4', 'G4', 'C5'], color: 'green' }]}
+  arcs={[{ from: 'E4', to: 'G4', label: 'терция' }, { from: 'G4', to: 'C5', label: 'кварта' }]}
+  caption="Секстаккорд Ми–Соль–До: кварта Соль–До, значит основной тон — До."
+/>
+
+## Зачем обращения: плавная смена аккордов
+
+В основном виде I – IV – V7 – I прыгает по всей клавиатуре. С обращениями рука **остаётся на месте**,
+а каждая нота сдвигается на шаг или стоит. Это стандартная схема левой руки в До мажоре:
+
+<KeyboardDiagram
+  lang="ru" from="C3" to="B3" labels="white"
+  highlight={[{ notes: ['C3', 'E3', 'G3'], color: 'green' }]}
+  fingers={[{ note: 'C3', finger: 5 }, { note: 'E3', finger: 3 }, { note: 'G3', finger: 1 }]}
+  caption="I: До – Ми – Соль (5-3-1)"
+/>
+
+<KeyboardDiagram
+  lang="ru" from="C3" to="B3" labels="white"
+  highlight={[{ notes: ['C3', 'F3', 'A3'], color: 'blue' }]}
+  fingers={[{ note: 'C3', finger: 5 }, { note: 'F3', finger: 2 }, { note: 'A3', finger: 1 }]}
+  caption="IV: До – Фа – Ля (Фа мажор, квартсекстаккорд; 5-2-1)"
+/>
+
+<KeyboardDiagram
+  lang="ru" from="A2" to="B3" labels="white"
+  highlight={[{ notes: ['B2', 'F3', 'G3'], color: 'yellow' }]}
+  fingers={[{ note: 'B2', finger: 5 }, { note: 'F3', finger: 2 }, { note: 'G3', finger: 1 }]}
+  caption="V7: Си – Фа – Соль (G7 без Ре; 5-2-1). Мизинец сдвигается с До на Си."
+/>
+
+<MelodyPlayer
+  client:visible lang="ru" time="4/4" tempo={70} title="I – IV – I – V7 – I в обращениях"
+  notes="r:4 | r:4 | r:4 | r:4 | r:4"
+  lh="C3+E3+G3:4 | C3+F3+A3:4 | C3+E3+G3:4 | B2+F3+G3:4 | C3+E3+G3:4"
+  lhFingers="5+3+1 5+2+1 5+3+1 5+2+1 5+3+1"
+/>
+
+Теперь под мелодией. Левая рука играет эти близкие аккорды, правая — «Оду к радости»:
+
+<MelodyPlayer
+  client:visible lang="ru" time="4/4" tempo={80} title="«Ода к радости» с близкими аккордами"
+  notes="E4 E4 F4 G4 | G4 F4 E4 D4 | C4 C4 D4 E4 | E4:1.5 D4:0.5 D4:2 | E4 E4 F4 G4 | G4 F4 E4 D4 | C4 C4 D4 E4 | D4:1.5 C4:0.5 C4:2"
+  fingers="3 3 4 5 5 4 3 2 1 1 2 3 3 2 2 3 3 4 5 5 4 3 2 1 1 2 3 2 1 1"
+  lh="C3+E3+G3:4 | B2+F3+G3:4 | C3+E3+G3:4 | B2+F3+G3:4 | C3+E3+G3:4 | B2+F3+G3:4 | C3+E3+G3:4 | B2+F3+G3:2 C3+E3+G3:2"
+  lhFingers="5+3+1 5+2+1 5+3+1 5+2+1 5+3+1 5+2+1 5+3+1 5+2+1 5+3+1"
+/>
+
+Та же схема работает в любой тональности. В Соль мажоре: Соль–Си–Ре, Соль–До–Ми (IV), Фа♯–До–Ре (V7). В Фа мажоре: Фа–Ля–До, Фа–Си♭–Ре (IV), Ми–Си♭–До (V7).
+
+## Практика: обращения
+
+<ChordTrainer client:visible lang="ru" chords={['C', 'F', 'G', 'Am', 'Dm', 'Em']} modes={['inversion', 'identify']} />
+
+## Контрольная точка
+
+- [ ] Я играю C, F и G в основном виде, секстаккордом и квартсекстаккордом
+- [ ] Я нахожу основной тон в обращённом трезвучии (верхняя нота кварты)
+- [ ] Я играю I – IV – I – V7 – I левой рукой в До, Соль и Фа мажоре, не глядя

@@ -1,0 +1,94 @@
+---
+title: The two-part invention
+description: How Bach's inventions are built — subject, imitation, inversion, sequence, modulation — and a step-by-step plan for learning your first invention.
+level: 4
+order: 8
+---
+
+import Staff from '@/components/notation/Staff';
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+
+In 1723 Bach wrote out fifteen **Two-Part Inventions** (and fifteen three-part *Sinfonias*) as a course for keyboard
+students. His title page says what they're for: to learn to play **two voices cleanly**, to have **good musical ideas**
+("inventions") and to **develop** them, and above all to play in a **singing** (*cantabile*) style. Three centuries later
+they are still the classic step into polyphony. All fifteen are free on
+[IMSLP](https://imslp.org/wiki/Inventions_and_Sinfonias,_BWV_772-801_(Bach,_Johann_Sebastian)).
+
+## The building blocks
+
+An invention grows from **one short idea**. Recognising how it's used makes the piece far easier to learn and remember.
+
+### The subject
+
+The **subject** (or motif) is the idea the whole piece is made from. Invention No. 1 in C major opens with a famous one:
+after a sixteenth rest, seven sixteenths step up and turn back, then the line leaps up:
+
+<Staff
+  client:visible lang="en" clef="treble"
+  notes="r:0.25 C5:0.25 D5:0.25 E5:0.25 F5:0.25 D5:0.25 E5:0.25 C5:0.25 G5:0.5"
+  caption="The shape of the subject of Invention No. 1: C D E F D E C, then a leap to G."
+/>
+
+### Imitation
+
+The second voice **imitates** the subject — usually an octave lower, starting a little later:
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={70} title="Imitation at the octave (illustration)"
+  notes="r:0.25 C5:0.25 D5:0.25 E5:0.25 F5:0.25 D5:0.25 E5:0.25 C5:0.25 G5:0.5 r:1.5 | r:4"
+  fingers="1 2 3 4 2 3 1 5"
+  lh="r:4 | r:0.25 C4:0.25 D4:0.25 E4:0.25 F4:0.25 D4:0.25 E4:0.25 C4:0.25 G3:0.5 r:1.5"
+  lhFingers="4 3 2 1 3 2 4 5"
+/>
+
+In the real invention the voices **overlap**: while the left hand plays the subject, the right hand continues with a new
+line against it — the **countersubject**.
+
+### Inversion
+
+The subject turned **upside down**: every step up becomes a step down. Bach uses inversion in almost every invention.
+
+<Staff
+  client:visible lang="en" clef="treble"
+  notes="r:0.25 C5:0.25 D5:0.25 E5:0.25 F5:0.25 D5:0.25 E5:0.25 C5:0.25 r:0.25 C5:0.25 B4:0.25 A4:0.25 G4:0.25 B4:0.25 A4:0.25 C5:0.25"
+  caption="Original (C D E F D E C) and inversion (C B A G B A C)."
+/>
+
+### Sequence
+
+A **sequence** repeats a fragment starting on a higher or lower step each time — the music climbs or descends in
+patterns. Sequences carry the music from one key to another:
+
+<Staff
+  client:visible lang="en" clef="treble"
+  notes="A5:0.25 F5:0.25 G5:0.25 E5:0.25 G5:0.25 E5:0.25 F5:0.25 D5:0.25 F5:0.25 D5:0.25 E5:0.25 C5:0.25 E5:0.25 C5:0.25 D5:0.25 B4:0.25"
+  caption="A descending sequence: the same four-note fragment, one step lower each time."
+/>
+
+### Modulation and cadences
+
+An invention travels through **related keys** and marks each arrival with a **cadence**. Invention No. 1 goes from
+C major to **G major** (the dominant), then to **A minor** (the relative minor), and finally home to C. Find these
+cadences first — they divide the piece into sections.
+
+## How to learn an invention
+
+Good first inventions: **No. 1 in C major**, **No. 8 in F major**, **No. 4 in D minor** (and later No. 13 in A minor).
+
+1. **Listen** to two different recordings (one on piano, one on harpsichord is interesting).
+2. **Analyse with colours**: mark every entry of the subject (and its inversions) in the score. Mark the sequences and
+   the cadences, and write the keys at each cadence.
+3. **Fingering**: write it in. Bach on the piano needs careful fingering for legato *without* pedal.
+4. **Each hand alone**, section by section, as a complete melody — with articulation (sixteenths legato, eighths
+   slightly detached).
+5. **Together, very slowly**, one section at a time. Listen to both voices equally; let the subject entries come
+   through.
+6. **Ornaments last**: the small mordents and trills (lesson 4) once everything else is secure.
+7. **Tempo**: raise it gradually. A clear, steady invention at a moderate tempo beats a fast, blurry one.
+
+## Checkpoint
+
+- [ ] I can explain subject, imitation, inversion, sequence and cadence
+- [ ] I have marked all subject entries and cadences in Invention No. 1 (or another invention)
+- [ ] I play each hand of my invention alone as a shaped melody
+- [ ] I play the first section hands together slowly, with clear, independent voices

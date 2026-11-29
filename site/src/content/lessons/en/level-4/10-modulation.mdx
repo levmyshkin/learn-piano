@@ -1,0 +1,107 @@
+---
+title: Modulation and secondary dominants
+description: Borrowed dominants (V of V, V of vi…) that add colour inside a key, and modulation — moving to a new key with a pivot chord.
+level: 4
+order: 10
+---
+
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+import ChordTrainer from '@/components/trainers/chords/ChordTrainer';
+
+So far each piece stayed in its key, with the seven diatonic chords. Real music **borrows** chords from neighbouring
+keys and often **moves** to a new key for a while. Both explain the accidentals you see in the middle of pieces — and
+both are behind much of what makes harmony sound rich.
+
+## Secondary dominants
+
+Every major or minor chord of a key can have **its own dominant**: the dominant seventh chord a fifth above it. In C
+major the dominant of G (V) is **D7** — written **V7/V** ("five of five"). It contains **F♯**, a note from outside C
+major, which pulls strongly up to G.
+
+| Secondary dominant | Chord in C | Resolves to | New note |
+|--------------------|------------|-------------|----------|
+| V7/V | **D7** | G (V) | F♯ |
+| V7/vi | **E7** | Am (vi) | G♯ |
+| V7/ii | **A7** | Dm (ii) | C♯ |
+| V7/IV | **C7** | F (IV) | B♭ |
+
+Spot them by their **accidentals**: an F♯ in a C-major piece very often means "D7 → G".
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={70} title="C – A7 – Dm – G7 – C: A7 is the dominant of Dm"
+  notes="[C] C4+E4+G4:2 [A7] C#4+E4+G4:2 | [Dm] D4+F4+A4:2 [G7] B3+F4+G4:2 | [C] C4+E4+G4:4"
+  fingers="1+3+5 1+2+4 1+3+5 1+4+5 1+3+5"
+  lh="C3:2 A2:2 | D3:2 G2:2 | C3:4"
+  lhFingers="1 3 1 5 1"
+/>
+
+### A chain of dominants
+
+Each dominant can resolve to a chord that is itself a dominant — a chain around the circle of fifths: **E7 – A7 – D7 –
+G7 – C**. This is the sound of ragtime, barbershop and swing. Play only the **3rd and 7th** of each chord: they slide down
+by half steps.
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={80} title="E7 – A7 – D7 – G7 – C (guide tones)"
+  notes="[E7] G#4+D5:2 [A7] G4+C#5:2 | [D7] F#4+C5:2 [G7] F4+B4:2 | [C] E4+C5:4"
+  fingers="1+4 1+4 1+4 1+4 1+5"
+  lh="E3:2 A2:2 | D3:2 G2:2 | C3:4"
+  lhFingers="1 5 1 5 1"
+/>
+
+## Modulation
+
+**Modulation** means moving to a **new key** — not just borrowing one chord, but settling there: new tonic, new key
+feeling, usually confirmed by a **cadence**. Most modulations go to **closely related keys** — keys whose signatures
+differ by at most one sharp or flat:
+
+| From C major to… | Why it's close |
+|------------------|----------------|
+| **G major** (dominant) | one sharp more — the most common modulation in major |
+| **F major** (subdominant) | one flat more |
+| **A minor** (relative minor) | same key signature |
+| E minor, D minor | the relative minors of G and F |
+
+### The pivot chord
+
+The smoothest way to modulate uses a **pivot chord** — a chord that belongs to **both** keys. **Am** is vi in C major
+*and* ii in G major. The music approaches it as vi, then treats it as ii and continues with **D7 (V7 of G) → G**:
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={70} title="From C major to G major via the pivot chord Am"
+  notes="[C] C4+E4+G4:2 [F] C4+F4+A4:2 | [Am] C4+E4+A4:2 [D7] C4+F#4+A4:2 | [G] B3+D4+G4:2 [C] C4+E4+G4:2 | [D7] C4+F#4+A4:2 [G] B3+D4+G4:2"
+  fingers="1+3+5 1+3+5 1+2+5 1+3+5 1+2+5 1+3+5 1+3+5 1+2+5"
+  lh="C3:2 F2:2 | A2:2 D3:2 | G2:2 C3:2 | D3:2 G2:2"
+  lhFingers="1 4 2 1 5 4 1 5"
+/>
+
+| Chord | C | F | Am | D7 | G | C | D7 | G |
+|-------|---|---|----|----|---|---|----|---|
+| in C major | I | IV | vi | — | | | | |
+| in G major | | | **ii** (pivot) | V7 | I | IV | V7 | I |
+
+Other ways to modulate: go **directly** to the new key's V7 (quick and strong), or simply start the next phrase in the
+new key (common in pop songs: the "key change up a step" for the last chorus).
+
+## Finding modulations in a score
+
+1. **New accidentals that keep coming back** (not just once): an F♯ in every bar of a C-major piece → G major.
+2. A **cadence** in the new key (V7 → I).
+3. The **form**: in sonata form the exposition modulates to the dominant; in minor-key pieces the music often moves to
+   the **relative major**; Bach's inventions travel to the dominant and the relative minor.
+
+Mark modulations in your scores with the new key's name — and expect the hand positions and fingerings to change
+with them.
+
+## Practise: secondary dominants
+
+Build the secondary dominants of C major and their resolutions:
+
+<ChordTrainer client:visible lang="en" chords={['D7', 'G', 'E7', 'Am', 'A7', 'Dm', 'C7', 'F', 'B7', 'Em']} modes={['build', 'identify']} />
+
+## Checkpoint
+
+- [ ] I can name V7/V, V7/vi, V7/ii and V7/IV in C, G and F major
+- [ ] I recognise a secondary dominant by its accidental and know where it goes
+- [ ] I play the dominant chain E7–A7–D7–G7–C with smooth guide tones
+- [ ] I can modulate from C to G with a pivot chord and find modulations in my pieces

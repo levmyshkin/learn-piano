@@ -1,0 +1,111 @@
+---
+title: Extended and suspended chords
+description: Sixths, added ninths, 9th, 11th and 13th chords and sus chords — what the symbols mean, which notes to leave out, and how to voice them on the piano.
+level: 4
+order: 11
+---
+
+import Staff from '@/components/notation/Staff';
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+import ChordTrainer from '@/components/trainers/chords/ChordTrainer';
+
+Keep stacking thirds above a seventh chord and you reach the **9th**, **11th** and **13th**. These **extended chords**
+are the colours of jazz, film music and modern pop. **Sus** chords do the opposite: they replace the 3rd, leaving the
+chord open and floating. Reading lead sheets with these symbols is a core intermediate skill.
+
+## Extensions are thirds above the 7th
+
+| Tone | Interval above the root | In C | Same note as… |
+|------|------------------------|------|---------------|
+| 9th | octave + 2nd | D | the 2nd |
+| 11th | octave + 4th | F | the 4th |
+| 13th | octave + 6th | A | the 6th |
+
+## The chord symbols
+
+| Symbol | Notes in C | Sound | Typical use |
+|--------|------------|-------|-------------|
+| **C6** | C E G **A** | sweet, "old-time" | ending chord in swing and pop |
+| **Cadd9** | C E G **D** | open, shimmering (no 7th) | pop and folk guitar-style chords |
+| **Cmaj9** | C E G B **D** | soft, dreamy | jazz ballads, neo-soul |
+| **C9** | C E G B♭ **D** | funky dominant | blues, funk, jazz |
+| **Cm9** | C E♭ G B♭ **D** | smooth minor | jazz, R&B |
+| **C11** | C (E) G B♭ D **F** | open, suspended | gospel, fusion — the 3rd is left out |
+| **C13** | C E B♭ D **A** | bright, full dominant | jazz, big band — the 5th is left out |
+| **Csus2** | C **D** G | open, no 3rd | pop, ambient |
+| **Csus4** | C **F** G | tense, wants to resolve to C | everywhere |
+| **C7sus4** | C F G B♭ | "unresolved dominant" | jazz, gospel, pop |
+
+<Staff
+  client:visible lang="en" clef="treble"
+  notes="[C6] C4+E4+G4+A4:2 [Cadd9] C4+E4+G4+D5:2 [Cmaj9] C4+E4+G4+B4+D5:2 [C9] C4+E4+G4+Bb4+D5:2 [Csus2] C4+D4+G4:2 [Csus4] C4+F4+G4:2"
+  caption="Extended and suspended chords on C, stacked as written."
+/>
+
+**C6 and Am7 contain the same notes** (C E G A): the bass note decides which one you hear. The same happens elsewhere:
+the notes tell you the colour, the **bass** tells you the function.
+
+## Which notes to leave out
+
+Five or six notes are too many for one hand — and they muddy the sound. Pianists leave out, in this order:
+
+1. the **5th** (it adds little colour);
+2. the **root**, if the left hand or a bass player plays it;
+3. the **11th in a major or dominant chord** (it clashes with the 3rd) — except in sus/11 chords, where the 3rd goes.
+
+What must stay: the **3rd and 7th** (the chord's type) and the **extension** that gives the name.
+
+## Voicing on the piano
+
+The standard two-hand layout: **left hand** root (and maybe the 7th), **right hand** the colour notes above.
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={60} title="Spread voicings: Cmaj9 – Dm9 – G13 – Cmaj9"
+  notes="[Cmaj9] E4+G4+B4+D5:4 | [Dm9] F4+A4+C5+E5:4 | [G13] F4+A4+B4+E5:4 | [Cmaj9] E4+G4+B4+D5:4"
+  fingers="1+2+4+5 1+2+3+5 1+2+3+5 1+2+4+5"
+  lh="C3+G3:4 | D3+A3:4 | G2+F3:4 | C3+G3:4"
+  lhFingers="5+1 5+1 5+1 5+1"
+/>
+
+The right hand plays four notes and moves very little — that's the secret of the smooth "jazz piano" sound.
+
+## Colour chords in pop
+
+A very common pop progression gets its shine from add9, slash and seventh chords instead of plain triads:
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={72} title="Cadd9 – G/B – Am7 – Fmaj7"
+  notes="[Cadd9] E4+G4+D5:4 | [G/B] D4+G4+B4:4 | [Am7] E4+G4+C5:4 | [Fmaj7] E4+A4+C5:4"
+  fingers="1+2+5 1+3+5 1+2+4 1+3+5"
+  lh="C3:4 | B2:4 | A2:4 | F2:4"
+  lhFingers="1 2 3 5"
+/>
+
+And the classic **sus4 → major** resolution — tension and release in one hand:
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={70} title="Csus4 → C, G7sus4 → G7 → C"
+  notes="[Csus4] C4+F4+G4:2 [C] C4+E4+G4:2 | [G7sus4] C4+F4+G4:2 [G7] B3+F4+G4:2 | [C] C4+E4+G4:4"
+  fingers="1+4+5 1+3+5 1+4+5 1+4+5 1+3+5"
+  lh="C3:4 | G2:4 | C3:4"
+  lhFingers="1 5 1"
+/>
+
+## Reading the symbols quickly
+
+1. Find the **root** (the letter).
+2. Read the **type**: nothing = major, m = minor, maj7 = major 7th, 7 = minor 7th (dominant).
+3. Add the **extension**: 9, 11 or 13 always includes the 7th (except *add9* and *6*, which have no 7th).
+4. **sus** replaces the 3rd: sus2 → 2nd, sus4 → 4th.
+5. A **slash** gives the bass note: G/B = G chord over B.
+
+## Practise: extended and sus chords
+
+<ChordTrainer client:visible lang="en" chords={['C6', 'Cadd9', 'Cmaj9', 'C9', 'Cm9', 'Csus2', 'Csus4', 'G7sus4', 'Fmaj9', 'Dm9']} modes={['identify', 'build']} />
+
+## Checkpoint
+
+- [ ] I know which notes are the 9th, 11th and 13th above a root
+- [ ] I can read and play C6, Cadd9, Cmaj9, C9, Cm9, C13, Csus2, Csus4 and C7sus4
+- [ ] I know which notes to leave out and why
+- [ ] I play Cmaj9 – Dm9 – G13 – Cmaj9 with smooth spread voicings

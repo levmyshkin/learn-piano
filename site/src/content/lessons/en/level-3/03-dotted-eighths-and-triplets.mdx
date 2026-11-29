@@ -1,0 +1,111 @@
+---
+title: Dotted eighths and triplets
+description: The long–short dotted-eighth rhythm, and triplets — three notes in the time of two.
+level: 3
+order: 3
+---
+
+import Staff from '@/components/notation/Staff';
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+import Metronome from '@/components/piano/Metronome';
+import RhythmTapTrainer from '@/components/trainers/rhythm-tap/RhythmTapTrainer';
+
+Two rhythms that change the **feel** of a beat. The **dotted eighth + sixteenth** makes it skip: long – short. The
+**triplet** divides it into **three** even parts instead of two or four.
+
+## The dotted eighth + sixteenth
+
+A dot adds **half** of the note's value. A dotted eighth = ½ + ¼ = **¾ of a beat**; the sixteenth after it takes the
+last ¼. Together they fill one beat, **unevenly: three parts long, one part short**.
+
+Count it in sixteenths — **"1 (e &) a"** — and play only on **1** and **a**:
+
+<Staff
+  client:visible lang="en" clef="treble" time="4/4" counts
+  notes="C5:0.5 C5:0.5 C5:0.75 C5:0.25 C5:0.5 C5:0.5 C5:0.75 C5:0.25"
+  caption="Even eighths (beats 1 and 3) next to dotted eighth + sixteenth (beats 2 and 4): the second note arrives late."
+/>
+
+The second note belongs to the **next** beat more than to its own — it "leans" into it. Don't let it turn into a lazy
+triplet: the short note is **really short**.
+
+### Hear it: Happy Birthday
+
+The pickup and every "skip" in this tune is a dotted eighth + sixteenth. The melody starts on the "a" of beat 3.
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="3/4" tempo={90} counts title="Happy Birthday (melody)"
+  notes="G4:0.75 G4:0.25 | A4 G4 C5 | B4:2 G4:0.75 G4:0.25 | A4 G4 D5 | C5:2 G4:0.75 G4:0.25 | G5 E5 C5 | B4 A4 F5:0.75 F5:0.25 | E5 C5 D5 | C5:3"
+/>
+
+Fingering tip: put the thumb on the repeated **G4** at the start of each phrase; in the third phrase the hand opens to
+reach the **G5** an octave higher, then walks down.
+
+## Triplets
+
+A **triplet** squeezes **three notes into the time of two**. Three **eighth-note triplets** fill one beat. They are
+written as three beamed eighths with a small **3** above them.
+
+Count **"1-trip-let 2-trip-let"** — three even syllables per click:
+
+<Staff
+  client:visible lang="en" clef="treble" time="4/4" counts
+  notes="C5 C5:0.5 C5:0.5 C5:1/3 C5:1/3 C5:1/3 C5:0.25 C5:0.25 C5:0.25 C5:0.25"
+  caption="One beat split into 1, 2, 3 and 4 equal notes: quarter, eighths, triplet, sixteenths."
+/>
+
+1. Metronome at **60 BPM**.
+2. Say "1-trip-let" on each click, all three syllables the same length.
+3. Alternate one bar of eighths ("1 &") with one bar of triplets ("1 trip let") without stopping.
+
+<Metronome client:visible lang="en" bpm={60} beats={4} />
+
+Two **quarter-note triplets** also exist: three quarters in the time of two (a 3 over three quarter notes). They are
+rarer — you'll meet them in pop ballads and later repertoire.
+
+### Hear it: triplets in Beethoven
+
+The opening of Beethoven's *Moonlight Sonata* (first movement) is triplets from beginning to end. The right hand plays
+**G♯–C♯–E** over and over with fingers **1–2–5**; the left hand holds deep octaves. (Written here in 4/4; the original
+is in cut time, ¢, at the same speed.)
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={54} title="Moonlight Sonata — opening (Beethoven)" keySig="E"
+  notes="G#3:1/3 C#4:1/3 E4:1/3 G#3:1/3 C#4:1/3 E4:1/3 G#3:1/3 C#4:1/3 E4:1/3 G#3:1/3 C#4:1/3 E4:1/3 | G#3:1/3 C#4:1/3 E4:1/3 G#3:1/3 C#4:1/3 E4:1/3 G#3:1/3 C#4:1/3 E4:1/3 G#3:1/3 C#4:1/3 E4:1/3 | A3:1/3 C#4:1/3 E4:1/3 A3:1/3 C#4:1/3 E4:1/3 A3:1/3 Dn4:1/3 F#4:1/3 A3:1/3 Dn4:1/3 F#4:1/3"
+  fingers="1 2 5 1 2 5 1 2 5 1 2 5 1 2 5 1 2 5 1 2 5 1 2 5 1 2 5 1 2 5 1 2 5 1 2 5"
+  lh="C#2+C#3:4 | B1+B2:4 | A1+A2:2 F#1+F#2:2"
+/>
+
+The key signature has four sharps (C♯ minor) — more about that in the [circle of fifths](/en/lessons/level-3/06-circle-of-fifths/)
+lesson. On a 37-key keyboard, play the left hand one octave higher.
+
+## At the piano
+
+1. **Dotted rhythm on a scale**: play C major up and down with every pair as dotted eighth + sixteenth (C–D, E–F, …).
+   Then reverse it: sixteenth + dotted eighth ("short–long", the *Scotch snap*).
+2. **Triplet scale**: C major in triplets — C D E, F G A, B C D… — the accent moves to a new note each beat. Counting
+   "1-trip-let" keeps it even.
+3. **Broken-chord triplets**: C–E–G, F–A–C and G–B–D, all with 1–3–5, four groups each.
+4. **Moonlight**: right hand alone first, very slowly; the triplets should sound like soft rain, no accents.
+
+## Practise: tap the rhythms
+
+Dotted rhythms first, then triplets, then both mixed.
+
+<RhythmTapTrainer
+  client:visible lang="en" bpm={60}
+  patterns={[
+    "C4:0.75 C4:0.25 C4:0.75 C4:0.25 C4 C4 | C4:0.75 C4:0.25 C4 C4:2",
+    "C4 C4:0.75 C4:0.25 C4:0.5 C4:0.5 C4:0.75 C4:0.25 | C4:0.75 C4:0.25 C4:0.75 C4:0.25 C4:2",
+    "C4:1/3 C4:1/3 C4:1/3 C4:1/3 C4:1/3 C4:1/3 C4 C4 | C4:1/3 C4:1/3 C4:1/3 C4 C4:2",
+    "C4:0.5 C4:0.5 C4:1/3 C4:1/3 C4:1/3 C4:0.5 C4:0.5 C4:1/3 C4:1/3 C4:1/3 | C4 C4:1/3 C4:1/3 C4:1/3 C4:2",
+    "C4:0.75 C4:0.25 C4:1/3 C4:1/3 C4:1/3 C4:0.75 C4:0.25 C4 | C4:1/3 C4:1/3 C4:1/3 C4:0.75 C4:0.25 C4:2",
+  ]}
+/>
+
+## Checkpoint
+
+- [ ] I know that a dotted eighth + sixteenth fills one beat, long–short (3 + 1)
+- [ ] I count "1-trip-let" evenly and can switch between eighths and triplets
+- [ ] I can tap all five rhythms above at 60 BPM
+- [ ] I play a scale in dotted rhythm and in triplets

@@ -1,0 +1,132 @@
+/* Shared look for all trainers. */
+.trainer {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin: 24px 0;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.stats {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.prompt {
+  font-size: 1.1rem;
+  margin: 8px 0 16px;
+}
+
+.target {
+  display: inline-block;
+  min-width: 2.5em;
+  padding: 2px 10px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 700;
+  text-align: center;
+}
+
+.feedback {
+  min-height: 1.6em;
+  margin: 12px 0;
+}
+
+.ok {
+  color: var(--correct);
+  font-weight: 600;
+}
+
+.bad {
+  color: var(--wrong);
+  font-weight: 600;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.controls button {
+  font: inherit;
+  padding: 4px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.answers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 4px;
+}
+
+.answers button {
+  font: inherit;
+  min-width: 3.2em;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.answers button:hover {
+  border-color: var(--accent);
+}
+
+.answers button.wrongAnswer {
+  border-color: var(--wrong);
+  color: var(--wrong);
+}
+
+.answers button.rightAnswer {
+  border-color: var(--correct);
+  color: var(--correct);
+}
+
+.modes {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.modes button {
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.modes button[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+.big {
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-align: center;
+  margin: 8px 0 16px;
+}

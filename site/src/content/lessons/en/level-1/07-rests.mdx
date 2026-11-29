@@ -1,0 +1,62 @@
+---
+title: Rests
+description: Silence is counted too — quarter, half and whole rests.
+level: 1
+order: 7
+---
+
+import Staff from '@/components/notation/Staff';
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+import RhythmTapTrainer from '@/components/trainers/rhythm-tap/RhythmTapTrainer';
+
+A **rest** is a beat (or several) of **silence**. Rests are counted exactly like notes: the beat goes on, you just don't play.
+Lift your hand slightly during a rest, so the key comes up and the sound stops.
+
+## The three first rests
+
+| Rest | Looks like | Beats (in 4/4) |
+|------|------------|----------------|
+| **Quarter rest** | A zigzag | **1** |
+| **Half rest** | A small block **sitting on** line 3 (like a hat) | **2** |
+| **Whole rest** | A small block **hanging from** line 4 (like a hole) | **4** — or a whole silent bar in any time signature |
+
+<Staff
+  client:visible lang="en" clef="treble" time="4/4"
+  notes="C5 r C5 r | C5:2 r:2 | r:4 | C5:4"
+  caption="Quarter rests, a half rest, a whole rest. Count the silent beats out loud."
+/>
+
+> Tip for the half and whole rest: the **half** rest is lighter and sits **on top** of the line (a hat);
+> the **whole** rest is heavier and **hangs down** from the line (a hole).
+
+## Count the silence
+
+Count every beat, also the silent ones. Many players whisper the counts during rests:
+"1 – (2) – 3 – (4)". Listen:
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" tempo={70}
+  notes="C4 r E4 r | G4:2 r:2 | E4 r C4 r | C4:2 r:2"
+  fingers="1 3 5 3 1 1"
+/>
+
+## Practise: rhythms with rests
+
+**Don't tap during rests** — an extra tap counts as a mistake.
+
+<RhythmTapTrainer
+  client:visible lang="en" bpm={70}
+  patterns={[
+    "C4 r C4 r | C4 C4 C4 r",
+    "C4:2 r:2 | C4 C4 C4:2",
+    "r C4 C4 C4 | C4:2 r:2",
+    "C4 C4 r:2 | C4:4",
+    "C4 r C4:2 | r:4 | C4 C4 C4 C4",
+  ]}
+/>
+
+## Checkpoint
+
+- [ ] I can recognise quarter, half and whole rests
+- [ ] I count rests out loud and keep the beat going
+- [ ] I can tap the rhythms with rests perfectly at 70 BPM

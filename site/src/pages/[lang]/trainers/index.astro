@@ -1,0 +1,40 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { langStaticPaths, type Lang } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import { localizePath, WORKOUT_PATH } from '@/i18n/utils';
+import { trainers } from '@/components/trainers/registry';
+import { MIDI_GUIDE_PATH } from '@/components/piano/midi';
+
+export function getStaticPaths() {
+  return langStaticPaths();
+}
+
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+---
+
+<BaseLayout lang={lang} title={t.trainers.title}>
+  <h1>{t.trainers.title}</h1>
+  <p class="muted">{t.trainers.intro}</p>
+  <p class="notice">
+    ⏱ {t.trainers.workoutHint} <a href={localizePath(lang, WORKOUT_PATH)}>{t.home.dailyWorkout}</a>
+  </p>
+  <p class="notice">
+    🎹 {t.trainers.midiHint} <a href={localizePath(lang, MIDI_GUIDE_PATH)}>{t.trainers.midiGuide}</a>
+  </p>
+  {
+    trainers.map((trainer) => (
+      <section class="card">
+        <h2>{trainer.title[lang]}</h2>
+        <p class="muted">
+          {t.lessons.level(trainer.level)}. {t.levels[trainer.level]?.name}
+        </p>
+        <p>{trainer.description[lang]}</p>
+        <a class="button" href={localizePath(lang, `trainers/${trainer.id}`)}>
+          {t.trainers.open}
+        </a>
+      </section>
+    ))
+  }
+</BaseLayout>

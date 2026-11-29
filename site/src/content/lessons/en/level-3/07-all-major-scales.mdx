@@ -1,0 +1,120 @@
+---
+title: All 12 major scales, two octaves
+description: Every major scale with its standard fingering, grouped so that three simple rules cover all of them — then two octaves and hands together.
+level: 3
+order: 7
+---
+
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+import KeyboardDiagram from '@/components/diagrams/KeyboardDiagram.astro';
+import ScaleTrainer from '@/components/trainers/scale/ScaleTrainer';
+
+In Level 2 you learned C, G, D and F major. Now all twelve. Twelve fingerings sound like a lot, but they fall into
+**three groups**, and each group has one rule. Learn the scales in **circle-of-fifths order** — each new key changes
+only one note.
+
+## The full table
+
+| Key | Sharps / flats | Right hand (up) | Left hand (up) |
+|-----|----------------|-----------------|----------------|
+| C | — | 1 2 3 1 2 3 4 5 | 5 4 3 2 1 3 2 1 |
+| G | 1♯ | 1 2 3 1 2 3 4 5 | 5 4 3 2 1 3 2 1 |
+| D | 2♯ | 1 2 3 1 2 3 4 5 | 5 4 3 2 1 3 2 1 |
+| A | 3♯ | 1 2 3 1 2 3 4 5 | 5 4 3 2 1 3 2 1 |
+| E | 4♯ | 1 2 3 1 2 3 4 5 | 5 4 3 2 1 3 2 1 |
+| B | 5♯ | 1 2 3 1 2 3 4 5 | **4** 3 2 1 4 3 2 1 |
+| F♯ / G♭ | 6♯ / 6♭ | 2 3 4 1 2 3 1 2 | 4 3 2 1 3 2 1 4 |
+| D♭ / C♯ | 5♭ / 7♯ | 2 3 1 2 3 4 1 2 | 3 2 1 4 3 2 1 3 |
+| A♭ | 4♭ | 3 4 1 2 3 1 2 3 | 3 2 1 4 3 2 1 3 |
+| E♭ | 3♭ | 3 1 2 3 4 1 2 3 | 3 2 1 4 3 2 1 3 |
+| B♭ | 2♭ | 4 1 2 3 1 2 3 4 | 3 2 1 4 3 2 1 3 |
+| F | 1♭ | 1 2 3 4 1 2 3 4 | 5 4 3 2 1 3 2 1 |
+
+Coming down, use the same fingers in reverse.
+
+## Group 1: C, G, D, A, E — the "C fingering"
+
+Five scales, one fingering: right hand **1 2 3 – 1 2 3 4 5**, left hand **5 4 3 2 1 – 3 2 1**. Only the black keys change.
+B major uses it too in the right hand.
+
+## Group 2: B, F♯, D♭ — thumbs on the white keys
+
+These three scales have **five black keys and two white keys**. The rule: **both thumbs play only the two white
+keys**, and the other fingers lie flat on the black keys — 2-3 on the group of two black keys, 2-3-4 on the group
+of three. Your hand is in its most natural shape, so many pianists find these the *easiest* scales.
+
+<KeyboardDiagram
+  lang="en" from="C4" to="E5" labels="all"
+  highlight={[{ notes: ['F4', 'C5'], color: 'yellow' }, { notes: ['Db4', 'Eb4', 'Gb4', 'Ab4', 'Bb4', 'Db5'], color: 'blue' }]}
+  fingers={[{ note: 'Db4', finger: 2 }, { note: 'Eb4', finger: 3 }, { note: 'F4', finger: 1 }, { note: 'Gb4', finger: 2 }, { note: 'Ab4', finger: 3 }, { note: 'Bb4', finger: 4 }, { note: 'C5', finger: 1 }, { note: 'Db5', finger: 2 }]}
+  caption="D♭ major, right hand: the thumb plays only F and C (yellow); 2-3 and 2-3-4 lie on the black keys."
+/>
+
+A bonus: in all three, **both hands' thumbs play at the same time** — great for hands together.
+
+## Group 3: F, B♭, E♭, A♭ — finger 4 on B♭
+
+**Right hand**: finger **4 always plays B♭**, and the thumb plays **C and F**. Find B♭ first, put 4 on it, and the
+rest follows — in F, B♭, E♭, A♭ (and D♭ and G♭ too).
+
+**Left hand**: B♭, E♭, A♭ and D♭ all use the same numbers, **3 2 1 4 3 2 1 3** — finger 3 on the tonic.
+
+<KeyboardDiagram
+  lang="en" from="C4" to="E5" labels="all"
+  highlight={[{ notes: ['Bb4'], color: 'yellow' }, { notes: ['F4', 'C5'], color: 'green' }]}
+  fingers={[{ note: 'Eb4', finger: 3 }, { note: 'F4', finger: 1 }, { note: 'G4', finger: 2 }, { note: 'Ab4', finger: 3 }, { note: 'Bb4', finger: 4 }, { note: 'C5', finger: 1 }, { note: 'D5', finger: 2 }, { note: 'Eb5', finger: 3 }]}
+  caption="E♭ major, right hand: 4 on B♭ (yellow), thumb on F and C (green)."
+/>
+
+## Two octaves
+
+For two octaves, keep crossing: the right hand does **not** play 5 at the top of the first octave — the thumb takes
+the middle tonic and the pattern repeats. Only the very top note gets the last finger (5 in C).
+
+- **Right hand**: 1 2 3 1 2 3 4 **1** 2 3 1 2 3 4 5 (in C).
+- **Left hand**: 5 4 3 2 1 3 2 **1** 4 3 2 1 3 2 1 — after the middle tonic, finger 4 crosses over.
+
+The scale trainer below shows the two-octave fingering for every key, note by note.
+
+## Hands together
+
+C major, two octaves, hands two octaves apart so they don't bump into each other (on a smaller keyboard: one octave
+apart). The thumbs play together only on C — listen for the moment the hands "click" together.
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={60} title="C major, two octaves, hands together"
+  notes="C4:0.5 D4:0.5 E4:0.5 F4:0.5 G4:0.5 A4:0.5 B4:0.5 C5:0.5 | D5:0.5 E5:0.5 F5:0.5 G5:0.5 A5:0.5 B5:0.5 C6:0.5 B5:0.5 | A5:0.5 G5:0.5 F5:0.5 E5:0.5 D5:0.5 C5:0.5 B4:0.5 A4:0.5 | G4:0.5 F4:0.5 E4:0.5 D4:0.5 C4:2"
+  fingers="1 2 3 1 2 3 4 1 2 3 1 2 3 4 5 4 3 2 1 3 2 1 4 3 2 1 3 2 1"
+  lh="C2:0.5 D2:0.5 E2:0.5 F2:0.5 G2:0.5 A2:0.5 B2:0.5 C3:0.5 | D3:0.5 E3:0.5 F3:0.5 G3:0.5 A3:0.5 B3:0.5 C4:0.5 B3:0.5 | A3:0.5 G3:0.5 F3:0.5 E3:0.5 D3:0.5 C3:0.5 B2:0.5 A2:0.5 | G2:0.5 F2:0.5 E2:0.5 D2:0.5 C2:2"
+  lhFingers="5 4 3 2 1 3 2 1 4 3 2 1 3 2 1 2 3 1 2 3 4 1 2 3 1 2 3 4 5"
+/>
+
+## How to practise
+
+1. **One key per week**, in circle order: G, D, A, E, B, then F, B♭, E♭, A♭, D♭, F♯/G♭.
+2. **Hands separately, one octave**, slowly and legato. Say the finger numbers at the crossings.
+3. **Two octaves**, hands separately.
+4. **Hands together**, one octave, then two. Start very slowly — ♩ = 50 in quarter notes.
+5. **Speed**: when it is clean, play eighth notes at ♩ = 60. Level 3 goal: **all keys, hands together, eighths at 60**.
+6. **Shape**: thumbs pass **under** smoothly without twisting the wrist; the elbow moves along with the hand.
+
+Tip: start practising hands together with **B, F♯ and D♭** — both thumbs move at the same time there.
+
+## Practise: every scale
+
+Choose the key, hand and number of octaves from the menus. Every note is checked and the next finger is shown.
+
+<ScaleTrainer client:visible lang="en" picker scale="Eb" />
+
+Two quick ones to try the groups: B major, left hand (thumbs on the white keys), and A♭ major, right hand (4 on B♭):
+
+<ScaleTrainer client:visible lang="en" scale="B" hand="left" />
+
+<ScaleTrainer client:visible lang="en" scale="Ab" hand="right" />
+
+## Checkpoint
+
+- [ ] I know the three fingering groups and their rules
+- [ ] I play all 12 major scales, one octave, hands separately, with correct fingering
+- [ ] I play at least four keys two octaves, hands together
+- [ ] Level 3 goal: all major scales, two octaves, hands together, eighths at ♩ = 60

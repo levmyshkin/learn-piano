@@ -1,0 +1,67 @@
+---
+title: Level 1 checkpoint
+description: A daily routine for Level 1, and a test of everything you need before moving to Level 2.
+level: 1
+order: 18
+---
+
+import NoteReadingTrainer from '@/components/trainers/note-reading/NoteReadingTrainer';
+import RhythmTapTrainer from '@/components/trainers/rhythm-tap/RhythmTapTrainer';
+import EarTrainer from '@/components/trainers/ear/EarTrainer';
+
+You've reached the end of Level 1. Use this page in two ways: as your **daily routine** for the last weeks,
+and as the **test** that tells you when you're ready for Level 2.
+
+## Daily routine (30 minutes)
+
+| Minutes | Activity |
+|---------|----------|
+| 3 | Posture check, finger drops in C position |
+| 5 | Note reading on the grand staff (trainer below) |
+| 4 | Rhythm: tap two patterns perfectly (trainer below) |
+| 3 | Ear: echo three melodies (trainer below) |
+| 12 | Pieces: one new, one old for fun |
+| 3 | Play something by ear or improvise on the black keys |
+
+## Test 1 — Reading
+
+Goal: **20 notes in a row** correct, from G2 to G5, answering within about 3 seconds each.
+
+<NoteReadingTrainer client:visible lang="en" clef="grand" notes="G2 A2 B2 C3 D3 E3 F3 G3 A3 B3 C4 D4 E4 F4 G4 A4 B4 C5 D5 E5 F5 G5" />
+
+## Test 2 — Rhythm
+
+Goal: every pattern **perfect** at **80 BPM**, with no extra taps.
+
+<RhythmTapTrainer
+  client:visible lang="en" bpm={80}
+  patterns={[
+    "C4 C4 C4:2 | C4:3 C4 | C4:2 r C4 | C4:4",
+    "r C4 C4 C4 | C4:2 C4:2 | C4 C4 C4 r | C4:4",
+    "C4:3 C4 | r:2 C4 C4 | C4 r C4 r | C4:4",
+  ]}
+/>
+
+<RhythmTapTrainer client:visible lang="en" bpm={80} time="3/4" patterns={["C4:2 C4 | C4 C4 C4 | C4 r C4 | C4:3"]} />
+
+## Test 3 — Ear
+
+Goal: **5 echo melodies in a row**, and **10 intervals in a row** (up to the 5th).
+
+<EarTrainer client:visible lang="en" modes={['echo', 'interval']} maxInterval={5} echoLength={4} />
+
+## Test 4 — Playing
+
+Play these for someone (or record yourself on your phone and listen back):
+
+- [ ] *Ode to Joy* hands together at 80 BPM, without stopping
+- [ ] One piece in **3/4** and one in **4/4** with steady counting
+- [ ] One piece in **G position** or **D position**
+- [ ] One piece with clear **dynamics** (*f* and *p*) and **legato/staccato**
+- [ ] Three short pieces **from memory**
+
+## When everything is ticked
+
+Congratulations — you can read and play simple music with both hands! In **Level 2** you will learn scales,
+the three main chords, moving hand positions and the sustain pedal.
+Keep the habits that brought you here: **slow practice, counting out loud, and a little every day**.

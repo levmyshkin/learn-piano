@@ -1,0 +1,244 @@
+---
+// Static keyboard picture (inline SVG, no JavaScript) for lessons.
+// Example:
+// <KeyboardDiagram lang="en" from="C3" to="B4" labels="white"
+//   highlight={[{ notes: ['C', 'F'], color: 'yellow' }]}
+//   brackets={[{ from: 'C3', to: 'C4', label: 'octave' }]}
+//   arcs={[{ from: 'E4', to: 'F4', label: '½' }]}
+//   fingers={[{ note: 'C4', finger: 1 }]}
+//   markers={[{ note: 'C4', label: 'Middle C' }]}
+//   caption="..." />
+import type { Lang } from '@/i18n/config';
+import { isBlack, noteName, noteRange, parseNote, pitchClass, type Midi } from '@/components/piano/notes';
+
+type Color = 'blue' | 'yellow' | 'green' | 'red';
+
+interface Props {
+  lang: Lang;
+  from?: string;
+  to?: string;
+  /** Note names on keys: none, white keys only, or all keys. */
+  labels?: 'none' | 'white' | 'all';
+  /** Notes with octave ("C4") mean one key; without octave ("C", "F#") mean every such key. First match wins. */
+  highlight?: { notes: string[]; color: Color }[];
+  /** Lines above the keys spanning from one key to another, with a label. */
+  brackets?: { from: string; to: string; label: string }[];
+  /** Curved arrows above the keys from one key to another (steps, movements). */
+  arcs?: { from: string; to: string; label?: string }[];
+  /** Finger numbers drawn on keys. */
+  fingers?: { note: string; finger: number | string }[];
+  /** Arrows below the keys pointing at one key, with a label. */
+  markers?: { note: string; label: string }[];
+  caption?: string;
+}
+
+const {
+  lang,
+  from = 'C3',
+  to = 'B4',
+  labels = 'none',
+  highlight = [],
+  brackets = [],
+  arcs = [],
+  fingers = [],
+  markers = [],
+  caption,
+} = Astro.props;
+
+const FILL: Record<Color, { white: string; black: string }> = {
+  blue: { white: '#9cc3ea', black: '#2f6db0' },
+  yellow: { white: '#ffe08a', black: '#b8860b' },
+  green: { white: '#8fd6a8', black: '#2e8b57' },
+  red: { white: '#f3a297', black: '#b03a2e' },
+};
+
+const W = 40; // white key width
+const H = 150; // white key height
+const BW = 24; // black key width
+const BH = 95; // black key height
+
+const keys = noteRange(parseNote(from), parseNote(to));
+const whiteKeys = keys.filter((m) => !isBlack(m));
+const keyboardWidth = whiteKeys.length * W;
+// Long keyboards are drawn smaller, so text and arrows are scaled up to stay readable.
+const s = Math.max(1, keyboardWidth / 820);
+
+const arcHeight = (x1: number, x2: number) => 16 * s + Math.abs(x2 - x1) * 0.18;
+const keyX = (m: Midi) =>
+  isBlack(m) ? (whiteKeys.indexOf(m - 1) + 1) * W - BW / 2 : whiteKeys.indexOf(m) * W;
+const keyWidth = (m: Midi) => (isBlack(m) ? BW : W);
+const keyCenter = (m: Midi) => keyX(m) + keyWidth(m) / 2;
+
+const arcShapes = arcs.map((a) => {
+  const x1 = keyCenter(parseNote(a.from));
+  const x2 = keyCenter(parseNote(a.to));
+  return { x1, x2, h: arcHeight(x1, x2), label: a.label };
+});
+const maxArc = Math.max(0, ...arcShapes.map((a) => a.h));
+
+const top = Math.max(brackets.length ? 40 * s : 2, arcs.length ? maxArc + 28 * s : 2);
+const bottom = markers.length ? 56 * s : 2;
+const height = top + H + bottom;
+
+function matches(note: string, m: Midi) {
+  return /\d$/.test(note) ? parseNote(note) === m : pitchClass(parseNote(`${note}4`)) === pitchClass(m);
+}
+
+function fillFor(m: Midi) {
+  const rule = highlight.find((h) => h.notes.some((n) => matches(n, m)));
+  if (rule) return FILL[rule.color][isBlack(m) ? 'black' : 'white'];
+  return isBlack(m) ? '#222' : '#fff';
+}
+
+const showLabel = (m: Midi) => labels === 'all' || (labels === 'white' && !isBlack(m));
+
+/** Curved arrow from (x1, y) to (x2, y), bulging up by h, with an arrowhead at the end. */
+function arcPath(x1: number, x2: number, y: number, h: number) {
+  const cx = (x1 + x2) / 2;
+  const cy = y - 2 * h; // quadratic control point; the curve peaks at y - h
+  const angle = Math.atan2(y - cy, x2 - cx);
+  const size = 8 * s;
+  const left = angle + Math.PI - 0.45;
+  const right = angle + Math.PI + 0.45;
+  return {
+    curve: `M${x1} ${y} Q${cx} ${cy} ${x2} ${y}`,
+    head: `M${x2} ${y} L${x2 + size * Math.cos(left)} ${y + size * Math.sin(left)} L${x2 + size * Math.cos(right)} ${y + size * Math.sin(right)} Z`,
+  };
+}
+---
+
+<figure class="keyboard-diagram">
+  <svg
+    viewBox={`-2 0 ${keyboardWidth + 4} ${height}`}
+    style={`max-width: ${Math.min(keyboardWidth * 1.1, 820)}px`}
+    role="img"
+    aria-label={caption ?? `${noteName(keys[0], lang, { octave: true })} – ${noteName(keys.at(-1)!, lang, { octave: true })}`}
+  >
+    {
+      brackets.map((b) => {
+        const x1 = keyX(parseNote(b.from)) + 3;
+        const x2 = keyX(parseNote(b.to)) + keyWidth(parseNote(b.to)) - 3;
+        const y = top - 10 * s;
+        return (
+          <g stroke="currentColor" stroke-width={1.5 * s} fill="none">
+            <path d={`M${x1} ${y + 7 * s} V${y} H${x2} V${y + 7 * s}`} />
+            <text
+              x={(x1 + x2) / 2}
+              y={y - 7 * s}
+              text-anchor="middle"
+              font-size={14 * s}
+              fill="currentColor"
+              stroke="none"
+            >
+              {b.label}
+            </text>
+          </g>
+        );
+      })
+    }
+
+    {
+      arcShapes.map((a) => {
+        const y = top - 4 * s;
+        const { curve, head } = arcPath(a.x1, a.x2, y, a.h);
+        return (
+          <g>
+            <path d={curve} fill="none" stroke="currentColor" stroke-width={2 * s} />
+            <path d={head} fill="currentColor" />
+            {a.label && (
+              <text x={(a.x1 + a.x2) / 2} y={y - a.h - 6 * s} text-anchor="middle" font-size={14 * s} fill="currentColor">
+                {a.label}
+              </text>
+            )}
+          </g>
+        );
+      })
+    }
+
+    <g transform={`translate(0 ${top})`}>
+      {
+        whiteKeys.map((m) => (
+          <g>
+            <rect x={keyX(m)} y="0" width={W} height={H} rx="4" fill={fillFor(m)} stroke="#333" stroke-width="1.5" />
+            {showLabel(m) && (
+              <text x={keyCenter(m)} y={H - 12} text-anchor="middle" font-size="14" fill="#222">
+                {noteName(m, lang)}
+              </text>
+            )}
+          </g>
+        ))
+      }
+      {
+        keys.filter(isBlack).map((m) => (
+          <g>
+            <rect x={keyX(m)} y="0" width={BW} height={BH} rx="3" fill={fillFor(m)} stroke="#111" stroke-width="1" />
+            {showLabel(m) && (
+              <text x={keyCenter(m)} y={BH - 21} text-anchor="middle" font-size="9" fill="#fff">
+                {noteName(m, lang, { accidental: 'sharp' })}
+              </text>
+              <text x={keyCenter(m)} y={BH - 9} text-anchor="middle" font-size="9" fill="#fff">
+                {noteName(m, lang, { accidental: 'flat' })}
+              </text>
+            )}
+          </g>
+        ))
+      }
+      {
+        fingers.map((f) => {
+          const m = parseNote(f.note);
+          const y = isBlack(m) ? BH - 34 : H - 38;
+          return (
+            <g>
+              <circle cx={keyCenter(m)} cy={y} r="11" fill="#fff" stroke="#333" stroke-width="1.5" />
+              <text x={keyCenter(m)} y={y + 5} text-anchor="middle" font-size="14" font-weight="700" fill="#222">
+                {f.finger}
+              </text>
+            </g>
+          );
+        })
+      }
+    </g>
+
+    {
+      markers.map((mk) => {
+        const m = parseNote(mk.note);
+        const x = keyCenter(m);
+        const y = top + H + 6 * s;
+        // Keep the label inside the picture: estimate its half width and clamp the centre.
+        const half = mk.label.length * 3.9 * s;
+        const textX = Math.min(Math.max(x, half), keyboardWidth - half);
+        return (
+          <g fill="currentColor">
+            <path d={`M${x} ${y} l${-7 * s} ${12 * s} h${14 * s} Z`} />
+            <text x={textX} y={y + 34 * s} text-anchor="middle" font-size={14 * s}>
+              {mk.label}
+            </text>
+          </g>
+        );
+      })
+    }
+  </svg>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .keyboard-diagram {
+    margin: 24px 0;
+    text-align: center;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+    color: var(--text);
+    font-family: inherit;
+  }
+
+  figcaption {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+</style>

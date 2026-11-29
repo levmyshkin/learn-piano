@@ -1,0 +1,54 @@
+---
+title: Beat and the metronome
+description: Keep a steady beat, count out loud, and use the metronome as your practice partner.
+level: 1
+order: 5
+---
+
+import Metronome from '@/components/piano/Metronome';
+import RhythmTapTrainer from '@/components/trainers/rhythm-tap/RhythmTapTrainer';
+
+Music moves on a **beat** — the steady pulse you tap your foot to. Before reading rhythms,
+you need a beat that doesn't speed up or slow down.
+
+## Beat and tempo
+
+- The **beat** is the regular pulse: *tick – tick – tick – tick*.
+- The **tempo** is how fast the beat goes, in **beats per minute (BPM)**. 60 BPM = one beat per second.
+- Beats are grouped in **bars** (measures). In most music a bar has **4 beats**: the first one is a little stronger.
+
+## Counting out loud
+
+Count every beat out loud: **"1 – 2 – 3 – 4, 1 – 2 – 3 – 4"**. Pianists count even after years of playing,
+because counting keeps the beat steady when the notes get hard.
+
+## The metronome
+
+A metronome clicks the beat for you. The first click of every bar is higher.
+
+<Metronome client:visible lang="en" bpm={60} beats={4} />
+
+### Exercises with the metronome
+
+1. **Clap and count:** at 60 BPM, clap on every click and count "1 2 3 4". Exactly *with* the click, not after it.
+2. **Play and count:** play Middle C on every beat with the right-hand thumb. Then with finger 2, 3, 4, 5.
+3. **Five-finger walk:** in C position, play C D E F G F E D C, one note per beat. Then with the left hand.
+4. **Change the tempo:** do exercise 3 at 50, 60, 70 and 80 BPM. Stay with the click at every tempo.
+
+> When a piece is hard, **lower the tempo** rather than playing unevenly. Speed comes later by itself.
+
+## Practise: tap the beat
+
+Start with notes on every beat. Press **Listen**, then **Tap it**: after one bar of count-in, tap each note
+with **Space**, the **Tap** button or any key on your MIDI keyboard.
+
+<RhythmTapTrainer
+  client:visible lang="en" bpm={60}
+  patterns={["C4 C4 C4 C4 | C4 C4 C4 C4", "C4 C4 C4 C4 | C4 C4 C4 C4 | C4 C4 C4 C4"]}
+/>
+
+## Checkpoint
+
+- [ ] I can clap exactly with the metronome at 60 and 80 BPM
+- [ ] I count out loud while I play
+- [ ] I can play C D E F G F E D C with each hand, one note per beat, with the metronome

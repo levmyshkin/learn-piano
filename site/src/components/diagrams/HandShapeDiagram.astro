@@ -1,0 +1,78 @@
+---
+// Side view of a finger on a key: curved (correct) vs flat or collapsed (wrong).
+import { pick, type Lang } from '@/i18n/config';
+
+interface Props {
+  lang: Lang;
+}
+
+const text = {
+  en: {
+    good: '✓ Curved: plays on the fingertip',
+    flat: '✗ Flat: plays on the pad, weak',
+    collapsed: '✗ Collapsed joint',
+    ball: 'like holding a ball',
+    caption: 'Fingers curve as if holding a small ball. The fingertip presses the key.',
+  },
+  ru: {
+    good: '✓ Округлые пальцы: игра кончиком',
+    flat: '✗ Плоские пальцы: игра подушечкой, слабо',
+    collapsed: '✗ Прогнутый сустав',
+    ball: 'как будто держим мячик',
+    caption: 'Пальцы округлые, как будто держат небольшой мячик. На клавишу нажимает кончик пальца.',
+  },
+};
+
+const t = pick(text, Astro.props.lang);
+const hand = '#5b8bc0';
+const panels = [
+  { x: 0, label: t.good, color: '#2e8b57', path: 'M20 70 L95 62 Q125 62 135 82 L146 112' },
+  { x: 220, label: t.flat, color: '#c0392b', path: 'M20 96 L95 100 L170 110' },
+  { x: 440, label: t.collapsed, color: '#c0392b', path: 'M20 74 L95 66 L128 96 L132 114' },
+];
+---
+
+<figure class="diagram">
+  <svg viewBox="0 0 660 200" role="img" aria-label={t.caption}>
+    {
+      panels.map((p, i) => (
+        <g transform={`translate(${p.x} 10)`}>
+          <rect x="10" y="116" width="190" height="22" rx="3" fill="#fff" stroke="#333" stroke-width="1.5" />
+          {i === 0 && (
+            <>
+              <circle cx="88" cy="96" r="20" fill="none" stroke="currentColor" stroke-dasharray="4 4" opacity="0.7" />
+              <text x="88" y="166" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.8">
+                {t.ball}
+              </text>
+            </>
+          )}
+          <path d={p.path} stroke={hand} stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          <text x="105" y="20" text-anchor="middle" font-size="13" font-weight="600" fill={p.color}>
+            {p.label}
+          </text>
+        </g>
+      ))
+    }
+  </svg>
+  <figcaption>{t.caption}</figcaption>
+</figure>
+
+<style>
+  .diagram {
+    margin: 24px 0;
+    text-align: center;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    max-width: 660px;
+    height: auto;
+    margin: 0 auto;
+    color: var(--text);
+  }
+  figcaption {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+</style>

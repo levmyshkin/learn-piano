@@ -1,0 +1,138 @@
+---
+title: Diatonic chords and cadences
+description: The seven chords of a key (I ii iii IV V vi vii°), their functions, the chords of minor keys, and the four cadences that end musical phrases.
+level: 3
+order: 11
+---
+
+import Staff from '@/components/notation/Staff';
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+import ChordTrainer from '@/components/trainers/chords/ChordTrainer';
+import EarTrainer from '@/components/trainers/ear/EarTrainer';
+
+In Level 2 you used the three **primary chords** I, IV and V. A key has **seven** chords — one on every note of the
+scale. Knowing all seven lets you read harmony quickly, play from lead sheets, and hear where a piece is going.
+
+## A chord on every scale degree
+
+Build a triad (every other note) on each note of the C major scale, using **only notes of the scale**:
+
+<Staff
+  client:visible lang="en" clef="treble"
+  notes="[I] C4+E4+G4:2 [ii] D4+F4+A4:2 [iii] E4+G4+B4:2 [IV] F4+A4+C5:2 [V] G4+B4+D5:2 [vi] A4+C5+E5:2 [vii°] B4+D5+F5:2"
+  caption="The seven diatonic chords of C major with their Roman numerals."
+/>
+
+The chords come out **major**, **minor** or **diminished** — always in the same order, in every major key:
+
+| Degree | I | ii | iii | IV | V | vi | vii° |
+|--------|---|----|-----|----|---|----|------|
+| Quality | major | minor | minor | major | major | minor | diminished |
+| In C | C | Dm | Em | F | G | Am | B° |
+| In G | G | Am | Bm | C | D | Em | F♯° |
+| In F | F | Gm | Am | B♭ | C | Dm | E° |
+
+**Roman numerals** name a chord by its scale degree: **uppercase** = major, **lowercase** = minor, **°** = diminished.
+Because they don't depend on the key, "I–IV–V" means the same progression in C, G or any other key.
+
+The **diminished** triad (B–D–F) has two minor thirds — its outer notes are a **tritone** apart, which makes it tense
+and unstable.
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" tempo={60} title="The seven chords of C major"
+  notes="[I] C4+E4+G4:2 [ii] D4+F4+A4:2 [iii] E4+G4+B4:2 [IV] F4+A4+C5:2 [V] G4+B4+D5:2 [vi] A4+C5+E5:2 [vii°] B4+D5+F5:2 [I] C5+E5+G5:4"
+  fingers="1+3+5 1+3+5 1+3+5 1+3+5 1+3+5 1+3+5 1+3+5 1+3+5"
+/>
+
+## Chord functions
+
+The seven chords have three jobs:
+
+| Function | Chords | Feeling |
+|----------|--------|---------|
+| **Tonic** | I (also vi, iii) | home, rest |
+| **Subdominant** | IV (also ii) | moving away |
+| **Dominant** | V (also vii°) | tension, wants to go home |
+
+Most music moves **tonic → subdominant → dominant → tonic**. Chords with the same function can replace each other:
+**ii** instead of IV, **vi** instead of I. That's why I–vi–IV–V and ii–V–I sound so natural.
+
+## Chords in minor keys
+
+Minor keys take their chords from the **harmonic minor** (with the raised 7th), so that V is major and pulls home:
+
+| Degree | i | ii° | III | iv | V | VI | vii° |
+|--------|---|-----|-----|----|---|----|------|
+| Quality | minor | diminished | major | minor | **major** | major | diminished |
+| In A minor | Am | B° | C | Dm | **E** | F | G♯° |
+
+## Cadences: how phrases end
+
+A **cadence** is the chord pair at the end of a phrase — musical punctuation. There are four:
+
+| Cadence | Chords | Sounds like |
+|---------|--------|-------------|
+| **Authentic** (perfect) | **V → I** | a full stop: "The end." |
+| **Plagal** | **IV → I** | a soft ending — the church "Amen" |
+| **Half** | … → **V** | a comma or question mark: "to be continued…" |
+| **Deceptive** | **V → vi** | a surprise: we expect home, but land somewhere else |
+
+Listen to each one — the last two chords make the difference:
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={70} title="Authentic cadence: V → I"
+  notes="[C] C4+E4+G4:2 [F] C4+F4+A4:2 | [G] B3+D4+G4:2 [C] C4+E4+G4:2"
+  fingers="1+3+5 1+3+5 1+2+5 1+3+5"
+  lh="C3:2 F2:2 | G2:2 C3:2"
+/>
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={70} title="Plagal cadence: IV → I"
+  notes="[C] C4+E4+G4:2 [G] B3+D4+G4:2 | [F] C4+F4+A4:2 [C] C4+E4+G4:2"
+  fingers="1+3+5 1+2+5 1+3+5 1+3+5"
+  lh="C3:2 G2:2 | F2:2 C3:2"
+/>
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={70} title="Half cadence: ending on V"
+  notes="[C] C4+E4+G4:2 [Am] C4+E4+A4:2 | [F] C4+F4+A4:2 [G] B3+D4+G4:2"
+  fingers="1+3+5 1+2+5 1+3+5 1+2+5"
+  lh="C3:2 A2:2 | F2:2 G2:2"
+/>
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={70} title="Deceptive cadence: V → vi"
+  notes="[C] C4+E4+G4:2 [F] C4+F4+A4:2 | [G] B3+D4+G4:2 [Am] C4+E4+A4:2"
+  fingers="1+3+5 1+3+5 1+2+5 1+2+5"
+  lh="C3:2 F2:2 | G2:2 A2:2"
+/>
+
+Notice the **voice leading**: the right hand barely moves between chords — common notes stay, the others move by step.
+Play cadences this way (close together, using inversions), not by jumping around in root position.
+
+## At the piano
+
+1. Play the seven chords of **C, G and F major** up and down, saying the Roman numerals out loud.
+2. Play the four cadences above in **C**, then transpose them to **G** and **F** (left hand: the root of each chord).
+3. **Common progressions** to play in several keys:
+   - **I–IV–V–I** (classical, folk, rock'n'roll)
+   - **I–vi–IV–V** (1950s ballads)
+   - **I–V–vi–IV** (countless pop songs)
+4. Find the cadences in pieces you already play: where does a phrase end, and on which chord?
+
+## Practise: diatonic chords
+
+Build and name the seven chords of G major:
+
+<ChordTrainer client:visible lang="en" chords={['G', 'Am', 'Bm', 'C', 'D', 'Em', 'F#dim']} modes={['build', 'identify']} />
+
+Hear the difference between a finished ending (authentic) and an open one (half cadence):
+
+<EarTrainer client:visible lang="en" modes={['cadence', 'chordQuality']} />
+
+## Checkpoint
+
+- [ ] I know the pattern major–minor–minor–major–major–minor–diminished
+- [ ] I name and play the seven chords of C, G and F major
+- [ ] I know the chords of A minor, with E major as V
+- [ ] I recognise authentic, plagal, half and deceptive cadences by ear and play them in C, G and F

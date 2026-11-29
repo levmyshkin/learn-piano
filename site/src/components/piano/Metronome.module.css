@@ -1,0 +1,72 @@
+.metronome {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin: 16px 0 24px;
+  font-size: 0.9rem;
+}
+
+.play {
+  font: inherit;
+  font-weight: 700;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: none;
+  background: var(--accent);
+  color: var(--bg);
+  cursor: pointer;
+}
+
+.dots {
+  display: flex;
+  gap: 8px;
+}
+
+.dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: var(--muted);
+  transition: background-color 0.05s, transform 0.05s;
+}
+
+.accent {
+  border-color: var(--accent);
+}
+
+.on {
+  background: var(--accent);
+  color: var(--bg);
+  transform: scale(1.15);
+}
+
+.control {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.value {
+  min-width: 4.5em;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.control select {
+  font: inherit;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 2px 6px;
+}

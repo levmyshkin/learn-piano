@@ -1,0 +1,83 @@
+---
+title: Middle C and G positions
+description: Two new hand positions — both thumbs on Middle C, and the G position — with pieces for each.
+level: 1
+order: 11
+---
+
+import KeyboardDiagram from '@/components/diagrams/KeyboardDiagram.astro';
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+import NoteReadingTrainer from '@/components/trainers/note-reading/NoteReadingTrainer';
+
+So far your hands stayed in **C position**. Real pieces use other positions too.
+A **position** is simply: *which five keys are under your five fingers*.
+
+## Middle C position
+
+Both **thumbs share Middle C**. The right hand covers C D E F G, the left hand covers F G A B C — going **down** from Middle C.
+This position lets a melody **pass from one hand to the other** around the middle of the keyboard.
+
+<KeyboardDiagram
+  lang="en" from="C3" to="B4" labels="white"
+  highlight={[{ notes: ['F3', 'G3', 'A3', 'B3'], color: 'blue' }, { notes: ['C4'], color: 'yellow' }, { notes: ['D4', 'E4', 'F4', 'G4'], color: 'green' }]}
+  fingers={[
+    { note: 'F3', finger: 5 }, { note: 'G3', finger: 4 }, { note: 'A3', finger: 3 }, { note: 'B3', finger: 2 }, { note: 'C4', finger: '1·1' },
+    { note: 'D4', finger: 2 }, { note: 'E4', finger: 3 }, { note: 'F4', finger: 4 }, { note: 'G4', finger: 5 },
+  ]}
+  markers={[{ note: 'A3', label: 'Left hand' }, { note: 'C4', label: 'Both thumbs' }, { note: 'F4', label: 'Right hand' }]}
+  caption="Middle C position: left hand F3–C4 (blue), right hand C4–G4 (green), both thumbs on Middle C (yellow)."
+/>
+
+In this melody the right hand goes up and comes back to Middle C, then the **left hand** takes over and goes down.
+On the grand staff you can see it move from the treble staff to the bass staff:
+
+<MelodyPlayer
+  client:visible lang="en" clef="grand" time="4/4" tempo={80} labels title="Up and down the middle"
+  notes="C4 D4 E4 F4 | G4:2 G4:2 | F4 E4 D4 C4 | B3 A3 G3 F3 | G3 A3 B3 C4 | C4:4"
+  fingers="1 2 3 4 5 5 4 3 2 1 2 3 4 5 4 3 2 1 1"
+/>
+
+Read the notes around Middle C in both staves:
+
+<NoteReadingTrainer client:visible lang="en" clef="grand" notes="F3 G3 A3 B3 C4 D4 E4 F4 G4" />
+
+## G position
+
+Move both hands up to **G**. Right hand: thumb on **G4** (Treble G), fingers on G A B C D.
+Left hand: little finger on **G2**, fingers on G A B C D, thumb on D3.
+
+<KeyboardDiagram
+  lang="en" from="C2" to="B4" labels="white"
+  highlight={[{ notes: ['G2', 'A2', 'B2', 'C3', 'D3'], color: 'blue' }, { notes: ['G4', 'A4', 'B4'], color: 'green' }]}
+  fingers={[
+    { note: 'G2', finger: 5 }, { note: 'A2', finger: 4 }, { note: 'B2', finger: 3 }, { note: 'C3', finger: 2 }, { note: 'D3', finger: 1 },
+    { note: 'G4', finger: 1 }, { note: 'A4', finger: 2 }, { note: 'B4', finger: 3 },
+  ]}
+  caption="G position: left hand G2–D3, right hand G4–D5 (C5 and D5 are fingers 4 and 5, just past this picture)."
+/>
+
+*Ode to Joy* fits the G position too — the same pattern, five notes higher. This is **transposing**:
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={80} labels title="Ode to Joy in G position"
+  notes="B4 B4 C5 D5 | D5 C5 B4 A4 | G4 G4 A4 B4 | B4 A4 A4:2 | B4 B4 C5 D5 | D5 C5 B4 A4 | G4 G4 A4 B4 | A4 G4 G4:2"
+  fingers="3 3 4 5 5 4 3 2 1 1 2 3 3 2 2 3 3 4 5 5 4 3 2 1 1 2 3 2 1 1"
+  lh="G2:4 | D3:4 | G2:4 | D3:4 | G2:4 | D3:4 | G2:4 | D3:2 G2:2"
+  lhFingers="5 1 5 1 5 1 5 1 5"
+/>
+
+Read the G-position notes in both staves:
+
+<NoteReadingTrainer client:visible lang="en" clef="grand" notes="G2 A2 B2 C3 D3 G4 A4 B4 C5 D5" />
+
+## Changing position
+
+- Before you start, **find the first note of each hand** and look at the position.
+- Move the **whole hand**, not just one finger; land with all five fingers over their keys.
+- Practise moving between C position and G position: play C D E F G with the right hand, then jump to G A B C D, and back.
+
+## Checkpoint
+
+- [ ] I can put my hands in C, Middle C and G position without looking at a picture
+- [ ] I can play *Up and down the middle*, passing the melody between the hands
+- [ ] I can play *Ode to Joy* in G position, hands together

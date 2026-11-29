@@ -1,0 +1,96 @@
+---
+title: Level 3 checkpoint
+description: A daily routine for Level 3, and a test of everything you need before moving to Level 4.
+level: 3
+order: 20
+---
+
+import ScaleTrainer from '@/components/trainers/scale/ScaleTrainer';
+import KeySignatureTrainer from '@/components/trainers/key-signatures/KeySignatureTrainer';
+import ChordTrainer from '@/components/trainers/chords/ChordTrainer';
+import RhythmTapTrainer from '@/components/trainers/rhythm-tap/RhythmTapTrainer';
+import EarTrainer from '@/components/trainers/ear/EarTrainer';
+import EvennessTrainer from '@/components/trainers/evenness/EvennessTrainer';
+
+This is the end of Level 3 — the biggest level so far. Use this page as your **daily routine** for the last weeks and
+as the **test** for moving on to Level 4. Don't hurry: being solid here makes Level 4 much easier.
+
+## Daily routine (45 minutes)
+
+| Minutes | Activity |
+|---------|----------|
+| 8 | **Technique**: a major and a minor scale, two octaves, hands together; an arpeggio; 2 minutes of Hanon |
+| 5 | **Harmony**: the key's chords, a ii–V–I or I–V–vi–IV, cadences |
+| 5 | **Reading and rhythm**: something new in a different key, sixteenths/triplets/6/8 |
+| 20 | **Pieces**: the challenging one (in sections), then the easier one (whole, with expression) |
+| 5 | **Blues or improvising** over a backing track |
+| 2 | **Ear**: intervals or triad types |
+
+## Test 1 — Scales and arpeggios
+
+Goal: **all 12 major scales**, two octaves, hands together, eighth notes at ♩ = 60; **A, E and D harmonic minor** and the
+arpeggios of **C, G, F, Am, Em, Dm**, two octaves. Check each hand with the trainer (hint off), then play hands together
+with the metronome.
+
+<ScaleTrainer client:visible lang="en" picker scale="E" octaves={2} />
+
+Evenness at speed — aim for nearly all green dots in sixteenths at 60:
+
+<EvennessTrainer client:visible lang="en" bpm={60} perBeat={4} count={32} />
+
+## Test 2 — Keys
+
+Goal: name **any** major or minor key from its key signature in under 5 seconds, 15 in a row.
+
+<KeySignatureTrainer client:visible lang="en" />
+
+<KeySignatureTrainer client:visible lang="en" minor />
+
+## Test 3 — Chords
+
+Goal: build every chord within 3 seconds — seventh chords and the chords of a key.
+
+<ChordTrainer client:visible lang="en" chords={['Cmaj7', 'Dm7', 'Em7', 'Fmaj7', 'G7', 'Am7', 'Bm7b5', 'C7', 'F7', 'Bbmaj7', 'Gm7', 'Cdim7']} modes={['build', 'identify']} />
+
+## Test 4 — Rhythm
+
+Goal: every rhythm perfect — sixteenths and dotted rhythms at 70, then 6/8.
+
+<RhythmTapTrainer
+  client:visible lang="en" bpm={70}
+  patterns={[
+    "C4:0.25 C4:0.25 C4:0.25 C4:0.25 C4:0.75 C4:0.25 C4:1/3 C4:1/3 C4:1/3 C4 | C4:0.5 C4:0.25 C4:0.25 C4:0.25 C4:0.25 C4:0.5 C4:2",
+    "C4:0.75 C4:0.25 C4:0.75 C4:0.25 C4:0.25 C4:0.25 C4:0.5 C4 | C4:1/3 C4:1/3 C4:1/3 C4:1/3 C4:1/3 C4:1/3 C4:2",
+    "r:0.5 C4:0.5 C4:0.25 C4:0.25 C4:0.5 C4:1.5 C4:0.5 | C4:0.25 C4:0.25 C4:0.5 C4 C4:2",
+  ]}
+/>
+
+<RhythmTapTrainer
+  client:visible lang="en" time="6/8" bpm={140}
+  patterns={[
+    "C4 C4:0.5 C4:0.5 C4:0.5 C4:0.5 | C4:1.5 C4:1.5",
+    "C4:0.5 C4:0.5 C4:0.5 C4 C4:0.5 | C4 C4:0.5 C4:1.5",
+    "C4:1.5 C4:0.5 C4:0.5 C4:0.5 | C4:3",
+  ]}
+/>
+
+## Test 5 — Ear
+
+Goal: 10 in a row in each mode — intervals to the octave, the four triad types, bass lines.
+
+<EarTrainer client:visible lang="en" modes={['interval', 'chordQuality', 'bass']} maxInterval={8} triads={['major', 'minor', 'dim', 'aug']} />
+
+## Test 6 — Playing
+
+- [ ] A complete **sonatina movement** (e.g. Clementi Op. 36 No. 1, 1st movement) at performance level
+- [ ] Two **Baroque or Romantic pieces** (e.g. a Bach/Petzold minuet and a Schumann or Burgmüller piece)
+- [ ] **Two choruses of 12-bar blues**: left-hand shuffle, right hand improvised, without stopping
+  ([backing track](/en/lessons/level-3/16-twelve-bar-blues/))
+- [ ] A **lead sheet** accompanied with I–V–vi–IV-style voice leading, in two styles
+- [ ] One piece **recorded**, listened back to, and improved
+
+## When everything is ticked
+
+Congratulations — you are an **early-intermediate** pianist! You read in all keys, know your scales and chords,
+understand harmony, and can improvise. **[Level 4](/en/lessons/level-4/01-overview/)** brings independence of the hands, polyphony (Bach's
+inventions), full sonatinas and a more expressive, personal way of playing.

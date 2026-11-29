@@ -1,0 +1,102 @@
+---
+title: Swing rhythm
+description: Eighth notes played long–short — the swing feel of jazz, blues and boogie-woogie, and how to practise it.
+level: 3
+order: 5
+---
+
+import Staff from '@/components/notation/Staff';
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+import Metronome from '@/components/piano/Metronome';
+import RhythmTapTrainer from '@/components/trainers/rhythm-tap/RhythmTapTrainer';
+
+In classical music, two eighth notes are **equal** ("straight"). In jazz, blues, boogie-woogie and a lot of pop, the same
+written eighths are played **long – short**: that's **swing**. Nothing changes on the page except one word at the
+top — *Swing* — or a little sign ♫ = ♩♪³.
+
+## Straight and swing eighths
+
+With **swing**, each beat is split into **three** (like a triplet). The first eighth takes **two** thirds, the second
+takes **one** third. You read the top line, but you play the bottom line:
+
+<Staff
+  client:visible lang="en" clef="treble" time="4/4" counts
+  notes="C5:0.5 C5:0.5 C5:0.5 C5:0.5 C5:0.5 C5:0.5 C5:0.5 C5:0.5"
+  caption="Written: ordinary eighth notes."
+/>
+
+<Staff
+  client:visible lang="en" clef="treble" time="4/4" counts
+  notes="C5:1/3~ C5:1/3 C5:1/3 C5:1/3~ C5:1/3 C5:1/3 C5:1/3~ C5:1/3 C5:1/3 C5:1/3~ C5:1/3 C5:1/3"
+  caption="Played with swing: the first two notes of each triplet are tied — long (2/3), short (1/3)."
+/>
+
+Count **"1 – (trip) – let, 2 – (trip) – let"** and play only on the number and on "let". Or say it as words: **"doo-ba doo-ba"**, or the classic **"hump-ty dump-ty"**.
+
+| | Straight | Swing |
+|---|---|---|
+| First eighth | ½ beat | ⅔ beat |
+| Second eighth | ½ beat | ⅓ beat |
+| Used in | classical, rock, most pop | jazz, blues, boogie-woogie, swing, shuffle |
+
+Quarter notes don't change — only pairs of eighths.
+
+## Hear the difference
+
+The same **boogie-woogie** riff twice: first **straight**, then **swung**. The left hand plays a classic walking bass —
+up the chord and the 6th and ♭7th (C E G A B♭ A G E), then the same shape on F; the last bar walks up G–B–D–F and lands on C.
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={100} title="Boogie riff — straight"
+  notes="r:0.5 G4:0.5 A4:0.5 C5:0.5 A4 G4 | r:0.5 A4:0.5 C5:0.5 D5:0.5 C5 A4 | r:0.5 G4:0.5 A4:0.5 C5:0.5 D5:0.5 C5:0.5 A4 | D5:0.5 C5:0.5 B4:0.5 D5:0.5 C5:2"
+  fingers="1 2 4 2 1 2 4 5 4 2 1 2 4 5 4 2 5 4 3 5 4"
+  lh="C3:0.5 E3:0.5 G3:0.5 A3:0.5 Bb3:0.5 A3:0.5 G3:0.5 E3:0.5 | F2:0.5 A2:0.5 C3:0.5 D3:0.5 Eb3:0.5 D3:0.5 C3:0.5 A2:0.5 | C3:0.5 E3:0.5 G3:0.5 A3:0.5 Bb3:0.5 A3:0.5 G3:0.5 E3:0.5 | G2:0.5 B2:0.5 D3:0.5 F3:0.5 C3:2"
+  lhFingers="5 3 2 1 2 1 2 3 5 3 2 1 2 1 2 3 5 3 2 1 2 1 2 3 5 3 2 1 4"
+/>
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={100} swing title="Boogie riff — swing"
+  notes="r:0.5 G4:0.5 A4:0.5 C5:0.5 A4 G4 | r:0.5 A4:0.5 C5:0.5 D5:0.5 C5 A4 | r:0.5 G4:0.5 A4:0.5 C5:0.5 D5:0.5 C5:0.5 A4 | D5:0.5 C5:0.5 B4:0.5 D5:0.5 C5:2"
+  fingers="1 2 4 2 1 2 4 5 4 2 1 2 4 5 4 2 5 4 3 5 4"
+  lh="C3:0.5 E3:0.5 G3:0.5 A3:0.5 Bb3:0.5 A3:0.5 G3:0.5 E3:0.5 | F2:0.5 A2:0.5 C3:0.5 D3:0.5 Eb3:0.5 D3:0.5 C3:0.5 A2:0.5 | C3:0.5 E3:0.5 G3:0.5 A3:0.5 Bb3:0.5 A3:0.5 G3:0.5 E3:0.5 | G2:0.5 B2:0.5 D3:0.5 F3:0.5 C3:2"
+  lhFingers="5 3 2 1 2 1 2 3 5 3 2 1 2 1 2 3 5 3 2 1 2 1 2 3 5 3 2 1 4"
+/>
+
+The notes on the page are identical — only the feel changes. The right hand starts **off the beat** (after an eighth
+rest), which makes swing sound even more relaxed. On a 37-key keyboard, play the left hand an octave higher in bars 2 and 4.
+
+## At the piano
+
+1. **Left hand alone**, straight, at 80 BPM — the fingering 5-3-2-1-2-1-2-3 (finger 2 crosses over the thumb to B♭).
+2. Same, **swung**: say "doo-ba doo-ba" while you play. The short note is light, almost "thrown away".
+3. **Right hand alone**, swung. Accent the **second** eighth of a pair a little — in jazz the off-beats are often the
+   stronger ones.
+4. **Together**, slowly. When it grooves at 80, try 100 and 120.
+5. Try swing on something you already know: a C major scale in eighth notes, or *Twinkle* in eighths.
+
+Swing is a **feel**: listen to recordings of boogie-woogie piano and blues, and copy how it sounds rather than counting
+thirds of a beat.
+
+<Metronome client:visible lang="en" bpm={80} beats={4} />
+
+## Practise: tap the swing feel
+
+These rhythms are written the way swing **sounds**: tied triplets. Don't tap the tied notes — tap only on the number
+and on "let".
+
+<RhythmTapTrainer
+  client:visible lang="en" bpm={70}
+  patterns={[
+    "C4:1/3~ C4:1/3 C4:1/3 C4:1/3~ C4:1/3 C4:1/3 C4 C4 | C4:1/3~ C4:1/3 C4:1/3 C4 C4:2",
+    "C4 C4:1/3~ C4:1/3 C4:1/3 C4 C4:1/3~ C4:1/3 C4:1/3 | C4:1/3~ C4:1/3 C4:1/3 C4:1/3~ C4:1/3 C4:1/3 C4:2",
+    "C4:1/3~ C4:1/3 C4:1/3 C4:1/3~ C4:1/3 C4:1/3 C4:1/3~ C4:1/3 C4:1/3 C4:1/3~ C4:1/3 C4:1/3 | C4 r C4:2",
+    "C4:1/3 C4:1/3 C4:1/3 C4:1/3~ C4:1/3 C4:1/3 C4 C4:1/3~ C4:1/3 C4:1/3 | C4:1/3~ C4:1/3 C4:1/3 C4 C4:2",
+  ]}
+/>
+
+## Checkpoint
+
+- [ ] I can explain the difference between straight and swing eighths
+- [ ] I hear whether a recording is straight or swung
+- [ ] I play the boogie riff hands together with a relaxed swing at 100 BPM
+- [ ] I can swing a scale in eighth notes

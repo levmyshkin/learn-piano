@@ -1,0 +1,136 @@
+---
+title: Daily keyboard workout (15 minutes)
+description: A short everyday routine to learn the keyboard by heart. Use it every day of Level 0, and as a warm-up later.
+level: 0
+order: 8
+---
+
+import DailyWorkout from '@/components/trainers/daily-workout/DailyWorkout';
+import KeyboardDiagram from '@/components/diagrams/KeyboardDiagram.astro';
+import KeyboardGeographyTrainer from '@/components/trainers/keyboard-geography/KeyboardGeographyTrainer';
+import NameTheKeyTrainer from '@/components/trainers/name-the-key/NameTheKeyTrainer';
+import FingerNumbersTrainer from '@/components/trainers/finger-numbers/FingerNumbersTrainer';
+import StepsTrainer from '@/components/trainers/steps/StepsTrainer';
+
+Knowing the keyboard is a memory skill, and memory grows with **short daily repetition**, not long rare sessions.
+15 minutes a day for two weeks gives more than three hours once a week.
+
+Press **Start**: the timer walks you through the steps below and moves on by itself.
+When you finish, the day is marked, and your **days in a row** grow. This is saved in your browser only.
+
+<DailyWorkout
+  client:load
+  lang="en"
+  steps={[
+    { minutes: 1, title: 'Posture and hand check', href: '#posture-check' },
+    { minutes: 2, title: 'Black-key groups, eyes open and closed', href: '#black-key-groups' },
+    { minutes: 2, title: 'Landmark hunt: every C, F and G', href: '#landmark-hunt' },
+    { minutes: 2, title: 'Musical alphabet up, down and skipping', href: '#musical-alphabet' },
+    { minutes: 2, title: 'Name the key', href: '#name-the-key' },
+    { minutes: 2, title: 'Find the exact key (C4, G2…)', href: '#find-the-exact-key' },
+    { minutes: 2, title: 'Finger call-out', href: '#finger-call-out' },
+    { minutes: 2, title: 'Half steps and whole steps', href: '#half-and-whole-steps' },
+  ]}
+/>
+
+**Tips**
+
+- Say note names **out loud**. Hearing yourself makes the memory stronger.
+- When a step gets easy, make it harder: turn off note names, close your eyes, choose a faster speed.
+- A MIDI keyboard makes the trainers feel like the real thing: see [Connect a MIDI keyboard](/en/lessons/level-0/02-connect-midi-keyboard/).
+
+## Posture check
+
+Bench height, front half of the bench, relaxed shoulders, curved fingers.
+Go through the [one-minute setup check](/en/lessons/level-0/03-posture/).
+
+## Black-key groups
+
+Right hand up the keyboard: groups of two with fingers **2-3**, groups of three with **2-3-4**.
+Left hand down the keyboard: **3-2** and **4-3-2**. Do it once looking, then once with **eyes closed**.
+
+<KeyboardDiagram
+  lang="en" from="C3" to="B4"
+  highlight={[{ notes: ['C#', 'D#'], color: 'blue' }, { notes: ['F#', 'G#', 'A#'], color: 'yellow' }]}
+  fingers={[
+    { note: 'C#3', finger: 3 }, { note: 'D#3', finger: 2 }, { note: 'F#3', finger: 4 }, { note: 'G#3', finger: 3 }, { note: 'A#3', finger: 2 },
+    { note: 'C#4', finger: 2 }, { note: 'D#4', finger: 3 }, { note: 'F#4', finger: 2 }, { note: 'G#4', finger: 3 }, { note: 'A#4', finger: 4 },
+  ]}
+  markers={[{ note: 'G3', label: 'Left hand ←' }, { note: 'G4', label: 'Right hand →' }]}
+/>
+
+## Landmark hunt
+
+From the bottom to the top of your piano, play **every C** and say "C" each time.
+Then every **F**, then every **G** (G is the white key just right of the first black key in the group of three).
+Then use the trainer: it asks for random names.
+
+<KeyboardDiagram
+  lang="en" from="A0" to="C8"
+  highlight={[{ notes: ['C'], color: 'yellow' }, { notes: ['F'], color: 'green' }, { notes: ['G'], color: 'blue' }]}
+  caption="All Cs (yellow), Fs (green) and Gs (blue) on an 88-key piano."
+/>
+
+<KeyboardGeographyTrainer client:visible lang="en" />
+
+## Musical alphabet
+
+Play C D E F G A B C going **up** with any fingers, saying the names. Then come **down** saying them backwards:
+C B A G F E D C. The backwards alphabet is the hard part, so do it twice. Then start from other notes: from A, from F.
+
+<KeyboardDiagram
+  lang="en" from="C4" to="C5" labels="white"
+  arcs={[
+    { from: 'C4', to: 'D4' }, { from: 'D4', to: 'E4' }, { from: 'E4', to: 'F4' }, { from: 'F4', to: 'G4' },
+    { from: 'G4', to: 'A4' }, { from: 'A4', to: 'B4' }, { from: 'B4', to: 'C5' },
+  ]}
+  caption="Up: C D E F G A B C. Down: C B A G F E D C."
+/>
+
+**Skipping:** play every other white key and say the names: **C E G B D F A**.
+Later, when you read music, the notes on the lines and in the spaces of the staff skip just like this.
+
+<KeyboardDiagram
+  lang="en" from="C4" to="B5" labels="white"
+  highlight={[{ notes: ['C4', 'E4', 'G4', 'B4', 'D5', 'F5', 'A5'], color: 'yellow' }]}
+  arcs={[
+    { from: 'C4', to: 'E4' }, { from: 'E4', to: 'G4' }, { from: 'G4', to: 'B4' },
+    { from: 'B4', to: 'D5' }, { from: 'D5', to: 'F5' }, { from: 'F5', to: 'A5' },
+  ]}
+  caption="Skipping alphabet: C E G B D F A."
+/>
+
+## Name the key
+
+A key lights up. Say its name out loud, then click it (or play it on a MIDI keyboard).
+
+<NameTheKeyTrainer client:visible lang="en" />
+
+## Find the exact key
+
+Now the octave counts: C4 is Middle C, C3 is the C below it, C5 the C above. The C keys show their numbers to help you.
+
+<KeyboardGeographyTrainer client:visible lang="en" withOctave from="C2" to="B5" />
+
+## Finger call-out
+
+Hands on your knees (or on the keys in C position). Press **Start** and move the finger that is called.
+Begin at 3 seconds; when it is easy, choose 2 s or 1.5 s and turn off the picture hint.
+
+<FingerNumbersTrainer client:visible lang="en" mode="callout" />
+
+## Half and whole steps
+
+Name the step, then switch to **Play the step**.
+
+<StepsTrainer client:visible lang="en" />
+
+## When are you ready for Level 1?
+
+When all of these feel easy for a few days in a row, with note names turned off:
+
+- [ ] I find any white key in under 2 seconds
+- [ ] I find every C, F and G on my piano by touch
+- [ ] I say the musical alphabet backwards without stopping
+- [ ] I know finger numbers at 1.5-second call-out speed
+- [ ] I can tell half steps and whole steps, including E–F and B–C

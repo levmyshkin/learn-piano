@@ -1,0 +1,49 @@
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+.status button {
+  font: inherit;
+  padding: 4px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.warn {
+  color: var(--wrong);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.help {
+  margin-left: auto;
+}
+
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--correct);
+  vertical-align: middle;
+}
+
+.status button.sound {
+  margin-left: auto;
+}
+
+.sound + .help {
+  margin-left: 0;
+}

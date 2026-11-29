@@ -1,0 +1,81 @@
+---
+title: Landmark notes
+description: Seven notes to know instantly — Middle C, Treble G, Bass F and the C's — and how to read every other note from them.
+level: 1
+order: 3
+---
+
+import Staff from '@/components/notation/Staff';
+import KeyboardDiagram from '@/components/diagrams/KeyboardDiagram.astro';
+import NoteReadingTrainer from '@/components/trainers/note-reading/NoteReadingTrainer';
+
+Naming every note by counting lines from the bottom is slow. Good readers know a few **landmark notes** by sight,
+and read the others as **a step or a skip away** from the nearest landmark.
+
+## The landmarks
+
+<Staff
+  client:visible lang="en" clef="grand" labels
+  notes="C2 C3 F3 C4 G4 C5 C6"
+  caption="Low C, Bass C, Bass F, Middle C, Treble G, Treble C, High C."
+/>
+
+| Landmark | On the staff | How to remember |
+|----------|--------------|-----------------|
+| **Middle C** (C4) | One ledger line between the staves | The centre of everything |
+| **Treble G** (G4) | Line 2 of the treble staff | The treble (G) clef curls around it |
+| **Bass F** (F3) | Line 4 of the bass staff | The bass (F) clef's two dots surround it |
+| **Treble C** (C5) | Space 3 of the treble staff | An octave above Middle C, in the middle of the treble staff |
+| **Bass C** (C3) | Space 2 of the bass staff | An octave below Middle C, in the middle of the bass staff |
+| **High C** (C6) | Two ledger lines above the treble staff | Two octaves above Middle C |
+| **Low C** (C2) | Two ledger lines below the bass staff | Two octaves below Middle C |
+
+Look at the pattern: the C's are **mirror images** around Middle C — Treble C and Bass C are both in the middle of their staff,
+High C and Low C both sit on two ledger lines.
+
+<KeyboardDiagram
+  lang="en" from="C2" to="C6"
+  highlight={[{ notes: ['C4'], color: 'yellow' }, { notes: ['G4', 'F3'], color: 'green' }, { notes: ['C2', 'C3', 'C5', 'C6'], color: 'blue' }]}
+  markers={[{ note: 'C2', label: 'Low C' }, { note: 'F3', label: 'Bass F' }, { note: 'C4', label: 'Middle C' }, { note: 'G4', label: 'Treble G' }, { note: 'C6', label: 'High C' }]}
+  caption="The landmarks on the keyboard: C's in blue, Bass F and Treble G in green, Middle C in yellow."
+/>
+
+## Reading from a landmark
+
+To read any note, find the nearest landmark and count **steps** (line → next space) from it:
+
+<Staff
+  client:visible lang="en" clef="treble" labels
+  notes="G4:2 A4:2 G4:2 F4:2 G4:2 B4:2"
+  caption="From Treble G: one step up is A, one step down is F, a skip up is B."
+/>
+
+<Staff
+  client:visible lang="en" clef="bass" labels
+  notes="F3:2 E3:2 F3:2 G3:2 F3:2 D3:2"
+  caption="From Bass F: one step down is E, one step up is G, a skip down is D."
+/>
+
+## Practise: read the landmarks
+
+Name the note with a button, or play **exactly** that key (the C keys show octave numbers).
+With a MIDI keyboard, playing the real key is the best practice.
+
+<NoteReadingTrainer client:visible lang="en" clef="grand" notes="C3 F3 C4 G4 C5" />
+
+When those are easy, add Low C and High C:
+
+<NoteReadingTrainer client:visible lang="en" clef="grand" notes="C2 C3 F3 C4 G4 C5 C6" />
+
+Then read the notes **around** the landmarks — in the treble staff:
+
+<NoteReadingTrainer client:visible lang="en" clef="treble" notes="C4 D4 E4 F4 G4 A4 B4 C5" />
+
+…and in the bass staff:
+
+<NoteReadingTrainer client:visible lang="en" clef="bass" notes="C3 D3 E3 F3 G3 A3 B3 C4" />
+
+## Checkpoint
+
+- [ ] I recognise all seven landmarks instantly, on the staff and on the keyboard
+- [ ] I can read the notes one step above and below each landmark

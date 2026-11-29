@@ -1,0 +1,92 @@
+---
+title: Chord inversions
+description: The same chord with a different note at the bottom — and how inversions let your hand stay in one place.
+level: 2
+order: 10
+---
+
+import Staff from '@/components/notation/Staff';
+import KeyboardDiagram from '@/components/diagrams/KeyboardDiagram.astro';
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+import ChordTrainer from '@/components/trainers/chords/ChordTrainer';
+
+An **inversion** uses the same notes as the chord, but puts a **different note at the bottom**. It's still the same chord.
+
+## Root position, 1st and 2nd inversion
+
+| Name | Bottom note | C major |
+|------|-------------|---------|
+| **Root position** | the root | C – E – G |
+| **1st inversion** | the 3rd | E – G – C |
+| **2nd inversion** | the 5th | G – C – E |
+
+<Staff
+  client:visible lang="en" clef="treble" labels
+  notes="[C] C4+E4+G4:2 [C/E] E4+G4+C5:2 [C/G] G4+C5+E5:2"
+  caption="C major three ways: root position, 1st inversion (E at the bottom), 2nd inversion (G at the bottom)."
+/>
+
+To find an inversion: move the **bottom note up an octave**. Do it again for the next inversion.
+To recognise one: an inversion always has a **4th** (a bigger gap) somewhere — the **root is the top note of that 4th**.
+
+<KeyboardDiagram
+  lang="en" from="C4" to="B5" labels="white"
+  highlight={[{ notes: ['E4', 'G4', 'C5'], color: 'green' }]}
+  arcs={[{ from: 'E4', to: 'G4', label: '3rd' }, { from: 'G4', to: 'C5', label: '4th' }]}
+  caption="1st inversion E–G–C: the 4th is G–C, so the root is C."
+/>
+
+## Why inversions: smooth chord changes
+
+In root position, I – IV – V7 – I jumps all over the keyboard. With inversions the hand **stays in one place**
+and each note moves only a step or not at all. This is the standard left-hand pattern in C:
+
+<KeyboardDiagram
+  lang="en" from="C3" to="B3" labels="white"
+  highlight={[{ notes: ['C3', 'E3', 'G3'], color: 'green' }]}
+  fingers={[{ note: 'C3', finger: 5 }, { note: 'E3', finger: 3 }, { note: 'G3', finger: 1 }]}
+  caption="I: C – E – G (5-3-1)"
+/>
+
+<KeyboardDiagram
+  lang="en" from="C3" to="B3" labels="white"
+  highlight={[{ notes: ['C3', 'F3', 'A3'], color: 'blue' }]}
+  fingers={[{ note: 'C3', finger: 5 }, { note: 'F3', finger: 2 }, { note: 'A3', finger: 1 }]}
+  caption="IV: C – F – A (F major, 2nd inversion; 5-2-1)"
+/>
+
+<KeyboardDiagram
+  lang="en" from="A2" to="B3" labels="white"
+  highlight={[{ notes: ['B2', 'F3', 'G3'], color: 'yellow' }]}
+  fingers={[{ note: 'B2', finger: 5 }, { note: 'F3', finger: 2 }, { note: 'G3', finger: 1 }]}
+  caption="V7: B – F – G (G7 without D; 5-2-1). The little finger moves down from C to B."
+/>
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={70} title="I – IV – I – V7 – I with inversions"
+  notes="r:4 | r:4 | r:4 | r:4 | r:4"
+  lh="C3+E3+G3:4 | C3+F3+A3:4 | C3+E3+G3:4 | B2+F3+G3:4 | C3+E3+G3:4"
+  lhFingers="5+3+1 5+2+1 5+3+1 5+2+1 5+3+1"
+/>
+
+Now under a melody. The left hand plays these close chords, the right hand plays *Ode to Joy*:
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={80} title="Ode to Joy with close chords"
+  notes="E4 E4 F4 G4 | G4 F4 E4 D4 | C4 C4 D4 E4 | E4:1.5 D4:0.5 D4:2 | E4 E4 F4 G4 | G4 F4 E4 D4 | C4 C4 D4 E4 | D4:1.5 C4:0.5 C4:2"
+  fingers="3 3 4 5 5 4 3 2 1 1 2 3 3 2 2 3 3 4 5 5 4 3 2 1 1 2 3 2 1 1"
+  lh="C3+E3+G3:4 | B2+F3+G3:4 | C3+E3+G3:4 | B2+F3+G3:4 | C3+E3+G3:4 | B2+F3+G3:4 | C3+E3+G3:4 | B2+F3+G3:2 C3+E3+G3:2"
+  lhFingers="5+3+1 5+2+1 5+3+1 5+2+1 5+3+1 5+2+1 5+3+1 5+2+1 5+3+1"
+/>
+
+The same pattern works in every key. In G: G–B–D, G–C–E (IV), F♯–C–D (V7). In F: F–A–C, F–B♭–D (IV), E–B♭–C (V7).
+
+## Practise: inversions
+
+<ChordTrainer client:visible lang="en" chords={['C', 'F', 'G', 'Am', 'Dm', 'Em']} modes={['inversion', 'identify']} />
+
+## Checkpoint
+
+- [ ] I can play C, F and G major in root position, 1st and 2nd inversion
+- [ ] I can find the root of an inverted triad (top note of the 4th)
+- [ ] I play I – IV – I – V7 – I with the left hand in C, G and F without looking

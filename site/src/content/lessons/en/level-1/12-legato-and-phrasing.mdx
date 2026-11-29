@@ -1,0 +1,66 @@
+---
+title: Legato, staccato and phrasing
+description: Smooth or detached notes, slurs and staccato dots, and shaping a phrase like a sentence.
+level: 1
+order: 12
+---
+
+import Staff from '@/components/notation/Staff';
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+
+The same notes can sound **singing** or **bouncy**, depending on how you connect them. This is called **articulation**.
+
+## Legato — smooth
+
+**Legato** means *tied together*: no gap between the notes. The next key goes down **exactly as** the previous one comes up,
+like walking — one foot lifts while the other lands.
+
+In music, legato is shown with a curved line over or under the notes: a **slur**.
+
+<Staff client:visible lang="en" clef="treble" time="4/4" labels notes="(C4 D4 E4 F4 | G4:4)" caption="A slur: play all these notes smoothly connected." />
+
+<MelodyPlayer client:visible lang="en" clef="treble" time="4/4" tempo={80} title="Legato" notes="(C4 D4 E4 F4 | G4 F4 E4 D4 | C4:4)" fingers="1 2 3 4 5 4 3 2 1" />
+
+**Practise:** in C position play C–D slowly. Hold C down until D is pressed, then let C up. Listen: no gap, but no blur either.
+
+## Staccato — short
+
+**Staccato** means *detached*: short notes with silence between them. It is shown with a **dot** above or below the note
+(not after it — a dot *after* a note makes it longer!).
+
+<Staff client:visible lang="en" clef="treble" time="4/4" labels notes="C4' D4' E4' F4' | G4:4" caption="Staccato dots: play each note short and light." />
+
+<MelodyPlayer client:visible lang="en" clef="treble" time="4/4" tempo={80} title="Staccato" notes="C4' D4' E4' F4' | G4' F4' E4' D4' | C4:4" fingers="1 2 3 4 5 4 3 2 1" />
+
+**How:** a quick, light bounce from the wrist, as if the key were hot. Keep the fingers close to the keys.
+
+## Mixing both
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" tempo={90} title="Legato and staccato"
+  notes="(C4 D4 E4 F4) | G4' G4' G4:2 | (F4 E4 D4 E4) | C4' C4' C4:2"
+  fingers="1 2 3 4 5 5 5 4 3 2 3 1 1 1"
+/>
+
+## Phrasing — music in sentences
+
+A **phrase** is a musical sentence, usually **2 or 4 bars** long. Like a spoken sentence it has a shape:
+
+- it **moves towards** an important note (often the highest or the longest),
+- and **relaxes** at the end — the last note softer, like a sentence ending with a full stop.
+
+Between phrases, **"breathe"**: lift the hand a tiny bit so the music can start the next sentence.
+*Ode to Joy* has two phrases of four bars. Here each phrase is under one slur:
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" tempo={80} title="Ode to Joy — in phrases"
+  notes="!mp (E4 E4 F4 G4 | G4 F4 E4 D4 | C4 C4 D4 E4 | E4 D4 D4:2) | !mf (E4 E4 F4 G4 | G4 F4 E4 D4 | C4 C4 D4 E4 | !mp D4 C4 C4:2)"
+  fingers="3 3 4 5 5 4 3 2 1 1 2 3 3 2 2 3 3 4 5 5 4 3 2 1 1 2 3 2 1 1"
+/>
+
+## Checkpoint
+
+- [ ] I can play a five-finger pattern legato, without gaps and without blur
+- [ ] I can play it staccato with a light wrist bounce
+- [ ] I can see slurs and staccato dots in music and play them
+- [ ] I "breathe" between phrases

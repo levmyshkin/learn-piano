@@ -1,0 +1,128 @@
+---
+title: Your first sounds
+description: Explore the keyboard, play loud and soft, improvise on the black keys and play your first tune.
+level: 0
+order: 6
+---
+
+import KeyboardDiagram from '@/components/diagrams/KeyboardDiagram.astro';
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+
+Time to play. Before reading any music, get to know how the instrument sounds and feels.
+Sit as in [Sitting at the piano](/en/lessons/level-0/03-posture/) and keep your fingers curved.
+
+## Explore: low, middle, high
+
+1. Play the **lowest key** with your left hand, then the **highest** with your right hand.
+2. Walk from the middle to the right, one white key at a time: the sound gets **higher**.
+3. Walk from the middle to the left: the sound gets **lower**.
+4. Play a few keys **together** at the bottom, then at the top. Low notes sound dark and heavy, high notes bright and light.
+
+<KeyboardDiagram
+  lang="en" from="A0" to="C8"
+  highlight={[{ notes: ['A0', 'B0', 'C1', 'D1', 'E1', 'F1', 'G1'], color: 'blue' }, { notes: ['C4'], color: 'yellow' }, { notes: ['C7', 'D7', 'E7', 'F7', 'G7', 'A7', 'B7', 'C8'], color: 'green' }]}
+  markers={[{ note: 'D1', label: 'Low — dark' }, { note: 'C4', label: 'Middle' }, { note: 'F7', label: 'High — bright' }]}
+  caption="Left side = low sounds, right side = high sounds."
+/>
+
+## Loud and soft
+
+On a piano, **how fast the key goes down** decides how loud the note is:
+
+- **Soft (piano, *p*):** let the finger sink slowly into the key, with little arm weight.
+- **Loud (forte, *f*):** drop more arm weight, faster. Still no hitting, and stay relaxed.
+
+**Exercise:** play Middle C four times very softly, four times loudly, then go from soft to loud and back.
+
+## Black-key groups
+
+The black keys are your map. This exercise teaches your hands to find them by touch:
+
+- **Right hand:** play every **group of two** from the middle to the top with fingers **2-3** together, then every **group of three** with **2-3-4**.
+- **Left hand:** the same from the middle to the bottom, fingers **3-2** and **4-3-2**.
+- Then try it with your **eyes closed**: feel the gaps between the groups.
+
+<KeyboardDiagram
+  lang="en" from="C3" to="B4"
+  highlight={[{ notes: ['C#', 'D#'], color: 'blue' }, { notes: ['F#', 'G#', 'A#'], color: 'yellow' }]}
+  fingers={[
+    { note: 'C#3', finger: 3 }, { note: 'D#3', finger: 2 }, { note: 'F#3', finger: 4 }, { note: 'G#3', finger: 3 }, { note: 'A#3', finger: 2 },
+    { note: 'C#4', finger: 2 }, { note: 'D#4', finger: 3 }, { note: 'F#4', finger: 2 }, { note: 'G#4', finger: 3 }, { note: 'A#4', finger: 4 },
+  ]}
+  markers={[{ note: 'G3', label: 'Left hand' }, { note: 'G4', label: 'Right hand' }]}
+  caption="Groups of two with fingers 2-3, groups of three with 2-3-4 (left hand: 3-2 and 4-3-2)."
+/>
+
+## Black-key improvisation
+
+The five black keys form a **pentatonic scale**: any order of them sounds good together. That makes them perfect for your first improvisation.
+
+1. **Left hand:** hold or slowly repeat F♯ and C♯ low on the keyboard (a steady "boom… boom…").
+2. **Right hand:** play any black keys in the middle and higher. Repeat little patterns, go up and down, play slow and fast, soft and loud.
+3. There are no wrong notes. Listen and enjoy the sound for 2–3 minutes.
+
+<KeyboardDiagram
+  lang="en" from="C2" to="B4"
+  highlight={[{ notes: ['F#2', 'C#3'], color: 'blue' }, { notes: ['C#4', 'D#4', 'F#4', 'G#4', 'A#4', 'C#', 'D#', 'F#', 'G#', 'A#'], color: 'yellow' }]}
+  markers={[{ note: 'G2', label: 'Left hand: F♯ + C♯' }, { note: 'F4', label: 'Right hand: any black keys' }]}
+  caption="Only black keys: the left hand keeps a low F♯–C♯, the right hand improvises."
+/>
+
+## Your first tune: "Hot Cross Buns"
+
+This old English street song uses only **three neighbouring keys**. Play it with the right hand on the **group of three black keys**,
+fingers **2-3-4** on F♯, G♯, A♯:
+
+<KeyboardDiagram
+  lang="en" from="C4" to="B4" labels="all"
+  highlight={[{ notes: ['F#4', 'G#4', 'A#4'], color: 'yellow' }]}
+  fingers={[{ note: 'F#4', finger: 2 }, { note: 'G#4', finger: 3 }, { note: 'A#4', finger: 4 }]}
+  caption="Right hand on the three black keys: fingers 2-3-4."
+/>
+
+Read it as fingers: each number is one beat, "–" means hold one more beat.
+In the third bar the notes are **twice as fast**: two notes on each beat ("one a penny, two a penny").
+
+```
+4 3 2 –  |  4 3 2 –  |  2 2 2 2   3 3 3 3  |  4 3 2 –
+```
+
+**Play it** — listen first, then play along. The blue key shows the note that sounds:
+
+<MelodyPlayer
+  client:visible lang="en" tempo={90}
+  notes="A#4 G#4 F#4:2 | A#4 G#4 F#4:2 | F#4:0.5 F#4:0.5 F#4:0.5 F#4:0.5 G#4:0.5 G#4:0.5 G#4:0.5 G#4:0.5 | A#4 G#4 F#4:2"
+  fingers="4 3 2 4 3 2 2 2 2 2 3 3 3 3 4 3 2"
+/>
+
+Now play the same tune on **white keys**, in C position: fingers **3-2-1** on E, D, C.
+
+<KeyboardDiagram
+  lang="en" from="C4" to="B4" labels="white"
+  highlight={[{ notes: ['C4', 'D4', 'E4'], color: 'green' }]}
+  fingers={[{ note: 'C4', finger: 1 }, { note: 'D4', finger: 2 }, { note: 'E4', finger: 3 }]}
+  caption="The same tune on white keys: E D C with fingers 3-2-1."
+/>
+
+```
+3 2 1 –  |  3 2 1 –  |  1 1 1 1   2 2 2 2  |  3 2 1 –
+E D C       E D C       C C C C   D D D D     E D C
+```
+
+**Play it:**
+
+<MelodyPlayer
+  client:visible lang="en" tempo={90}
+  notes="E4 D4 C4:2 | E4 D4 C4:2 | C4:0.5 C4:0.5 C4:0.5 C4:0.5 D4:0.5 D4:0.5 D4:0.5 D4:0.5 | E4 D4 C4:2"
+  fingers="3 2 1 3 2 1 1 1 1 1 2 2 2 2 3 2 1"
+/>
+
+You just played the same melody starting from two different places. This is called **transposing**.
+Then try it with the **left hand**, an octave lower.
+
+## Checkpoint
+
+- [ ] I can tell low, middle and high on the keyboard by ear
+- [ ] I can play a note softly and loudly on purpose
+- [ ] I find groups of two and three black keys with my eyes closed
+- [ ] I can play "Hot Cross Buns" on black keys and on white keys

@@ -1,0 +1,125 @@
+---
+title: The ii–V–I progression
+description: The most important chord progression in jazz and much of pop and classical music — how it works, smooth guide-tone voicings, the minor ii–V–i, and practising it in every key.
+level: 3
+order: 13
+---
+
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+import KeyboardDiagram from '@/components/diagrams/KeyboardDiagram.astro';
+import ChordTrainer from '@/components/trainers/chords/ChordTrainer';
+
+Take the **ii7**, the **V7** and the **Imaj7** of a key and play them in a row: **Dm7 – G7 – Cmaj7** in C major. This
+three-chord progression, **ii–V–I**, is the backbone of jazz, appears in countless pop songs, and is a classical
+cadence in disguise (ii is a substitute for IV, so ii–V–I = subdominant → dominant → tonic).
+
+## Why it flows
+
+The roots move **down a fifth** each time — D → G → C — which is a step **anticlockwise** on the circle of fifths, the
+strongest root movement there is. Each chord "leads" into the next.
+
+| Key | ii7 | V7 | Imaj7 |
+|-----|-----|----|-------|
+| C | Dm7 | G7 | Cmaj7 |
+| F | Gm7 | C7 | Fmaj7 |
+| B♭ | Cm7 | F7 | B♭maj7 |
+| E♭ | Fm7 | B♭7 | E♭maj7 |
+| G | Am7 | D7 | Gmaj7 |
+| D | Em7 | A7 | Dmaj7 |
+
+## Guide tones: the 3rd and the 7th
+
+The **3rd** and **7th** of a chord decide its type (major or minor, maj7 or 7). They are called **guide tones**. In a
+ii–V–I they move beautifully — each one either **stays** or moves **a half step down**:
+
+| | Dm7 | → | G7 | → | Cmaj7 |
+|---|---|---|---|---|---|
+| 7th / 3rd | **C** (7th) | ↓ ½ | **B** (3rd) | stays | **B** (7th) |
+| 3rd / 7th | **F** (3rd) | stays | **F** (7th) | ↓ ½ | **E** (3rd) |
+
+<KeyboardDiagram
+  lang="en" from="A3" to="G4" labels="white"
+  highlight={[{ notes: ['C4', 'F4'], color: 'blue' }, { notes: ['B3'], color: 'yellow' }, { notes: ['E4'], color: 'green' }]}
+  arcs={[{ from: 'B3', to: 'C4', label: '½' }, { from: 'E4', to: 'F4', label: '½' }]}
+  caption="Guide tones of Dm7 (C, F — blue) → G7 (B, F) → Cmaj7 (B, E). Only one note moves each time, by a half step."
+/>
+
+Play it: left hand the **roots**, right hand only the **two guide tones**. It's just two notes, yet it sounds
+complete:
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={70} title="ii–V–I in C: roots + guide tones"
+  notes="[Dm7] C4+F4:4 | [G7] B3+F4:4 | [Cmaj7] B3+E4:4 | B3+E4:4"
+  fingers="1+4 1+5 1+4 1+4"
+  lh="D3:4 | G2:4 | C3:4 | C3:4"
+  lhFingers="2 5 1 1"
+/>
+
+Add one more note on top (the 5th of each chord) for a fuller sound — still moving as little as possible:
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={70} title="ii–V–I in C: three-note voicings"
+  notes="[Dm7] C4+F4+A4:4 | [G7] B3+F4+G4:4 | [Cmaj7] B3+E4+G4:4 | B3+E4+G4:4"
+  fingers="1+3+5 1+4+5 1+3+5 1+3+5"
+  lh="D3:4 | G2:4 | C3:4 | C3:4"
+  lhFingers="2 5 1 1"
+/>
+
+The same shapes in **F major** (Gm7 – C7 – Fmaj7), moved up a fourth:
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={70} keySig="F" title="ii–V–I in F"
+  notes="[Gm7] F4+Bb4+D5:4 | [C7] E4+Bb4+C5:4 | [Fmaj7] E4+A4+C5:4 | E4+A4+C5:4"
+  fingers="1+3+5 1+4+5 1+3+5 1+3+5"
+  lh="G2:4 | C3:4 | F2:4 | F2:4"
+  lhFingers="5 1 5 5"
+/>
+
+## A melody over ii–V–I
+
+A line that walks through the chords — each bar spells its chord, and the last bar lands on the 3rd of C. The left
+hand chords are played automatically from the symbols:
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" tempo={90} accompany title="Walking through ii–V–I"
+  notes="[Dm7] F4 A4 C5 A4 | [G7] B4 G4 F4 D4 | [Cmaj7] E4:4"
+  fingers="2 3 5 3 4 3 2 1 2"
+/>
+
+## The minor ii–V–i
+
+In minor keys the ii chord is **half-diminished** and the i chord is minor: **Dm7♭5 – G7 – Cm**. The guide tones move
+the same way, with A♭ and E♭ from C minor:
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={70} keySig="Eb" title="Minor ii–V–i in C minor"
+  notes="[Dm7b5] C4+F4+Ab4:4 | [G7] Bn3+F4+G4:4 | [Cm] C4+Eb4+G4:4 | C4+Eb4+G4:4"
+  fingers="1+3+5 1+4+5 1+3+5 1+3+5"
+  lh="D3:4 | G2:4 | C3:4 | C3:4"
+  lhFingers="2 5 1 1"
+/>
+
+(B is natural in G7 — the raised 7th of C harmonic minor — so it gets a natural sign.)
+
+## At the piano
+
+1. Play the guide-tone version in **C**, then follow the table: **F, B♭, E♭, G, D**. Say the chord names aloud.
+2. Notice the pattern: from any ii7, keep the top note and lower the other by a half step → V7; then keep the other
+   and lower the first → Imaj7.
+3. Add the 5th on top (three-note voicings).
+4. Play the minor ii–V–i in C minor and A minor (Bm7♭5 – E7 – Am).
+5. Loop it: Dm7 – G7 – Cmaj7 – Cmaj7, four bars, until it flows without stopping. Then try it with a swing rhythm in the
+   left hand.
+
+## Practise: chords of ii–V–I
+
+Build the ii–V–I chords of C, F and B♭:
+
+<ChordTrainer client:visible lang="en" chords={['Dm7', 'G7', 'Cmaj7', 'Gm7', 'C7', 'Fmaj7', 'Cm7', 'F7', 'Bbmaj7']} modes={['build', 'identify']} />
+
+## Checkpoint
+
+- [ ] I can explain why ii–V–I sounds so strong (roots down a fifth; ii stands for IV)
+- [ ] I play ii–V–I with guide tones in C, F, B♭, G and D
+- [ ] I can name the ii7, V7 and Imaj7 of any major key from the circle of fifths
+- [ ] I play the minor ii–V–i in C minor

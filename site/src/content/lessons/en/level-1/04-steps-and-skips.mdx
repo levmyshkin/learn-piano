@@ -1,0 +1,66 @@
+---
+title: Steps and skips
+description: Read music by distance — repeats, steps and skips — the way fluent readers do.
+level: 1
+order: 4
+---
+
+import Staff from '@/components/notation/Staff';
+import KeyboardDiagram from '@/components/diagrams/KeyboardDiagram.astro';
+import StepsSkipsTrainer from '@/components/trainers/steps-skips/StepsSkipsTrainer';
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+
+Fluent readers don't name every note. They see the **first note**, then the **direction** and the **distance** to the next one:
+same, up or down; repeat, step or skip.
+
+## Repeat, step, skip
+
+- **Repeat**: the same line or space — play the **same key** again.
+- **Step** (a 2nd): line → the next space, or space → the next line — the **next white key**.
+- **Skip** (a 3rd): line → the next line, or space → the next space — **skip one white key**.
+
+<Staff
+  client:visible lang="en" clef="treble" labels
+  notes="E4:2 E4:2 | E4:2 F4:2 | E4:2 G4:2 | G4:2 F4:2 | G4:2 E4:2" time="4/4"
+  caption="Repeat (E–E), step up (E–F), skip up (E–G), step down (G–F), skip down (G–E)."
+/>
+
+<KeyboardDiagram
+  lang="en" from="C4" to="B4" labels="white"
+  highlight={[{ notes: ['E4'], color: 'yellow' }, { notes: ['F4'], color: 'green' }, { notes: ['G4'], color: 'blue' }]}
+  arcs={[{ from: 'E4', to: 'F4', label: 'step' }, { from: 'E4', to: 'G4', label: 'skip' }]}
+  caption="On the keyboard: a step is the next white key, a skip jumps over one white key."
+/>
+
+## Seeing it quickly
+
+- **Line → line** or **space → space** next to each other is always a **skip**.
+- **Line → space** next to each other is always a **step**.
+- Notes going **up** on the staff go **right** on the keyboard; **down** goes **left**.
+
+## Read a melody by steps and skips
+
+Start on the first note, then only think *"step up, step up, skip down…"*:
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" tempo={80}
+  notes="C4 D4 E4 C4 | E4 F4 G4:2 | G4 E4 F4 D4 | E4 C4 C4:2"
+  fingers="1 2 3 1 3 4 5 5 3 4 2 3 1 1"
+/>
+
+1. Find the first note: Middle C, right-hand thumb.
+2. Say the moves out loud: *step up, step up, skip down, skip up, step up, step up…*
+3. Play it slowly, saying the moves; then listen to the player and compare.
+
+## Practise: steps and skips
+
+<StepsSkipsTrainer client:visible lang="en" clef="treble" />
+
+In the bass staff:
+
+<StepsSkipsTrainer client:visible lang="en" clef="bass" />
+
+## Checkpoint
+
+- [ ] I can see repeat, step and skip without counting lines
+- [ ] I can play a short melody by reading only the first note and then the moves

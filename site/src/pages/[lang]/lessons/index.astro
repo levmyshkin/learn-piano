@@ -1,0 +1,46 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { langStaticPaths, type Lang } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import { localizePath } from '@/i18n/utils';
+import { getLessons } from '@/lib/lessons';
+
+export function getStaticPaths() {
+  return langStaticPaths();
+}
+
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+const lessons = await getLessons(lang);
+---
+
+<BaseLayout lang={lang} title={t.lessons.title}>
+  <h1>{t.lessons.title}</h1>
+  {
+    t.levels.map((level, i) => {
+      const levelLessons = lessons.filter((l) => l.entry.data.level === i);
+      return (
+        <section class="card">
+          <h2>
+            {t.lessons.level(i)}. {level.name}
+          </h2>
+          <p class="muted">
+            {level.time} · {level.goal}
+          </p>
+          {levelLessons.length > 0 ? (
+            <ol>
+              {levelLessons.map((lesson) => (
+                <li>
+                  <a href={localizePath(lang, `lessons/${lesson.slug}`)}>{lesson.entry.data.title}</a>
+                  {lesson.isFallback && <span class="muted"> (EN)</span>}
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <p class="muted">{t.lessons.comingSoon}</p>
+          )}
+        </section>
+      );
+    })
+  }
+</BaseLayout>

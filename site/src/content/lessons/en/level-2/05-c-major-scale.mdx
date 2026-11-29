@@ -1,0 +1,120 @@
+---
+title: "The major scale: C major"
+description: How a major scale is built, and how to play C major with the thumb passing under and fingers crossing over.
+level: 2
+order: 5
+---
+
+import Staff from '@/components/notation/Staff';
+import KeyboardDiagram from '@/components/diagrams/KeyboardDiagram.astro';
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+import ScaleTrainer from '@/components/trainers/scale/ScaleTrainer';
+
+A **scale** is eight notes in a row, step by step, from one note (the **tonic**) up to the same note an octave higher.
+Scales are the "alphabet" of keys: practising them trains even fingers, smooth thumb movement and knowledge of the keyboard.
+
+## How a major scale is built
+
+Every **major** scale has the same pattern of whole steps (**W**) and half steps (**H**):
+
+**W – W – H – W – W – W – H**
+
+C major uses only white keys, because the two white-key half steps (E–F and B–C) fall exactly where the pattern needs them:
+
+<KeyboardDiagram
+  lang="en" from="C4" to="C5" labels="white"
+  highlight={[{ notes: ['C4', 'C5'], color: 'yellow' }]}
+  arcs={[
+    { from: 'C4', to: 'D4', label: 'W' }, { from: 'D4', to: 'E4', label: 'W' }, { from: 'E4', to: 'F4', label: 'H' },
+    { from: 'F4', to: 'G4', label: 'W' }, { from: 'G4', to: 'A4', label: 'W' }, { from: 'A4', to: 'B4', label: 'W' },
+    { from: 'B4', to: 'C5', label: 'H' },
+  ]}
+  caption="C major: W W H W W W H. Two groups of four notes (C D E F + G A B C), each W W H, joined by a whole step."
+/>
+
+## Fingering: thumb under, finger over
+
+Five fingers, eight notes — so the hand has to **move without a break**.
+
+**Right hand, going up: 1 2 3 – 1 2 3 4 5.** After finger 3 plays E, the **thumb passes under** the hand to play F.
+**Going down: 5 4 3 2 1 – 3 2 1.** After the thumb plays F, **finger 3 crosses over** the thumb to play E.
+
+<KeyboardDiagram
+  lang="en" from="C4" to="C5" labels="white"
+  highlight={[{ notes: ['E4', 'F4'], color: 'yellow' }]}
+  fingers={[
+    { note: 'C4', finger: 1 }, { note: 'D4', finger: 2 }, { note: 'E4', finger: 3 }, { note: 'F4', finger: 1 },
+    { note: 'G4', finger: 2 }, { note: 'A4', finger: 3 }, { note: 'B4', finger: 4 }, { note: 'C5', finger: 5 },
+  ]}
+  arcs={[{ from: 'E4', to: 'F4', label: 'thumb under' }]}
+  caption="Right hand: thumb under after E (going up), finger 3 over the thumb (going down)."
+/>
+
+**Left hand, going up: 5 4 3 2 1 – 3 2 1.** After the thumb plays G, **finger 3 crosses over** to A.
+**Going down: 1 2 3 – 1 2 3 4 5.** After finger 3 plays A, the **thumb passes under** to G.
+
+<KeyboardDiagram
+  lang="en" from="C3" to="C4" labels="white"
+  highlight={[{ notes: ['G3', 'A3'], color: 'yellow' }]}
+  fingers={[
+    { note: 'C3', finger: 5 }, { note: 'D3', finger: 4 }, { note: 'E3', finger: 3 }, { note: 'F3', finger: 2 },
+    { note: 'G3', finger: 1 }, { note: 'A3', finger: 3 }, { note: 'B3', finger: 2 }, { note: 'C4', finger: 1 },
+  ]}
+  arcs={[{ from: 'G3', to: 'A3', label: 'finger 3 over' }]}
+  caption="Left hand: finger 3 over the thumb after G (going up), thumb under after A (going down)."
+/>
+
+### How to pass the thumb smoothly
+
+- Keep the **wrist level** and the **elbow loose** — the arm glides sideways a little; the thumb doesn't jerk.
+- Start moving the thumb **early**: while 2 and 3 play, the thumb is already travelling under the hand.
+- Practise the **pivot** alone first: C D E F E D C (1 2 3 1 3 2 1), slowly and legato.
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" tempo={70} labels title="Thumb-under pivot"
+  notes="(C4 D4 E4 F4 | E4 D4 C4:2) | (E4 F4 G4 F4 | E4:4)"
+  fingers="1 2 3 1 3 2 1 3 1 2 1 3"
+/>
+
+## The C major scale
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" tempo={80} labels title="C major scale — right hand"
+  notes="C4 D4 E4 F4 | G4 A4 B4 C5 | B4 A4 G4 F4 | E4 D4 C4:2"
+  fingers="1 2 3 1 2 3 4 5 4 3 2 1 3 2 1"
+/>
+
+The famous carol *Joy to the World* begins with the C major scale going **down** — finger 3 crosses over at E:
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" tempo={80} counts title="Joy to the World (first line)"
+  notes="C5:2 B4:1.5 A4:0.5 | G4:3 F4 | E4:2 D4:2 | C4:4"
+  fingers="5 4 3 2 1 3 2 1"
+/>
+
+## Both hands: contrary motion
+
+Start with both hands on C, an octave apart, and move **away from each other**. Now both hands use the **same fingers at the same time** —
+both thumbs pass under together. A great first hands-together scale.
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={70} title="C major — contrary motion"
+  notes="C4 D4 E4 F4 | G4 A4 B4 C5 | B4 A4 G4 F4 | E4 D4 C4:2"
+  fingers="1 2 3 1 2 3 4 5 4 3 2 1 3 2 1"
+  lh="C3 B2 A2 G2 | F2 E2 D2 C2 | D2 E2 F2 G2 | A2 B2 C3:2"
+  lhFingers="1 2 3 1 2 3 4 5 4 3 2 1 3 2 1"
+/>
+
+## Practise: play the scale
+
+The trainer checks every note and shows the finger. Turn off **Show the next key** when you know the way.
+
+<ScaleTrainer client:visible lang="en" scale="C" hand="right" />
+
+<ScaleTrainer client:visible lang="en" scale="C" hand="left" />
+
+## Checkpoint
+
+- [ ] I can explain the pattern W W H W W W H
+- [ ] I play C major up and down with each hand, correct fingering, without stopping at the thumb
+- [ ] I play C major in contrary motion, hands together

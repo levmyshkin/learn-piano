@@ -1,0 +1,84 @@
+---
+title: Eighth notes
+description: Two notes in one beat — eighth notes, beams, eighth rests and counting "1 & 2 &".
+level: 2
+order: 2
+---
+
+import Staff from '@/components/notation/Staff';
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+import Metronome from '@/components/piano/Metronome';
+import RhythmTapTrainer from '@/components/trainers/rhythm-tap/RhythmTapTrainer';
+
+So far the shortest note was the quarter note — one beat. Now we split the beat in two.
+
+## The eighth note
+
+An **eighth note** lasts **half a beat**. **Two eighths = one quarter.**
+
+- A single eighth note has a **flag** on its stem.
+- Two or more eighth notes are joined by a **beam** — a thick line — usually in groups of one beat.
+
+<Staff
+  client:visible lang="en" clef="treble" time="4/4" counts
+  notes="C5 C5 C5:0.5 C5:0.5 C5:0.5 C5:0.5 | C5:0.5 C5:0.5 C5:0.5 C5:0.5 C5:0.5 C5:0.5 C5:0.5 C5:0.5"
+  caption="Quarters and eighths. Under each note: what you say while counting."
+/>
+
+## Counting "1 & 2 &"
+
+Split every beat into **"number – and"**: **1 & 2 & 3 & 4 &**. The number is the beat, **&** is the half-way point.
+Quarter notes are played on the numbers; eighth notes on the numbers **and** on the "&".
+
+Count out loud with the metronome at 60 BPM — **one click per number**, "&" exactly between the clicks:
+
+<Metronome client:visible lang="en" bpm={60} beats={4} />
+
+## The eighth rest
+
+An **eighth rest** is half a beat of silence. It looks like a small **7** with a dot.
+
+<Staff
+  client:visible lang="en" clef="treble" time="4/4" counts
+  notes="C5:0.5 r:0.5 C5:0.5 r:0.5 C5 C5 | r:0.5 C5:0.5 C5:0.5 C5:0.5 C5:2"
+  caption="Eighth rests: count the &, but don't play on it."
+/>
+
+## Hear it
+
+*Hot Cross Buns* in its real rhythm: the third bar has eighth notes.
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" tempo={80} counts title="Hot Cross Buns"
+  notes="E4 D4 C4:2 | E4 D4 C4:2 | C4:0.5 C4:0.5 C4:0.5 C4:0.5 D4:0.5 D4:0.5 D4:0.5 D4:0.5 | E4 D4 C4:2"
+  fingers="3 2 1 3 2 1 1 1 1 1 2 2 2 2 3 2 1"
+/>
+
+A five-finger pattern in eighth notes — play it with the right hand, then the left:
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" tempo={70} counts title="Eighth-note five-finger pattern"
+  notes="C4:0.5 D4:0.5 E4:0.5 F4:0.5 G4:0.5 F4:0.5 E4:0.5 D4:0.5 | C4:0.5 E4:0.5 D4:0.5 F4:0.5 E4:0.5 G4:0.5 F4:0.5 D4:0.5 | C4:4"
+  fingers="1 2 3 4 5 4 3 2 1 3 2 4 3 5 4 2 1"
+/>
+
+## Practise: tap eighth notes
+
+Tap **every** note, also the fast ones. Keep the tempo low at first.
+
+<RhythmTapTrainer
+  client:visible lang="en" bpm={60}
+  patterns={[
+    "C4 C4 C4:0.5 C4:0.5 C4 | C4:0.5 C4:0.5 C4:0.5 C4:0.5 C4:2",
+    "C4:0.5 C4:0.5 C4 C4:0.5 C4:0.5 C4 | C4:2 C4:2",
+    "C4 C4:0.5 C4:0.5 C4:2 | C4:0.5 C4:0.5 C4:0.5 C4:0.5 C4 C4",
+    "C4:0.5 r:0.5 C4:0.5 r:0.5 C4 C4 | C4:0.5 C4:0.5 C4 C4:2",
+    "r:0.5 C4:0.5 C4 r:0.5 C4:0.5 C4 | C4:4",
+  ]}
+/>
+
+## Checkpoint
+
+- [ ] I know that two eighth notes last as long as one quarter
+- [ ] I count "1 & 2 & 3 & 4 &" out loud, steady with the metronome
+- [ ] I can tap the eighth-note rhythms above at 70 BPM

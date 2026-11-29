@@ -1,0 +1,105 @@
+.player {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px 16px;
+  margin: 16px 0 24px;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+}
+
+.play {
+  font: inherit;
+  font-weight: 700;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: none;
+  background: var(--accent);
+  color: var(--bg);
+  cursor: pointer;
+}
+
+.tempo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tempo span {
+  min-width: 4.5em;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.score {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 0;
+  margin-bottom: 14px;
+}
+
+.bar {
+  display: flex;
+  gap: 4px;
+  padding: 0 10px;
+  border-left: 2px solid var(--border);
+}
+
+.bar:last-child {
+  border-right: 2px solid var(--border);
+}
+
+.note {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 2px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  transition: background-color 0.1s;
+}
+
+.current {
+  background: #9cc3ea;
+  border-color: #2f6db0;
+  color: #111;
+}
+
+.rest {
+  opacity: 0.5;
+}
+
+.main {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.sub {
+  font-size: 0.7rem;
+  opacity: 0.75;
+}
+
+.hand {
+  align-self: center;
+  min-width: 2.6em;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.repeat {
+  align-self: center;
+  font-size: 1.3rem;
+  color: var(--muted);
+  padding: 0 2px;
+}

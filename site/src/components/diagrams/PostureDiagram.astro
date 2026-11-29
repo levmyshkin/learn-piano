@@ -1,0 +1,108 @@
+---
+// Side view of a pianist at the keyboard, with the main posture points labelled.
+import { pick, type Lang } from '@/i18n/config';
+
+interface Props {
+  lang: Lang;
+}
+
+const text = {
+  en: {
+    title: 'Sitting at the piano (side view)',
+    shoulders: 'Relaxed shoulders',
+    back: 'Tall, slightly forward',
+    forearm: 'Forearm level with the keys',
+    elbow: 'Elbow a little in front of the body',
+    bench: 'Front half of the bench',
+    feet: 'Feet flat on the floor',
+    keys: 'Keys',
+  },
+  ru: {
+    title: 'Посадка за инструментом (вид сбоку)',
+    shoulders: 'Плечи расслаблены',
+    back: 'Спина прямая, чуть вперёд',
+    forearm: 'Предплечье на уровне клавиш',
+    elbow: 'Локоть чуть впереди корпуса',
+    bench: 'Передняя половина банкетки',
+    feet: 'Стопы стоят на полу',
+    keys: 'Клавиши',
+  },
+};
+
+const t = pick(text, Astro.props.lang);
+const body = '#5b8bc0';
+---
+
+<figure class="diagram">
+  <svg viewBox="0 0 640 360" role="img" aria-label={t.title}>
+    <!-- floor -->
+    <line x1="20" y1="330" x2="620" y2="330" stroke="currentColor" stroke-width="2" opacity="0.5" />
+
+    <!-- piano: keyboard and body -->
+    <rect x="360" y="178" width="90" height="12" rx="2" fill="#fff" stroke="#333" stroke-width="2" />
+    <rect x="450" y="90" width="150" height="240" rx="6" fill="#3a3632" stroke="#222" stroke-width="2" />
+    <rect x="360" y="190" width="90" height="22" fill="#3a3632" />
+    <text x="405" y="170" text-anchor="middle" font-size="13" fill="currentColor">{t.keys}</text>
+
+    <!-- bench -->
+    <rect x="70" y="222" width="130" height="14" rx="3" fill="#8a6a4f" />
+    <rect x="80" y="236" width="10" height="94" fill="#8a6a4f" />
+    <rect x="180" y="236" width="10" height="94" fill="#8a6a4f" />
+
+    <!-- person -->
+    <g stroke={body} stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M175 212 L190 112" />            <!-- torso, slightly forward -->
+      <path d="M175 214 L262 222 L268 322" />   <!-- thigh and shin -->
+      <path d="M268 322 L300 324" />            <!-- foot -->
+      <path d="M190 120 L222 188" />            <!-- upper arm -->
+      <path d="M222 188 L352 184" />            <!-- forearm, level with keys -->
+    </g>
+    <circle cx="196" cy="82" r="24" fill={body} />
+    <path d="M352 184 q10 -4 16 0" stroke={body} stroke-width="10" stroke-linecap="round" fill="none" />
+
+    <!-- level line through forearm and keys -->
+    <line x1="210" y1="186" x2="460" y2="186" stroke="#e0a800" stroke-width="2" stroke-dasharray="6 5" />
+
+    <!-- labels -->
+    <g font-size="14" fill="currentColor">
+      <text x="236" y="62">{t.shoulders}</text>
+      <line x1="232" y1="66" x2="200" y2="112" stroke="currentColor" stroke-width="1.2" />
+
+      <text x="20" y="150">{t.back}</text>
+      <line x1="120" y1="156" x2="178" y2="162" stroke="currentColor" stroke-width="1.2" />
+
+      <text x="250" y="150" fill="#b8860b">{t.forearm}</text>
+      <line x1="300" y1="156" x2="300" y2="180" stroke="#b8860b" stroke-width="1.2" />
+
+      <text x="236" y="228">{t.elbow}</text>
+      <line x1="250" y1="214" x2="226" y2="196" stroke="currentColor" stroke-width="1.2" />
+
+      <text x="20" y="262">{t.bench}</text>
+      <line x1="120" y1="252" x2="150" y2="230" stroke="currentColor" stroke-width="1.2" />
+
+      <text x="300" y="300">{t.feet}</text>
+      <line x1="320" y1="306" x2="290" y2="320" stroke="currentColor" stroke-width="1.2" />
+    </g>
+  </svg>
+  <figcaption>{t.title}</figcaption>
+</figure>
+
+<style>
+  .diagram {
+    margin: 24px 0;
+    text-align: center;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    height: auto;
+    margin: 0 auto;
+    color: var(--text);
+  }
+  figcaption {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+</style>

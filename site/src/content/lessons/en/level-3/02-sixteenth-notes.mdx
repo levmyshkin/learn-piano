@@ -1,0 +1,112 @@
+---
+title: Sixteenth notes
+description: Four notes in one beat — sixteenth notes, the common sixteenth figures, and counting "1 e & a".
+level: 3
+order: 2
+---
+
+import Staff from '@/components/notation/Staff';
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+import Metronome from '@/components/piano/Metronome';
+import RhythmTapTrainer from '@/components/trainers/rhythm-tap/RhythmTapTrainer';
+
+In Level 2 you split the beat in two (eighth notes). Now we split it in **four**. Sixteenth notes are everywhere in
+classical music — scales, ornaments, fast accompaniments — so this rhythm opens a lot of repertoire.
+
+## The sixteenth note
+
+A **sixteenth note** lasts **a quarter of a beat**: **four sixteenths = one quarter = two eighths**.
+
+- A single sixteenth has **two flags**; groups of sixteenths are joined by a **double beam**.
+- The **sixteenth rest** looks like the eighth rest with two "hooks".
+
+<Staff
+  client:visible lang="en" clef="treble" time="4/4" counts
+  notes="C5 C5:0.25 C5:0.25 C5:0.25 C5:0.25 C5:0.5 C5:0.5 C5:0.25 C5:0.25 C5:0.25 C5:0.25"
+  caption="A quarter, four sixteenths, two eighths, four sixteenths — under each note what you say."
+/>
+
+| Note | Beats in 4/4 | How many fit in one beat |
+|------|--------------|--------------------------|
+| Quarter ♩ | 1 | 1 |
+| Eighth ♪ | ½ | 2 |
+| Sixteenth 𝅘𝅥𝅯 | ¼ | 4 |
+
+## Counting "1 e & a"
+
+Say **"one – ee – and – uh"** for every beat: **1 e & a 2 e & a 3 e & a 4 e & a**. The number is the beat, **&** is the
+middle (where eighths go), and **e** and **a** fill the gaps.
+
+1. Set the metronome to **50 BPM** — one click per number.
+2. Count "1 e & a" out loud, four even syllables per click.
+3. Clap only on the numbers, then on numbers and "&", then on every syllable.
+
+<Metronome client:visible lang="en" bpm={50} beats={4} />
+
+## The three common figures
+
+Most sixteenth rhythms are built from three one-beat figures. Learn them as **sounds**, not as fractions:
+
+| Figure | Counted | Sounds like |
+|--------|---------|-------------|
+| Four sixteenths | **1 e & a** | "ta-ka-di-mi" — four even notes |
+| Eighth + two sixteenths | **1 & a** | "gal-lo-ping" — long, short, short |
+| Two sixteenths + eighth | **1 e &** | "run-ning-step" — short, short, long |
+
+<Staff
+  client:visible lang="en" clef="treble" time="4/4" counts
+  notes="C5:0.25 C5:0.25 C5:0.25 C5:0.25 C5:0.5 C5:0.25 C5:0.25 C5:0.25 C5:0.25 C5:0.5 C5"
+  caption="Beat 1: four sixteenths. Beat 2: eighth + two sixteenths. Beat 3: two sixteenths + eighth. Beat 4: a quarter."
+/>
+
+## Hear and play it
+
+A **five-finger warm-up** in sixteenths. Start at 50 BPM and only speed up when every note is even — the most common
+mistake is rushing the last two notes of each group.
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" tempo={50} counts title="Sixteenth-note warm-up"
+  notes="C4:0.25 D4:0.25 E4:0.25 F4:0.25 G4:0.25 F4:0.25 E4:0.25 D4:0.25 C4:0.25 D4:0.25 E4:0.25 F4:0.25 G4:0.25 F4:0.25 E4:0.25 D4:0.25 | E4:0.25 F4:0.25 G4:0.5 F4:0.25 E4:0.25 D4:0.5 C4:2"
+  fingers="1 2 3 4 5 4 3 2 1 2 3 4 5 4 3 2 3 4 5 4 3 2 1"
+/>
+
+*Twinkle, Twinkle* with the **galloping figure** (1 & a) on every beat — the melody you know, in a new rhythm. The
+fingering is the one from Level 1: hand over D–A, thumb reaching down to C.
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" tempo={60} title="Twinkle — galloping variation"
+  notes="C4:0.5 C4:0.25 C4:0.25 C4:0.5 C4:0.25 C4:0.25 G4:0.5 G4:0.25 G4:0.25 G4:0.5 G4:0.25 G4:0.25 | A4:0.5 A4:0.25 A4:0.25 A4:0.5 A4:0.25 A4:0.25 G4:2 | F4:0.5 F4:0.25 F4:0.25 F4:0.5 F4:0.25 F4:0.25 E4:0.5 E4:0.25 E4:0.25 E4:0.5 E4:0.25 E4:0.25 | D4:0.5 D4:0.25 D4:0.25 D4:0.5 D4:0.25 D4:0.25 C4:2"
+  fingers="1 1 1 1 1 1 4 4 4 4 4 4 5 5 5 5 5 5 4 3 3 3 3 3 3 2 2 2 2 2 2 1 1 1 1 1 1 1"
+  lh="C3:4 | F3:2 C3:2 | F3:2 C3:2 | G3:2 C3:2"
+  lhFingers="5 2 5 2 5 1 5"
+/>
+
+## At the piano
+
+1. **Repeated notes**: play the warm-up's rhythm on one key with fingers 3-2-1 or 2-1 alternating — fast repeated notes
+   are easier with changing fingers than with one finger.
+2. **Hands separately** first, then add the left hand of *Twinkle* — it only plays on beats 1 and 3.
+3. Practise at three tempos: **50, 60, 72 BPM**. Move up only after three clean repetitions.
+4. Keep the fingers **close to the keys** — fast notes come from small movements.
+
+## Practise: tap sixteenths
+
+Tap every note. Start at 50 BPM — the tempo slider can go higher later.
+
+<RhythmTapTrainer
+  client:visible lang="en" bpm={50}
+  patterns={[
+    "C4:0.25 C4:0.25 C4:0.25 C4:0.25 C4 C4:0.25 C4:0.25 C4:0.25 C4:0.25 C4 | C4:0.5 C4:0.5 C4:0.25 C4:0.25 C4:0.25 C4:0.25 C4:2",
+    "C4:0.5 C4:0.25 C4:0.25 C4:0.5 C4:0.25 C4:0.25 C4 C4 | C4:0.5 C4:0.25 C4:0.25 C4 C4:2",
+    "C4:0.25 C4:0.25 C4:0.5 C4:0.25 C4:0.25 C4:0.5 C4 C4 | C4:0.25 C4:0.25 C4:0.5 C4 C4:2",
+    "C4 C4:0.5 C4:0.25 C4:0.25 C4:0.25 C4:0.25 C4:0.5 C4 | C4:0.25 C4:0.25 C4:0.25 C4:0.25 C4:0.5 C4:0.25 C4:0.25 C4:2",
+    "C4:0.25 C4:0.25 C4:0.25 C4:0.25 C4:0.25 C4:0.25 C4:0.5 C4:0.5 C4:0.25 C4:0.25 C4 | C4:0.5 r:0.25 C4:0.25 C4 C4:2",
+  ]}
+/>
+
+## Checkpoint
+
+- [ ] I know that four sixteenths fill one beat
+- [ ] I count "1 e & a" out loud, evenly, with the metronome at 50–60 BPM
+- [ ] I recognise and tap the three figures: 1 e & a, 1 & a, 1 e &
+- [ ] I play the warm-up evenly at 72 BPM

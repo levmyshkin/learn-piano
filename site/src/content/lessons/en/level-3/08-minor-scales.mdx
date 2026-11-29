@@ -1,0 +1,141 @@
+---
+title: "Minor scales: natural, harmonic, melodic"
+description: The three forms of the minor scale — how each is built, how it sounds, where it is used, and its fingering.
+level: 3
+order: 8
+---
+
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+import KeyboardDiagram from '@/components/diagrams/KeyboardDiagram.astro';
+import ScaleTrainer from '@/components/trainers/scale/ScaleTrainer';
+
+In Level 2 you met A minor, the relative minor of C major. Minor keys come in **three forms**. They share the bottom
+five notes and differ only in the **6th and 7th** notes. Composers switch between them freely — often in one piece.
+
+## Natural minor
+
+The **natural minor** uses exactly the notes of its key signature. A natural minor = the white keys from A to A —
+the notes of C major, starting on the 6th note.
+
+Pattern of steps: **W H W W H W W** (W = whole step, H = half step).
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" tempo={80} labels title="A natural minor"
+  notes="A4 B4 C5 D5 | E5 F5 G5 A5 | G5 F5 E5 D5 | C5 B4 A4:2"
+  fingers="1 2 3 1 2 3 4 5 4 3 2 1 3 2 1"
+/>
+
+It sounds soft and a little sad, without a strong pull back to the tonic. Common in **folk music, rock and pop**.
+
+## Harmonic minor
+
+Raise the **7th** note by a half step: **G → G♯** in A minor. Now the 7th is a **leading tone** — a half step below the
+tonic, pulling strongly up into it, just like B → C in C major. This raised 7th is the accidental you look for to
+tell a minor piece from its relative major.
+
+<KeyboardDiagram
+  lang="en" from="A3" to="B4" labels="all"
+  highlight={[{ notes: ['A3', 'B3', 'C4', 'D4', 'E4', 'F4', 'A4'], color: 'blue' }, { notes: ['G#4'], color: 'yellow' }]}
+  arcs={[{ from: 'F4', to: 'G#4', label: '1½ steps' }, { from: 'G#4', to: 'A4', label: '½' }]}
+  caption="A harmonic minor: G♯ is a half step below A. Between F and G♯ there is a gap of 1½ steps."
+/>
+
+Between the 6th and the raised 7th (F – G♯) there is now a gap of **1½ steps** — the "exotic", Middle-Eastern sound
+of the harmonic minor.
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" tempo={80} labels title="A harmonic minor"
+  notes="A4 B4 C5 D5 | E5 F5 G#5 A5 | G#5 F5 E5 D5 | C5 B4 A4:2"
+  fingers="1 2 3 1 2 3 4 5 4 3 2 1 3 2 1"
+/>
+
+It is called *harmonic* because the **chords** of minor keys use it: the V chord becomes **major** (E–G♯–B in
+A minor), with the same strong V → i ending as in major. Most classical pieces in minor use it.
+
+## Melodic minor
+
+The 1½-step gap is awkward to sing, so melodies going **up** raise the **6th as well**: **F♯ and G♯** in A minor.
+Going **down**, there is no need to lead up to the tonic, so the melody returns to the **natural** minor.
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" tempo={80} labels title="A melodic minor (up raised, down natural)"
+  notes="A4 B4 C5 D5 | E5 F#5 G#5 A5 | Gn5 Fn5 E5 D5 | C5 B4 A4:2"
+  fingers="1 2 3 1 2 3 4 5 4 3 2 1 3 2 1"
+/>
+
+The natural signs in bar 3 are only reminders — the bar line already cancelled F♯ and G♯. In jazz, the melodic minor
+is used **the same way up and down** ("jazz minor").
+
+## The three forms side by side
+
+| A minor | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---------|---|---|---|---|---|---|---|---|
+| Natural | A | B | C | D | E | F | G | A |
+| Harmonic | A | B | C | D | E | F | **G♯** | A |
+| Melodic, up | A | B | C | D | E | **F♯** | **G♯** | A |
+| Melodic, down | A | B | C | D | E | F | G | A |
+
+Other keys work the same way: **raise the 7th** (and for melodic up, the 6th) **from the key signature**.
+
+| Key | Key signature | Harmonic: raised 7th | Melodic up: raised 6th and 7th |
+|-----|---------------|----------------------|--------------------------------|
+| A minor | — | G♯ | F♯ G♯ |
+| E minor | F♯ | D♯ | C♯ D♯ |
+| D minor | B♭ | C♯ | B♮ C♯ |
+| G minor | B♭ E♭ | F♯ | E♮ F♯ |
+| C minor | B♭ E♭ A♭ | B♮ | A♮ B♮ |
+
+In flat keys, "raising" a flat note gives a **natural** (B♭ → B♮).
+
+## All three in a real piece
+
+*Greensleeves* (from Level 2) uses all three: **G♮** in bar 4 over the G chord (natural minor), **G♯** before the tonic in bars 6–7 (harmonic minor), and **F♯–G♯** in the second-to-last bar (melodic minor, leading up to A).
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="3/4" tempo={90} accompany title="Greensleeves (first part)"
+  notes="A4 | [Am] C5:2 D5 | E5:1.5 F5:0.5 E5 | [G] D5:2 B4 | G4:1.5 A4:0.5 B4 | [Am] C5:2 A4 | A4:1.5 G#4:0.5 A4 | [E] B4:2 G#4 | E4:2 A4 | [Am] C5:2 D5 | E5:1.5 F5:0.5 E5 | [G] D5:2 B4 | G4:1.5 A4:0.5 B4 | [Am] C5:1.5 B4:0.5 A4 | [E] G#4:1.5 F#4:0.5 G#4 | [Am] A4:2"
+/>
+
+## Fingering
+
+The minor scales use the **same fingering** as the major scale on the same tonic in most keys:
+
+| Minor key | Right hand (up) | Left hand (up) |
+|-----------|-----------------|----------------|
+| A, E, D, G, C | 1 2 3 1 2 3 4 5 | 5 4 3 2 1 3 2 1 |
+| B | 1 2 3 1 2 3 4 5 | 4 3 2 1 4 3 2 1 |
+| F | 1 2 3 4 1 2 3 4 | 5 4 3 2 1 3 2 1 |
+| F♯ | 3 4 1 2 3 1 2 3 | 4 3 2 1 3 2 1 4 |
+| C♯ | 3 4 1 2 3 1 2 3 | 3 2 1 4 3 2 1 3 |
+
+The same fingering works for all three forms in A, E, D, G, C, B and F minor. In the harmonic minor, keep the hand
+relaxed across the 1½-step gap — don't stretch with a stiff finger.
+
+## How to practise
+
+1. Start with **A, E and D minor** (the Level 3 checkpoint keys), hands separately.
+2. Play each key in all three forms: natural → harmonic → melodic. Listen to how the 6th and 7th change the colour.
+3. Say the raised notes before you start: "D minor harmonic: C♯".
+4. Then two octaves and hands together, as with the major scales. Goal: **A, E, D harmonic minor, two octaves,
+   hands together**.
+
+## Practise: minor scales
+
+Choose any minor scale from the menus:
+
+<ScaleTrainer client:visible lang="en" picker scale="A" kind="harmonic" />
+
+The checkpoint keys:
+
+<ScaleTrainer client:visible lang="en" scale="E" kind="harmonic" hand="right" />
+
+<ScaleTrainer client:visible lang="en" scale="D" kind="melodic" hand="right" />
+
+<ScaleTrainer client:visible lang="en" scale="A" kind="harmonic" hand="left" octaves={2} />
+
+## Checkpoint
+
+- [ ] I can build the natural, harmonic and melodic minor on A, E and D
+- [ ] I hear the difference between the three forms
+- [ ] I know why the harmonic minor makes the V chord major
+- [ ] A, E and D harmonic minor, one octave, hands separately, correct fingering

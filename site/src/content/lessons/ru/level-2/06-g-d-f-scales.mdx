@@ -1,0 +1,96 @@
+---
+title: Гаммы Соль, Ре и Фа мажор
+description: Гаммы, которым нужны чёрные клавиши, чтобы сохранить мажорную схему — Соль (Фа♯), Ре (Фа♯, До♯) и Фа (Си♭) — и их аппликатура.
+level: 2
+order: 6
+---
+
+import KeyboardDiagram from '@/components/diagrams/KeyboardDiagram.astro';
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+import ScaleTrainer from '@/components/trainers/scale/ScaleTrainer';
+
+Начните схему Т Т П Т Т Т П с другой ноты — и некоторые шаги перестанут совпадать с белыми клавишами.
+Чтобы сохранить схему, гамма **берёт чёрные клавиши**. Поэтому у каждой мажорной тональности свои диезы или бемоли.
+
+## Соль мажор — один диез: Фа♯
+
+От Соль схема требует **Фа♯** (полутон ниже Соль) вместо Фа.
+Аппликатура **как в До мажоре**: правая рука 1 2 3 – 1 2 3 4 5, левая 5 4 3 2 1 – 3 2 1.
+
+<KeyboardDiagram
+  lang="ru" from="C4" to="B5" labels="all"
+  highlight={[{ notes: ['G4', 'G5'], color: 'yellow' }, { notes: ['F#5'], color: 'red' }, { notes: ['A4', 'B4', 'C5', 'D5', 'E5'], color: 'green' }]}
+  fingers={[
+    { note: 'G4', finger: 1 }, { note: 'A4', finger: 2 }, { note: 'B4', finger: 3 }, { note: 'C5', finger: 1 },
+    { note: 'D5', finger: 2 }, { note: 'E5', finger: 3 }, { note: 'F#5', finger: 4 }, { note: 'G5', finger: 5 },
+  ]}
+  arcs={[{ from: 'B4', to: 'C5', label: 'П' }, { from: 'F#5', to: 'G5', label: 'П' }]}
+  caption="Соль мажор, правая рука: большой палец подкладывается после Си; Фа♯ — четвёртым пальцем."
+/>
+
+<MelodyPlayer
+  client:visible lang="ru" clef="treble" time="4/4" tempo={80} keySig="G" labels title="Соль мажор — правая рука"
+  notes="G4 A4 B4 C5 | D5 E5 F#5 G5 | F#5 E5 D5 C5 | B4 A4 G4:2"
+  fingers="1 2 3 1 2 3 4 5 4 3 2 1 3 2 1"
+/>
+
+<ScaleTrainer client:visible lang="ru" scale="G" hand="right" />
+
+## Ре мажор — два диеза: Фа♯ и До♯
+
+От Ре схема требует **Фа♯** и **До♯**. Аппликатура снова как в До мажоре.
+
+<KeyboardDiagram
+  lang="ru" from="C4" to="B5" labels="all"
+  highlight={[{ notes: ['D4', 'D5'], color: 'yellow' }, { notes: ['F#4', 'C#5'], color: 'red' }, { notes: ['E4', 'G4', 'A4', 'B4'], color: 'green' }]}
+  fingers={[
+    { note: 'D4', finger: 1 }, { note: 'E4', finger: 2 }, { note: 'F#4', finger: 3 }, { note: 'G4', finger: 1 },
+    { note: 'A4', finger: 2 }, { note: 'B4', finger: 3 }, { note: 'C#5', finger: 4 }, { note: 'D5', finger: 5 },
+  ]}
+  caption="Ре мажор, правая рука: Фа♯ третьим пальцем, большой подкладывается на Соль, До♯ — четвёртым."
+/>
+
+<ScaleTrainer client:visible lang="ru" scale="D" hand="right" />
+
+## Фа мажор — один бемоль: Си♭
+
+От Фа схема требует **Си♭** вместо Си. Здесь **аппликатура правой руки меняется**: **1 2 3 4 – 1 2 3 4**.
+Большой палец подкладывается **после Си♭** (четвёртый палец), потому что большим пальцем на чёрную клавишу не ставят.
+Левая рука остаётся 5 4 3 2 1 – 3 2 1.
+
+<KeyboardDiagram
+  lang="ru" from="C4" to="B5" labels="all"
+  highlight={[{ notes: ['F4', 'F5'], color: 'yellow' }, { notes: ['A#4'], color: 'red' }, { notes: ['G4', 'A4', 'C5', 'D5', 'E5'], color: 'green' }]}
+  fingers={[
+    { note: 'F4', finger: 1 }, { note: 'G4', finger: 2 }, { note: 'A4', finger: 3 }, { note: 'A#4', finger: 4 },
+    { note: 'C5', finger: 1 }, { note: 'D5', finger: 2 }, { note: 'E5', finger: 3 }, { note: 'F5', finger: 4 },
+  ]}
+  arcs={[{ from: 'A#4', to: 'C5', label: '1 под руку' }]}
+  caption="Фа мажор, правая рука: 1 2 3 4 – 1 2 3 4. Си♭ — четвёртым пальцем, затем большой подкладывается на До."
+/>
+
+<MelodyPlayer
+  client:visible lang="ru" clef="treble" time="4/4" tempo={80} keySig="F" labels title="Фа мажор — правая рука"
+  notes="F4 G4 A4 Bb4 | C5 D5 E5 F5 | E5 D5 C5 Bb4 | A4 G4 F4:2"
+  fingers="1 2 3 4 1 2 3 4 3 2 1 4 3 2 1"
+/>
+
+<ScaleTrainer client:visible lang="ru" scale="F" hand="right" />
+
+## Joy to the World в трёх тональностях
+
+Та же мелодия-гамма — меняются только первая нота и чёрные клавиши. Это снова **транспонирование**:
+
+<MelodyPlayer client:visible lang="ru" clef="treble" time="4/4" tempo={80} keySig="G" title="в Соль мажоре" notes="G5:2 F#5:1.5 E5:0.5 | D5:3 C5 | B4:2 A4:2 | G4:4" fingers="5 4 3 2 1 3 2 1" />
+
+<MelodyPlayer client:visible lang="ru" clef="treble" time="4/4" tempo={80} keySig="D" title="в Ре мажоре" notes="D5:2 C#5:1.5 B4:0.5 | A4:3 G4 | F#4:2 E4:2 | D4:4" fingers="5 4 3 2 1 3 2 1" />
+
+<MelodyPlayer client:visible lang="ru" clef="treble" time="4/4" tempo={80} keySig="F" title="в Фа мажоре" notes="F5:2 E5:1.5 D5:0.5 | C5:3 Bb4 | A4:2 G4:2 | F4:4" fingers="4 3 2 1 4 3 2 1" />
+
+Обратите внимание: диезы и бемоли теперь написаны **один раз в начале строки** — это **знаки при ключе**, тема следующего урока.
+
+## Контрольная точка
+
+- [ ] Я знаю, какие чёрные клавиши нужны в Соль, Ре и Фа мажоре, и почему
+- [ ] Я играю Соль и Ре мажор той же аппликатурой, что До мажор
+- [ ] Я играю Фа мажор правой рукой аппликатурой 1 2 3 4 – 1 2 3 4

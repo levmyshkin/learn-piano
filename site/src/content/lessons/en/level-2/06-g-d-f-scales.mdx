@@ -1,0 +1,96 @@
+---
+title: G, D and F major scales
+description: Scales that need black keys to keep the major pattern — G (F♯), D (F♯, C♯) and F (B♭) — with their fingering.
+level: 2
+order: 6
+---
+
+import KeyboardDiagram from '@/components/diagrams/KeyboardDiagram.astro';
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+import ScaleTrainer from '@/components/trainers/scale/ScaleTrainer';
+
+Start the W W H W W W H pattern on another note and some steps no longer fit the white keys.
+To keep the pattern, the scale **borrows black keys**. That's why every major key has its own sharps or flats.
+
+## G major — one sharp: F♯
+
+From G, the pattern needs **F♯** (a half step below G) instead of F.
+Fingering is the **same as C major**: right hand 1 2 3 – 1 2 3 4 5, left hand 5 4 3 2 1 – 3 2 1.
+
+<KeyboardDiagram
+  lang="en" from="C4" to="B5" labels="all"
+  highlight={[{ notes: ['G4', 'G5'], color: 'yellow' }, { notes: ['F#5'], color: 'red' }, { notes: ['A4', 'B4', 'C5', 'D5', 'E5'], color: 'green' }]}
+  fingers={[
+    { note: 'G4', finger: 1 }, { note: 'A4', finger: 2 }, { note: 'B4', finger: 3 }, { note: 'C5', finger: 1 },
+    { note: 'D5', finger: 2 }, { note: 'E5', finger: 3 }, { note: 'F#5', finger: 4 }, { note: 'G5', finger: 5 },
+  ]}
+  arcs={[{ from: 'B4', to: 'C5', label: 'H' }, { from: 'F#5', to: 'G5', label: 'H' }]}
+  caption="G major, right hand: thumb under after B; F♯ is played by finger 4."
+/>
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" tempo={80} keySig="G" labels title="G major scale — right hand"
+  notes="G4 A4 B4 C5 | D5 E5 F#5 G5 | F#5 E5 D5 C5 | B4 A4 G4:2"
+  fingers="1 2 3 1 2 3 4 5 4 3 2 1 3 2 1"
+/>
+
+<ScaleTrainer client:visible lang="en" scale="G" hand="right" />
+
+## D major — two sharps: F♯ and C♯
+
+From D, the pattern needs **F♯** and **C♯**. Fingering again like C major.
+
+<KeyboardDiagram
+  lang="en" from="C4" to="B5" labels="all"
+  highlight={[{ notes: ['D4', 'D5'], color: 'yellow' }, { notes: ['F#4', 'C#5'], color: 'red' }, { notes: ['E4', 'G4', 'A4', 'B4'], color: 'green' }]}
+  fingers={[
+    { note: 'D4', finger: 1 }, { note: 'E4', finger: 2 }, { note: 'F#4', finger: 3 }, { note: 'G4', finger: 1 },
+    { note: 'A4', finger: 2 }, { note: 'B4', finger: 3 }, { note: 'C#5', finger: 4 }, { note: 'D5', finger: 5 },
+  ]}
+  caption="D major, right hand: F♯ under finger 3, thumb under to G, C♯ under finger 4."
+/>
+
+<ScaleTrainer client:visible lang="en" scale="D" hand="right" />
+
+## F major — one flat: B♭
+
+From F, the pattern needs **B♭** instead of B. Here the **right-hand fingering changes**: **1 2 3 4 – 1 2 3 4**.
+The thumb passes under **after B♭** (finger 4), because the thumb shouldn't play the black key.
+Left hand stays 5 4 3 2 1 – 3 2 1.
+
+<KeyboardDiagram
+  lang="en" from="C4" to="B5" labels="all"
+  highlight={[{ notes: ['F4', 'F5'], color: 'yellow' }, { notes: ['A#4'], color: 'red' }, { notes: ['G4', 'A4', 'C5', 'D5', 'E5'], color: 'green' }]}
+  fingers={[
+    { note: 'F4', finger: 1 }, { note: 'G4', finger: 2 }, { note: 'A4', finger: 3 }, { note: 'A#4', finger: 4 },
+    { note: 'C5', finger: 1 }, { note: 'D5', finger: 2 }, { note: 'E5', finger: 3 }, { note: 'F5', finger: 4 },
+  ]}
+  arcs={[{ from: 'A#4', to: 'C5', label: 'thumb under' }]}
+  caption="F major, right hand: 1 2 3 4 – 1 2 3 4. B♭ under finger 4, then the thumb passes under to C."
+/>
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" tempo={80} keySig="F" labels title="F major scale — right hand"
+  notes="F4 G4 A4 Bb4 | C5 D5 E5 F5 | E5 D5 C5 Bb4 | A4 G4 F4:2"
+  fingers="1 2 3 4 1 2 3 4 3 2 1 4 3 2 1"
+/>
+
+<ScaleTrainer client:visible lang="en" scale="F" hand="right" />
+
+## Joy to the World in three keys
+
+The same scale melody — only the starting note and the black keys change. This is **transposing** again:
+
+<MelodyPlayer client:visible lang="en" clef="treble" time="4/4" tempo={80} keySig="G" title="in G major" notes="G5:2 F#5:1.5 E5:0.5 | D5:3 C5 | B4:2 A4:2 | G4:4" fingers="5 4 3 2 1 3 2 1" />
+
+<MelodyPlayer client:visible lang="en" clef="treble" time="4/4" tempo={80} keySig="D" title="in D major" notes="D5:2 C#5:1.5 B4:0.5 | A4:3 G4 | F#4:2 E4:2 | D4:4" fingers="5 4 3 2 1 3 2 1" />
+
+<MelodyPlayer client:visible lang="en" clef="treble" time="4/4" tempo={80} keySig="F" title="in F major" notes="F5:2 E5:1.5 D5:0.5 | C5:3 Bb4 | A4:2 G4:2 | F4:4" fingers="4 3 2 1 4 3 2 1" />
+
+Notice the sharps and flats are now written **once at the start of the line** — that's the **key signature**, the topic of the next lesson.
+
+## Checkpoint
+
+- [ ] I know which black keys G, D and F major use, and why
+- [ ] I play G and D major with the same fingering as C major
+- [ ] I play F major with the right-hand fingering 1 2 3 4 – 1 2 3 4

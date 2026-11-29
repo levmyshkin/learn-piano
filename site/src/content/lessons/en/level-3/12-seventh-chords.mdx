@@ -1,0 +1,121 @@
+---
+title: Seventh chords
+description: The five common seventh chords — maj7, 7, m7, m7♭5 and dim7 — how to build them, the seventh chords of a key, and how the dominant seventh resolves.
+level: 3
+order: 12
+---
+
+import Staff from '@/components/notation/Staff';
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+import KeyboardDiagram from '@/components/diagrams/KeyboardDiagram.astro';
+import ChordTrainer from '@/components/trainers/chords/ChordTrainer';
+
+Stack one more third on top of a triad and you get a **seventh chord**: four notes — root, 3rd, 5th and **7th**.
+You already know one of them, the **V7** (G7 in C). Seventh chords are the sound of jazz, blues and pop harmony, and
+they appear in classical music at every cadence.
+
+## Five types
+
+Every seventh chord is a **triad** plus a **seventh** above the root. The type depends on both:
+
+| Name | Symbol | Triad | Seventh | On C |
+|------|--------|-------|---------|------|
+| Major seventh | **Cmaj7** (CΔ7) | major | major 7th (11 half steps) | C E G **B** |
+| Dominant seventh | **C7** | major | minor 7th (10 half steps) | C E G **B♭** |
+| Minor seventh | **Cm7** (C–7) | minor | minor 7th | C E♭ G **B♭** |
+| Half-diminished | **Cm7♭5** (Cø7) | diminished | minor 7th | C E♭ G♭ **B♭** |
+| Diminished seventh | **Cdim7** (C°7) | diminished | diminished 7th (9 half steps) | C E♭ G♭ **B𝄫** |
+
+<Staff
+  client:visible lang="en" clef="treble"
+  notes="[Cmaj7] C4+E4+G4+B4:2 [C7] C4+E4+G4+Bb4:2 [Cm7] C4+Eb4+G4+Bb4:2 [Cm7b5] C4+Eb4+Gb4+Bb4:2 [Cdim7] C4+Eb4+Gb4+A4:2"
+  caption="The five seventh chords on C. (The 7th of Cdim7 is B𝄫 — B double-flat — the same key as A; it is shown here as A.)"
+/>
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" tempo={50} title="Hear the five types"
+  notes="[Cmaj7] C4+E4+G4+B4:2 [C7] C4+E4+G4+Bb4:2 [Cm7] C4+Eb4+G4+Bb4:2 [Cm7b5] C4+Eb4+Gb4+Bb4:2 [Cdim7] C4+Eb4+Gb4+A4:2"
+  fingers="1+2+3+5 1+2+3+5 1+2+3+5 1+2+3+5 1+2+3+5"
+/>
+
+What they sound like:
+
+- **maj7** — soft, dreamy, "jazz ballad".
+- **7** — bluesy, restless, wants to move (to the chord a fifth lower).
+- **m7** — mellow, smooth minor.
+- **m7♭5** — dark and searching; the ii chord of minor keys.
+- **dim7** — suspense (the "villain" chord of old films). It is built only from minor thirds, so it is **symmetrical**:
+  every inversion is again a dim7.
+
+### Building one fast
+
+1. Play the **triad** (major, minor or diminished).
+2. Add the 7th: a **whole step below** the root an octave higher for a minor 7th (B♭ under the upper C), a
+   **half step below** for a major 7th (B under C).
+
+<KeyboardDiagram
+  lang="en" from="C4" to="C5" labels="all"
+  highlight={[{ notes: ['C4', 'E4', 'G4'], color: 'blue' }, { notes: ['Bb4'], color: 'yellow' }]}
+  markers={[{ note: 'Bb4', label: 'whole step below C' }]}
+  caption="C7 = the C major triad (blue) + B♭, a whole step below the top C (yellow)."
+/>
+
+## The seventh chords of a key
+
+Stack sevenths on each degree of the major scale, using only scale notes:
+
+<Staff
+  client:visible lang="en" clef="treble"
+  notes="[Imaj7] C4+E4+G4+B4:2 [ii7] D4+F4+A4+C5:2 [iii7] E4+G4+B4+D5:2 [IVmaj7] F4+A4+C5+E5:2 [V7] G4+B4+D5+F5:2 [vi7] A4+C5+E5+G5:2 [viiø7] B4+D5+F5+A5:2"
+  caption="The diatonic seventh chords of C major: Cmaj7 Dm7 Em7 Fmaj7 G7 Am7 Bm7♭5."
+/>
+
+| Degree | Imaj7 | ii7 | iii7 | IVmaj7 | V7 | vi7 | viiø7 |
+|--------|-------|-----|------|--------|----|-----|-------|
+| Type | maj7 | m7 | m7 | maj7 | **7** | m7 | m7♭5 |
+| In C | Cmaj7 | Dm7 | Em7 | Fmaj7 | G7 | Am7 | Bm7♭5 |
+| In F | Fmaj7 | Gm7 | Am7 | B♭maj7 | C7 | Dm7 | Em7♭5 |
+
+Only **V7** is a dominant seventh — that's why a "7" chord tells you so clearly where it is going. In **minor** keys
+(harmonic minor) you also get **V7** (E7 in A minor) and a **vii°7** (G♯dim7).
+
+## How V7 resolves
+
+The dominant seventh contains a **tritone** (in G7: B and F). Both notes want to move by a half step:
+
+- the **3rd** of G7, **B**, rises to **C** (the leading tone goes home);
+- the **7th** of G7, **F**, falls to **E**.
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={60} title="G7 → C: B goes up, F goes down"
+  notes="[G7] B3+F4+G4:2 [C] C4+E4+G4:2 | [G7] B3+F4+G4:2 [C] C4+E4+G4:2"
+  fingers="1+4+5 1+3+5 1+4+5 1+3+5"
+  lh="G2:2 C3:2 | G2:2 C3:2"
+/>
+
+This rule — **7ths fall, leading tones rise** — is the core of voice leading in classical music and jazz alike.
+
+## At the piano
+
+1. Play the five types on **C**, then on **F**, **G** and **D**: triad first, then add the 7th.
+2. Play the diatonic seventh chords of C major up and down, saying their names.
+3. Play **G7 → C** and **C7 → F** with the resolution above (right hand), roots in the left hand.
+4. Inversions: a seventh chord has **four** positions (root, 3rd, 5th or 7th in the bass). Play Cmaj7 in all four,
+   up and back.
+
+## Practise: seventh chords
+
+Build and name all five types:
+
+<ChordTrainer client:visible lang="en" chords={['Cmaj7', 'C7', 'Cm7', 'Cm7b5', 'Cdim7', 'Fmaj7', 'F7', 'Gm7', 'G7', 'Dm7']} modes={['build', 'identify']} />
+
+The seventh chords of C major:
+
+<ChordTrainer client:visible lang="en" chords={['Cmaj7', 'Dm7', 'Em7', 'Fmaj7', 'G7', 'Am7', 'Bm7b5']} modes={['identify', 'build']} />
+
+## Checkpoint
+
+- [ ] I build maj7, 7, m7, m7♭5 and dim7 on any white key
+- [ ] I know the seventh chords of C major and that only V is a dominant seventh
+- [ ] I play V7 → I with the 7th falling and the leading tone rising, in C, F and G
+- [ ] I recognise the sound of maj7, 7 and m7

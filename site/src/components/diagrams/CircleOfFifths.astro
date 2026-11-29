@@ -1,0 +1,188 @@
+---
+// The circle of fifths (inline SVG): major keys outside, relative minors inside, key signatures around the edge.
+// <CircleOfFifths lang="en" highlight={['C', 'G', 'F']} caption="..." />
+import type { Lang } from '@/i18n/config';
+import { spelledNoteName } from '@/components/piano/notes';
+
+interface Props {
+  lang: Lang;
+  /** Major keys to colour (their relative minors are coloured too), e.g. ['C', 'G', 'F']. */
+  highlight?: string[];
+  /** Hide the minor ring. */
+  majorOnly?: boolean;
+  caption?: string;
+}
+
+const { lang, highlight = [], majorOnly = false, caption } = Astro.props;
+
+// Clockwise from the top. Each entry: major key(s), relative minor(s), signature.
+const KEYS: { major: string[]; minor: string[]; sig: string }[] = [
+  { major: ['C'], minor: ['A'], sig: '0' },
+  { major: ['G'], minor: ['E'], sig: '1♯' },
+  { major: ['D'], minor: ['B'], sig: '2♯' },
+  { major: ['A'], minor: ['F#'], sig: '3♯' },
+  { major: ['E'], minor: ['C#'], sig: '4♯' },
+  { major: ['B', 'Cb'], minor: ['G#', 'Ab'], sig: '5♯ / 7♭' },
+  { major: ['F#', 'Gb'], minor: ['D#', 'Eb'], sig: '6♯ / 6♭' },
+  { major: ['Db', 'C#'], minor: ['Bb', 'A#'], sig: '5♭ / 7♯' },
+  { major: ['Ab'], minor: ['F'], sig: '4♭' },
+  { major: ['Eb'], minor: ['C'], sig: '3♭' },
+  { major: ['Bb'], minor: ['G'], sig: '2♭' },
+  { major: ['F'], minor: ['D'], sig: '1♭' },
+];
+
+const name = (key: string) => spelledNoteName(key, lang);
+const majorName = (key: string) => name(key);
+const minorName = (key: string) => (lang === 'ru' ? name(key).toLowerCase() : `${name(key)}m`);
+
+const SIZE = 480;
+const C = SIZE / 2;
+const R_OUT = 190; // outer edge of the major ring
+const R_MID = 135; // between major and minor rings
+const R_IN = 85; // inner edge of the minor ring
+const R_SIG = 216; // signature labels
+
+const point = (r: number, deg: number) => {
+  const a = ((deg - 90) * Math.PI) / 180;
+  return [C + r * Math.cos(a), C + r * Math.sin(a)] as const;
+};
+const segment = (r1: number, r2: number, i: number) => {
+  const a1 = i * 30 - 15;
+  const a2 = i * 30 + 15;
+  const [x1, y1] = point(r2, a1);
+  const [x2, y2] = point(r2, a2);
+  const [x3, y3] = point(r1, a2);
+  const [x4, y4] = point(r1, a1);
+  return `M${x1},${y1} A${r2},${r2} 0 0 1 ${x2},${y2} L${x3},${y3} A${r1},${r1} 0 0 0 ${x4},${y4} Z`;
+};
+
+const isHighlighted = (i: number) => KEYS[i].major.some((k) => highlight.includes(k));
+const centre =
+  lang === 'ru'
+    ? ['по часовой: +1♯', 'против: +1♭']
+    : ['clockwise: +1♯', 'anticlockwise: +1♭'];
+const label = caption ?? (lang === 'ru' ? 'Квинтовый круг' : 'Circle of fifths');
+---
+
+<figure class="circle-of-fifths">
+  <svg viewBox={`0 0 ${SIZE} ${SIZE}`} role="img" aria-label={label}>
+    {KEYS.map((_, i) => (
+      <path d={segment(R_MID, R_OUT, i)} class:list={['major', isHighlighted(i) && 'on']} />
+    ))}
+    {!majorOnly &&
+      KEYS.map((_, i) => <path d={segment(R_IN, R_MID, i)} class:list={['minor', isHighlighted(i) && 'on']} />)}
+
+    {KEYS.map((key, i) => {
+      const [x, y] = point((R_OUT + R_MID) / 2, i * 30);
+      return key.major.length === 1 ? (
+        <text x={x} y={y + 8} class:list={["major-name", isHighlighted(i) && "dark"]}>{majorName(key.major[0])}</text>
+      ) : (
+        <text x={x} y={y - 3} class:list={["major-name two", isHighlighted(i) && "dark"]}>
+          <tspan x={x}>{majorName(key.major[0])}</tspan>
+          <tspan x={x} dy="18">{majorName(key.major[1])}</tspan>
+        </text>
+      );
+    })}
+
+    {!majorOnly &&
+      KEYS.map((key, i) => {
+        const [x, y] = point((R_MID + R_IN) / 2, i * 30);
+        return key.minor.length === 1 ? (
+          <text x={x} y={y + 5} class:list={["minor-name", isHighlighted(i) && "dark"]}>{minorName(key.minor[0])}</text>
+        ) : (
+          <text x={x} y={y - 3} class:list={["minor-name two", isHighlighted(i) && "dark"]}>
+            <tspan x={x}>{minorName(key.minor[0])}</tspan>
+            <tspan x={x} dy="14">{minorName(key.minor[1])}</tspan>
+          </text>
+        );
+      })}
+
+    {KEYS.map((key, i) => {
+      const [x, y] = point(R_SIG, i * 30);
+      return <text x={x} y={y + 5} class="sig">{key.sig}</text>;
+    })}
+
+    <text x={C} y={C - 4} class="centre">{centre[0]}</text>
+    <text x={C} y={C + 16} class="centre">{centre[1]}</text>
+  </svg>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .circle-of-fifths {
+    margin: 24px auto;
+    max-width: 480px;
+    text-align: center;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    color: var(--text);
+    font-family: inherit;
+  }
+
+  path {
+    stroke: var(--border);
+    stroke-width: 2;
+  }
+
+  .major {
+    fill: var(--surface);
+  }
+
+  .minor {
+    fill: color-mix(in srgb, var(--surface) 85%, var(--muted));
+  }
+
+  .on {
+    fill: #ffe08a;
+  }
+
+  .minor.on {
+    fill: #fff0c2;
+  }
+
+  text {
+    text-anchor: middle;
+    fill: currentColor;
+  }
+
+  .major-name {
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  .major-name.two {
+    font-size: 16px;
+  }
+
+  .minor-name {
+    font-size: 15px;
+  }
+
+  .minor-name.two {
+    font-size: 12px;
+  }
+
+  text.dark {
+    fill: #1d1b18;
+  }
+
+  .sig {
+    font-size: 14px;
+    fill: var(--muted);
+  }
+
+  .centre {
+    font-size: 13px;
+    fill: var(--muted);
+  }
+
+  figcaption {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+</style>

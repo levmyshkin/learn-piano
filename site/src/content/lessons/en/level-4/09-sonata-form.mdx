@@ -1,0 +1,76 @@
+---
+title: Sonata form
+description: The plan behind the first movements of sonatas and sonatinas — exposition, development, recapitulation — and how knowing it helps you learn and memorise a movement.
+level: 4
+order: 9
+---
+
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+import SonataFormDiagram from '@/components/diagrams/SonataFormDiagram.astro';
+
+The first movement of almost every Classical sonata, sonatina, string quartet and symphony follows the same plan:
+**sonata form**. Once you know it, a ten-page Mozart movement becomes a story in three acts — and much easier to learn.
+A **sonatina** ("little sonata") uses the same plan on a small scale.
+
+## The plan
+
+<SonataFormDiagram lang="en" />
+
+| Part | What happens | Keys |
+|------|--------------|------|
+| **Exposition** | **Theme 1** (often energetic) → **bridge** (transition) → **Theme 2** (often lyrical) → closing bars. The whole exposition is usually **repeated**. | tonic → **dominant** (in minor keys: relative major) |
+| **Development** | The themes are **taken apart**: fragments, sequences, new combinations — the most dramatic part. | wanders through keys, often **minor** ones |
+| **Recapitulation** | The exposition **returns**, but now **both themes are in the tonic** — the conflict is resolved. | tonic, tonic |
+| **Coda** (optional) | A final confirmation, a few bars to a page. | tonic |
+
+The drama of sonata form is a **key drama**: Theme 2 appears in a "foreign" key (the dominant) in the exposition and
+comes **home** to the tonic in the recapitulation.
+
+## Hear the key plan
+
+A miniature example (written for this lesson). In the **exposition**, Theme 1 in C major ends on a **half cadence**
+(on G); Theme 2 then starts **in G major**:
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={100} title="Exposition: Theme 1 in C → Theme 2 in G"
+  notes="C5 E5 G5 E5 | F5 D5 B4 G4 | A4 C5 B4 D5 | B4:2 r:2 | B4:2 A4 G4 | C5:2 B4 A4 | B4 A4 G4 F#4 | G4:4"
+  lh="C3:2 E3:2 | G2:2 G2:2 | F2:2 G2:2 | G2:2 r:2 | G2:2 B2:2 | A2:2 D3:2 | G2:2 D2:2 | G2:4"
+/>
+
+In the **recapitulation**, Theme 1 ends **at home** (on C), and Theme 2 is **transposed into C major**:
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={100} title="Recapitulation: Theme 1 in C → Theme 2 in C"
+  notes="C5 E5 G5 E5 | F5 D5 B4 G4 | A4 C5 B4 D5 | C5:2 r:2 | E5:2 D5 C5 | F5:2 E5 D5 | E5 D5 C5 B4 | C5:4"
+  lh="C3:2 E3:2 | G2:2 G2:2 | F2:2 G2:2 | C3:2 r:2 | C3:2 E3:2 | D3:2 G2:2 | C3:2 G2:2 | C3:4"
+/>
+
+Listen to the end of each version: the exposition finishes "away from home" in G, the recapitulation "at home" in C.
+
+## Two real examples
+
+- **Clementi, Sonatina Op. 36 No. 1, first movement** (C major) — a model in miniature: Theme 1 in C, Theme 2 in G,
+  a short development, recapitulation in C. Perfect as your first sonata-form movement.
+- **Mozart, Sonata in C major K. 545, first movement** — the famous opening theme in C, scales leading to Theme 2 in G, a
+  development that moves through minor keys — and a surprise: the recapitulation begins in **F major** (the subdominant),
+  so that Theme 2 can arrive in C without further changes.
+
+Free scores: Clementi on [IMSLP](https://imslp.org/wiki/6_Piano_Sonatinas,_Op.36_(Clementi,_Muzio)), Mozart K. 545 on [IMSLP](https://imslp.org/wiki/Piano_Sonata_No.16_in_C_major,_K.545_(Mozart,_Wolfgang_Amadeus)).
+
+## Using the form to learn a movement
+
+1. **Map it**: mark Exposition, Development, Recapitulation, Theme 1, Theme 2 and the bridge in the score.
+2. **Compare** exposition and recapitulation bar by bar — most of the recapitulation is already learned! Circle the
+   places where it **differs** (usually the bridge, so that Theme 2 can stay in the tonic). These are the classic
+   memory traps.
+3. Learn the **development** separately — it's the hardest part to memorise because it's the least regular. Follow its
+   keys and sequences.
+4. Practise the **joins** between sections.
+5. **Character**: give each theme its own sound — Theme 1 often bold and rhythmic, Theme 2 singing and soft.
+
+## Checkpoint
+
+- [ ] I can draw the plan of sonata form and name the keys of each part
+- [ ] I hear the difference between the exposition ending (dominant) and the recapitulation ending (tonic)
+- [ ] I have mapped a sonatina movement (e.g. Clementi Op. 36 No. 1) into its sections
+- [ ] I know where my movement's recapitulation differs from the exposition

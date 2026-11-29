@@ -1,0 +1,94 @@
+---
+title: Мажорные и минорные трезвучия
+description: Аккорды из трёх нот, построенные по терциям, — как устроены, играются и звучат мажорные и минорные трезвучия.
+level: 2
+order: 8
+---
+
+import Staff from '@/components/notation/Staff';
+import KeyboardDiagram from '@/components/diagrams/KeyboardDiagram.astro';
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+import ChordTrainer from '@/components/trainers/chords/ChordTrainer';
+import EarTrainer from '@/components/trainers/ear/EarTrainer';
+
+**Аккорд** — три и более нот, звучащих вместе. Самый важный аккорд — **трезвучие**: три ноты, сложенные **по терциям**.
+
+## Основной тон, терция, квинта
+
+У трезвучия есть **основной тон** (по нему аккорд называется), **терция** (через одну выше) и **квинта** (ещё через одну).
+В нотах такое трезвучие похоже на **снеговика**: три линейки или три промежутка подряд.
+В позиции До его играют пальцами **1–3–5** (правая рука) или **5–3–1** (левая).
+
+<KeyboardDiagram
+  lang="ru" from="C4" to="B4" labels="white"
+  highlight={[{ notes: ['C4', 'E4', 'G4'], color: 'green' }]}
+  fingers={[{ note: 'C4', finger: 1 }, { note: 'E4', finger: 3 }, { note: 'G4', finger: 5 }]}
+  markers={[{ note: 'C4', label: 'осн. тон' }, { note: 'E4', label: 'терция' }, { note: 'G4', label: 'квинта' }]}
+/>
+
+## Мажор или минор: решает терция
+
+Посчитайте полутоны:
+
+- **Мажорное трезвучие** = основной тон **+ 4** полутона (большая терция) **+ 3** полутона. Светло, радостно.
+- **Минорное трезвучие** = основной тон **+ 3** полутона (малая терция) **+ 4** полутона. Темнее, грустнее.
+
+Квинта в обоих одинаковая. Чтобы превратить мажор в минор, **понизьте терцию на полутон**.
+
+<KeyboardDiagram
+  lang="ru" from="C4" to="B4" labels="all"
+  highlight={[{ notes: ['C4', 'E4', 'G4'], color: 'green' }]}
+  arcs={[{ from: 'C4', to: 'E4', label: '4' }, { from: 'E4', to: 'G4', label: '3' }]}
+  caption="До мажор: До–Ми — 4 полутона, Ми–Соль — 3."
+/>
+
+<KeyboardDiagram
+  lang="ru" from="C4" to="B4" labels="all"
+  highlight={[{ notes: ['C4', 'D#4', 'G4'], color: 'blue' }]}
+  arcs={[{ from: 'C4', to: 'D#4', label: '3' }, { from: 'D#4', to: 'G4', label: '4' }]}
+  caption="До минор: До–Ми♭ — 3 полутона, Ми♭–Соль — 4."
+/>
+
+Послушайте каждый аккорд в мажоре, затем в миноре:
+
+<MelodyPlayer
+  client:visible lang="ru" clef="treble" time="4/4" tempo={70} title="Мажор → минор"
+  notes="[C] C4+E4+G4:2 [Cm] C4+Eb4+G4:2 | [D] D4+F#4+A4:2 [Dm] D4+F4+A4:2 | [E] E4+G#4+B4:2 [Em] E4+G4+B4:2 | [G] G4+B4+D5:2 [Gm] G4+Bb4+D5:2"
+  fingers="1+3+5 1+3+5 1+3+5 1+3+5 1+3+5 1+3+5 1+3+5 1+3+5"
+/>
+
+## Трезвучия на белых клавишах
+
+Постройте трезвучие на каждой белой клавише (только белые, «через одну»). Одни получаются мажорными, другие минорными:
+
+<Staff
+  client:visible lang="ru" clef="treble" labels
+  notes="[C] C4+E4+G4:2 [Dm] D4+F4+A4:2 [Em] E4+G4+B4:2 [F] F4+A4+C5:2 [G] G4+B4+D5:2 [Am] A4+C5+E5:2 [Bdim] B4+D5+F5:2"
+  caption="C, F, G — мажорные. Dm, Em, Am — минорные. Си–Ре–Фа — «уменьшённое» (две малые терции)."
+/>
+
+<MelodyPlayer
+  client:visible lang="ru" clef="treble" tempo={80} title="Трезвучия на белых клавишах — вверх и вниз"
+  notes="C4+E4+G4 D4+F4+A4 E4+G4+B4 F4+A4+C5 G4+B4+D5 A4+C5+E5 B4+D5+F5 C5+E5+G5:2 r:2"
+/>
+
+**Упражнение:** играйте трезвучия на белых клавишах вверх и вниз пальцами 1-3-5, называя их: «До мажор, ре минор, ми минор…».
+Затем каждое трезвучие **ломаным** (по одной ноте: 1-3-5-3-1).
+
+## Практика: строим и называем трезвучия
+
+<ChordTrainer client:visible lang="ru" chords={['C', 'Dm', 'Em', 'F', 'G', 'Am']} modes={['build', 'identify']} />
+
+С чёрными клавишами:
+
+<ChordTrainer client:visible lang="ru" chords={['D', 'E', 'A', 'Cm', 'Fm', 'Gm']} modes={['build']} />
+
+## Практика: слышим мажор и минор
+
+<EarTrainer client:visible lang="ru" modes={['chordQuality']} />
+
+## Контрольная точка
+
+- [ ] Я строю мажорное и минорное трезвучие от любой белой клавиши, считая 4+3 или 3+4 полутона
+- [ ] Я знаю, какие трезвучия на белых клавишах мажорные (C, F, G), а какие минорные (Dm, Em, Am)
+- [ ] Я на слух отличаю мажор от минора

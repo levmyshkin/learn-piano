@@ -1,0 +1,37 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import TrainerHost from '@/components/trainers/TrainerHost';
+import { langList, type Lang } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import { localizePath } from '@/i18n/utils';
+import { trainers, type TrainerInfo } from '@/components/trainers/registry';
+
+export function getStaticPaths() {
+  return langList.flatMap((lang) => trainers.map((trainer) => ({ params: { lang, id: trainer.id }, props: { trainer } })));
+}
+
+interface Props {
+  trainer: TrainerInfo;
+}
+
+const lang = Astro.params.lang as Lang;
+const { trainer } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<BaseLayout lang={lang} title={trainer.title[lang]} description={trainer.description[lang]}>
+  <p class="muted">
+    <a href={localizePath(lang, 'trainers')}>{t.trainers.title}</a>
+    {` · ${t.lessons.level(trainer.level)}. ${t.levels[trainer.level]?.name}`}
+  </p>
+  <h1>{trainer.title[lang]}</h1>
+  <p>{trainer.description[lang]}</p>
+  {
+    trainer.instances.map((instance) => (
+      <section>
+        {instance.label && <h2>{instance.label[lang]}</h2>}
+        <TrainerHost client:visible id={trainer.id} lang={lang} props={instance.props} />
+      </section>
+    ))
+  }
+</BaseLayout>

@@ -1,0 +1,99 @@
+---
+title: "Scales: more octaves, contrary motion, thirds and sixths"
+description: Taking scales to three and four octaves, playing them in contrary motion and with the hands a third or sixth apart, and building speed.
+level: 4
+order: 2
+---
+
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+import Metronome from '@/components/piano/Metronome';
+import ScaleTrainer from '@/components/trainers/scale/ScaleTrainer';
+import EvennessTrainer from '@/components/trainers/evenness/EvennessTrainer';
+
+You can play all major and the main minor scales in two octaves. Level 4 makes them **longer** (3–4 octaves), **more
+varied** (contrary motion, hands a third or sixth apart) and **faster**. These forms train the hands to be independent
+while staying perfectly coordinated — exactly what Bach, Mozart and Chopin need.
+
+## Three and four octaves
+
+The fingering simply keeps repeating: in each new octave the **right hand** starts again on its first finger and keeps
+the last finger for the very top; the **left hand** continues from the second note of its pattern. Two practical tips:
+
+1. **Move the whole arm** along the keyboard — the elbow travels with the hand, the body may lean slightly.
+2. Find the **anchor points** where the thumbs pass: in C major, right-hand thumb on every C and F, left-hand thumb on
+   every C and G. Practise only the crossings (e.g. E–F–G in the right hand) until they're smooth.
+
+The scale trainer now goes up to four octaves — choose **3** or **4** in the menu:
+
+<ScaleTrainer client:visible lang="en" picker scale="D" octaves={3} />
+
+## Contrary motion
+
+Both hands start on the **same note** — both thumbs share Middle C — and move **away from each other**, then come back. In C major the fingers are a
+perfect **mirror**: both hands use the same finger numbers at the same time.
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={60} title="C major in contrary motion"
+  notes="C4:0.5 D4:0.5 E4:0.5 F4:0.5 G4:0.5 A4:0.5 B4:0.5 C5:0.5 | B4:0.5 A4:0.5 G4:0.5 F4:0.5 E4:0.5 D4:0.5 C4"
+  fingers="1 2 3 1 2 3 4 5 4 3 2 1 3 2 1"
+  lh="C4:0.5 B3:0.5 A3:0.5 G3:0.5 F3:0.5 E3:0.5 D3:0.5 C3:0.5 | D3:0.5 E3:0.5 F3:0.5 G3:0.5 A3:0.5 B3:0.5 C4"
+  lhFingers="1 2 3 1 2 3 4 5 4 3 2 1 3 2 1"
+/>
+
+Contrary motion is the easiest way to start playing scales hands together in a new key, because the hands mirror each
+other. In other keys the fingers don't always match — say the finger numbers out loud for the first few times.
+
+## Hands a third or a sixth apart
+
+Both hands play the **same scale in the same direction**, but the right hand starts on a **different note**: a third
+(here a tenth) higher, or a sixth higher. Each hand keeps its normal fingering for the scale — the right hand just
+starts in the middle of its pattern.
+
+- **A third apart** in C major: left hand from C, right hand from **E** with **finger 3**.
+- **A sixth apart**: left hand from C, right hand from **A** with **finger 3**.
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={60} title="C major, hands a third (tenth) apart"
+  notes="E4:0.5 F4:0.5 G4:0.5 A4:0.5 B4:0.5 C5:0.5 D5:0.5 E5:0.5 | D5:0.5 C5:0.5 B4:0.5 A4:0.5 G4:0.5 F4:0.5 E4"
+  fingers="3 1 2 3 4 1 2 3 2 1 4 3 2 1 3"
+  lh="C3:0.5 D3:0.5 E3:0.5 F3:0.5 G3:0.5 A3:0.5 B3:0.5 C4:0.5 | B3:0.5 A3:0.5 G3:0.5 F3:0.5 E3:0.5 D3:0.5 C3"
+  lhFingers="5 4 3 2 1 3 2 1 2 3 1 2 3 4 5"
+/>
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={60} title="C major, hands a sixth apart"
+  notes="A3:0.5 B3:0.5 C4:0.5 D4:0.5 E4:0.5 F4:0.5 G4:0.5 A4:0.5 | G4:0.5 F4:0.5 E4:0.5 D4:0.5 C4:0.5 B3:0.5 A3"
+  fingers="3 4 1 2 3 1 2 3 2 1 3 2 1 4 3"
+  lh="C3:0.5 D3:0.5 E3:0.5 F3:0.5 G3:0.5 A3:0.5 B3:0.5 C4:0.5 | B3:0.5 A3:0.5 G3:0.5 F3:0.5 E3:0.5 D3:0.5 C3"
+  lhFingers="5 4 3 2 1 3 2 1 2 3 1 2 3 4 5"
+/>
+
+These are hard at first because the thumbs **never** pass at the same time — each hand has to be truly independent.
+Go very slowly and listen for perfectly even notes.
+
+## Building speed
+
+Speed comes from **evenness and relaxation**, not from force. A reliable routine:
+
+1. Find the tempo where you play **perfectly** — that's today's base.
+2. Play the scale **three times** without a mistake, then raise the metronome by 4.
+3. When it breaks down, go back two steps. Stop for today after a few attempts.
+4. Vary the **rhythm**: dotted (long–short, then short–long), groups of 3 and 4 with an accent. Then play it even
+   again — it'll feel easier.
+5. Practise in **bursts**: one octave fast, stop on the thumb, next octave fast.
+
+Level 4 goal: all major and harmonic minor scales, **3 octaves, hands together, ♩ = 63+ in eighths** — then start on
+sixteenths.
+
+<Metronome client:visible lang="en" bpm={63} beats={4} />
+
+Check your evenness in sixteenths (one hand, any scale):
+
+<EvennessTrainer client:visible lang="en" bpm={60} perBeat={4} count={32} />
+
+## Checkpoint
+
+- [ ] I play C, G, D, F and B♭ major in 3 octaves, hands together, correct fingering
+- [ ] I play C major (and two other keys) in contrary motion, hands together
+- [ ] I play C major with the hands a third apart and a sixth apart
+- [ ] My scales are even at ♩ = 63 in eighths (most dots green in the evenness trainer)

@@ -1,0 +1,73 @@
+---
+title: Hands together
+description: Play with both hands at once — long left-hand notes under a melody, parallel and contrary motion.
+level: 1
+order: 10
+---
+
+import Staff from '@/components/notation/Staff';
+import KeyboardDiagram from '@/components/diagrams/KeyboardDiagram.astro';
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+
+Playing with two hands is the big step of Level 1. The trick: **one new thing at a time**.
+First the left hand only holds long notes while the right hand plays the melody. Later both hands move.
+
+## How to practise hands together
+
+1. Play each hand **alone** until it is easy, counting out loud.
+2. Put both hands **together very slowly** — half your one-hand tempo.
+3. Look for the **meeting points**: the moments where both hands start a note together. Aim for those.
+4. Keep **counting**: the left hand's long notes must last their full length.
+5. If you stop, start again **from the beginning of the bar**, not from the mistake.
+
+## Parallel motion
+
+Both hands move in the **same direction**. In C position the hands play the **same notes** an octave apart,
+but with **opposite finger numbers**: the right hand goes 1-2-3-4-5, the left hand 5-4-3-2-1.
+
+<KeyboardDiagram
+  lang="en" from="C3" to="B4" labels="white"
+  highlight={[{ notes: ['C3', 'D3', 'E3', 'F3', 'G3'], color: 'blue' }, { notes: ['C4', 'D4', 'E4', 'F4', 'G4'], color: 'green' }]}
+  fingers={[
+    { note: 'C3', finger: 5 }, { note: 'D3', finger: 4 }, { note: 'E3', finger: 3 }, { note: 'F3', finger: 2 }, { note: 'G3', finger: 1 },
+    { note: 'C4', finger: 1 }, { note: 'D4', finger: 2 }, { note: 'E4', finger: 3 }, { note: 'F4', finger: 4 }, { note: 'G4', finger: 5 },
+  ]}
+/>
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={70} title="Parallel motion"
+  notes="C4 D4 E4 F4 | G4 F4 E4 D4 | C4:4" fingers="1 2 3 4 5 4 3 2 1"
+  lh="C3 D3 E3 F3 | G3 F3 E3 D3 | C3:4" lhFingers="5 4 3 2 1 2 3 4 5"
+/>
+
+## Contrary motion
+
+The hands move in **opposite directions**, like a mirror. Now the finger numbers are the **same** in both hands:
+both thumbs start, both little fingers end.
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={70} title="Contrary motion"
+  notes="C4 D4 E4 F4 | G4 F4 E4 D4 | C4:4" fingers="1 2 3 4 5 4 3 2 1"
+  lh="C3 B2 A2 G2 | F2 G2 A2 B2 | C3:4" lhFingers="1 2 3 4 5 4 3 2 1"
+/>
+
+## Melody with a holding left hand
+
+Now *Ode to Joy* with a left hand that plays **one long note per bar**: C or G.
+The left hand only moves at the start of each bar — a meeting point.
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={80} title="Ode to Joy — hands together"
+  notes="E4 E4 F4 G4 | G4 F4 E4 D4 | C4 C4 D4 E4 | E4 D4 D4:2 | E4 E4 F4 G4 | G4 F4 E4 D4 | C4 C4 D4 E4 | D4 C4 C4:2"
+  fingers="3 3 4 5 5 4 3 2 1 1 2 3 3 2 2 3 3 4 5 5 4 3 2 1 1 2 3 2 1 1"
+  lh="C3:4 | G3:4 | C3:4 | G3:4 | C3:4 | G3:4 | C3:4 | G3:2 C3:2"
+  lhFingers="5 1 5 1 5 1 5 1 5"
+/>
+
+Left hand: little finger (5) on **C3**, thumb (1) on **G3** — the hand doesn't move, the notes are just far apart.
+
+## Checkpoint
+
+- [ ] I can play parallel and contrary motion with both hands at 70 BPM
+- [ ] I can play *Ode to Joy* hands together, holding each left-hand note for the whole bar
+- [ ] I practise hands separately first, then together slowly

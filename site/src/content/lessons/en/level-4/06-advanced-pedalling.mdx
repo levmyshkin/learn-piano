@@ -1,0 +1,100 @@
+---
+title: Advanced pedalling
+description: Half pedal and flutter pedal, pedalling for colour, how much pedal each style needs, and the soft pedal (una corda) and sostenuto pedal.
+level: 4
+order: 6
+---
+
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+import PedalDiagram from '@/components/diagrams/PedalDiagram.astro';
+import PedalDepthDiagram from '@/components/diagrams/PedalDepthDiagram.astro';
+
+In Level 2 the sustain pedal was simply **down or up**, changed cleanly with each chord. Pianists use it far more
+subtly: **partly** pressed, changed **quickly**, held **long** for colour — and they also use the other pedals. The
+golden rule never changes: **the ear decides**, not the foot.
+
+## Recap: legato pedalling
+
+The basic technique stays the foundation — change the pedal **just after** the new chord sounds:
+
+<PedalDiagram lang="en" />
+
+## Half pedal
+
+The pedal isn't a switch. Pressed **part of the way**, the dampers only **brush** the strings: thin, high sounds stop
+quickly, while low and loud sounds keep ringing. This **half pedal** clears the blur of a melody while keeping a bass
+note sounding underneath.
+
+<PedalDepthDiagram lang="en" />
+
+Use it when:
+
+- a **bass note** should ring through a bar, but the **melody** above it moves by step;
+- the full pedal makes a passage **muddy**, but no pedal sounds **dry**;
+- playing **fast passages** with a little resonance.
+
+**Flutter pedal**: very quick, shallow changes (a "fluttering" foot) in fast passages — each flutter clears part of the
+sound without ever stopping it completely.
+
+On a digital piano, half pedalling only works with a **continuous** sustain pedal (one that sends many positions,
+not just on/off) and an instrument that supports it. A simple on/off footswitch — like most pedals sold with MIDI
+controllers — can't do it; practise the foot movement anyway, and use it on an acoustic piano.
+
+## How much pedal for each style
+
+| Style | Pedal | Why |
+|-------|-------|-----|
+| **Baroque** (Bach) | very little or none; tiny touches at cadences | clarity of the voices; keyboards of the time had no sustain pedal |
+| **Classical** (Mozart, Clementi) | sparing, short, often only on long chords | clean, transparent textures |
+| **Romantic** (Chopin, Schumann) | a lot, changed with every harmony; legato and half pedal | singing tone, rich bass, wide arpeggios |
+| **Impressionist** (Debussy, Satie) | long pedals, blending harmonies, half and flutter pedal | colours and "haze" of sound |
+| **Jazz / pop** | moderate; often off in rhythmic comping | groove needs short, dry chords |
+
+## Pedal for colour
+
+Sometimes blurring is the **point**. Holding the pedal through several notes of the same chord or scale turns them into
+a shimmering cloud — Debussy and Satie use this constantly. Here the pedal stays down for two bars at a time over a
+pentatonic melody and a low fifth:
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={60} title="Pedal for colour: a pentatonic 'bell' sound"
+  notes="E5 G5 A5 G5 | E5 D5 C5:2 | D5 E5 G5 E5 | D5 C5 A4:2"
+  fingers="3 4 5 4 3 2 1 2 3 4 3 2 1 2"
+  lh="Ped C2+G2:4 | C2+G2:4 | Ped A1+E2:4 | A1+E2:4 *"
+  lhFingers="5+1 5+1 5+1 5+1"
+/>
+
+Now the opposite: the same pedal held through a **step-wise scale** sounds muddy, because every note clashes with its
+neighbour — change the pedal (or use half pedal) whenever the harmony or a stepwise line moves:
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" tempo={80} title="Too much pedal: a muddy scale"
+  notes="Ped C4:0.5 D4:0.5 E4:0.5 F4:0.5 G4:0.5 A4:0.5 B4:0.5 C5:0.5 | C5:4 *"
+  fingers="1 2 3 1 2 3 4 5 5"
+/>
+
+## The other pedals
+
+| Pedal | Name | What it does | Marking |
+|-------|------|--------------|---------|
+| **Left** | soft pedal, *una corda* | grand piano: the hammers shift so they strike fewer strings — a softer, **veiled** tone; upright: the hammers move closer to the strings — just quieter | *una corda* (u.c.) … *tre corde* (t.c.) |
+| **Middle** | sostenuto | holds **only the notes that are down** when it's pressed — e.g. a deep bass note — while later notes stay dry | *sost. ped.* |
+| **Right** | sustain, damper | lifts all dampers — everything rings | *Ped.* … ✱ (or a line) |
+
+The soft pedal is about **colour**, not just volume: don't use it to hide an uncontrolled *pianissimo* — first learn to
+play softly with the fingers, then add *una corda* for the special veiled sound.
+
+## How to practise pedalling
+
+1. Learn the piece **without pedal** first — fingers must make the legato where they can.
+2. Mark pedal changes in the score in pencil: **every change of harmony** needs a change.
+3. **Listen**: play a passage, stop, and listen to the sound in the room. Is the bass clear? Is the melody blurred?
+4. Practise the foot alone with chords: hands play, foot changes *after* each chord, very slowly.
+5. On an acoustic piano, explore the pedal's **depth**: find the point where the dampers just begin to touch.
+
+## Checkpoint
+
+- [ ] My legato pedalling is clean: no gaps, no blur, at every chord change
+- [ ] I can explain half pedal and when to use it
+- [ ] I adapt the amount of pedal to the style (Bach, Mozart, Chopin, Debussy)
+- [ ] I know what *una corda*, *tre corde* and the sostenuto pedal do

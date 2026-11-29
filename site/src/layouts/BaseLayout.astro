@@ -1,0 +1,55 @@
+---
+import '@/styles/global.css';
+import { languages, langList, type Lang } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import { localizePath, switchLangPath, withBase } from '@/i18n/utils';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+}
+
+const { lang, title, description } = Astro.props;
+const t = useTranslations(lang);
+const pageTitle = title ? `${title} — ${t.site.title}` : t.site.title;
+const pathname = Astro.url.pathname;
+---
+
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
+    <link rel="icon" href={withBase("/favicon.ico")} />
+    <meta name="generator" content={Astro.generator} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description ?? t.site.tagline} />
+    {langList.map((l) => <link rel="alternate" hreflang={l} href={switchLangPath(pathname, l)} />)}
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href={localizePath(lang)}>{t.site.title}</a>
+      <nav>
+        <a href={localizePath(lang, 'lessons')}>{t.nav.lessons}</a>
+        <a href={localizePath(lang, 'trainers')}>{t.nav.trainers}</a>
+      </nav>
+      <nav class="lang-switcher" aria-label={t.nav.language}>
+        {
+          langList.map((l) => (
+            <a href={switchLangPath(pathname, l)} hreflang={l} aria-current={l === lang ? 'true' : undefined}>
+              {languages[l]}
+            </a>
+          ))
+        }
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      {t.footer.text} ·{" "}
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">{t.footer.license}</a>
+    </footer>
+  </body>
+</html>

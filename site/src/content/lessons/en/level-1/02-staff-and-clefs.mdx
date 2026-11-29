@@ -1,0 +1,91 @@
+---
+title: The staff and the clefs
+description: Five lines, four spaces, the treble clef, the bass clef and the grand staff — where music is written.
+level: 1
+order: 2
+---
+
+import Staff from '@/components/notation/Staff';
+import KeyboardDiagram from '@/components/diagrams/KeyboardDiagram.astro';
+
+Music is written on a **staff**: **5 lines** and the **4 spaces** between them.
+Each line and each space is one white key. **Higher on the staff = higher sound** (further right on the keyboard).
+Lines and spaces are counted **from the bottom**: line 1 is the lowest line.
+
+## Lines and spaces
+
+Notes sit either **on a line** (the line goes through the note) or **in a space** (between two lines).
+Going up the staff, line → space → line → space… is going up the white keys one by one.
+
+<Staff
+  client:visible lang="en" clef="treble" labels
+  notes="E4 F4 G4 A4 B4 C5 D5 E5 F5"
+  caption="From the bottom line up: line, space, line, space… — one white key each time."
+/>
+
+## The treble clef (G clef)
+
+The **treble clef** 𝄞 is drawn around the **second line**, and that line is **G** (the G just above Middle C).
+That's why it is also called the **G clef**. The right hand usually reads from the treble staff.
+
+<Staff
+  client:visible lang="en" clef="treble" labels
+  notes="G4:4 E4:2 G4:2 B4:2 D5:2 F5:2 | F4:2 A4:2 C5:2 E5:2"
+  caption="Treble clef: G sits on line 2. Lines: E G B D F. Spaces: F A C E."
+/>
+
+- **Lines** from the bottom: **E G B D F** ("**E**very **G**ood **B**oy **D**oes **F**ine").
+- **Spaces** from the bottom: **F A C E** (spells "FACE").
+
+## The bass clef (F clef)
+
+The **bass clef** 𝄢 has two dots around the **fourth line**, and that line is **F** (the F below Middle C).
+That's why it is also called the **F clef**. The left hand usually reads from the bass staff.
+
+<Staff
+  client:visible lang="en" clef="bass" labels
+  notes="F3:4 G2:2 B2:2 D3:2 F3:2 A3:2 | A2:2 C3:2 E3:2 G3:2"
+  caption="Bass clef: F sits on line 4, between the two dots. Lines: G B D F A. Spaces: A C E G."
+/>
+
+- **Lines** from the bottom: **G B D F A** ("**G**ood **B**oys **D**o **F**ine **A**lways").
+- **Spaces** from the bottom: **A C E G** ("**A**ll **C**ows **E**at **G**rass").
+
+## The grand staff
+
+Piano music uses **both staves together**, joined by a **brace** on the left. This is the **grand staff**:
+treble on top for the right hand, bass below for the left hand.
+
+<Staff
+  client:visible lang="en" clef="grand" labels
+  notes="C3 E3 G3 B3 C4 E4 G4 C5"
+  caption="The grand staff: low notes on the bass staff, Middle C and higher on the treble staff."
+/>
+
+## Ledger lines and Middle C
+
+Notes above or below the staff get short extra lines called **ledger lines**.
+**Middle C** sits on one ledger line **between** the two staves. It can be written in either staff,
+but it is always the **same key**:
+
+<Staff client:visible lang="en" clef="treble" labels notes="C4:4 A5:4 C6:4" caption="Treble staff: Middle C on a ledger line below; A5 and C6 on ledger lines above." />
+
+<Staff client:visible lang="en" clef="bass" labels notes="C4:4 E2:4 C2:4" caption="Bass staff: the same Middle C on a ledger line above; E2 and C2 below." />
+
+<KeyboardDiagram
+  lang="en" from="C3" to="B4" labels="white"
+  highlight={[{ notes: ['C4'], color: 'yellow' }]}
+  markers={[{ note: 'C4', label: 'Middle C — between the staves' }]}
+/>
+
+## Notes: head and stem
+
+A note has a round **head** and usually a **stem**. Only the **head** shows the pitch.
+The stem goes up or down just to fit on the staff: it doesn't change the note.
+
+## Checkpoint
+
+- [ ] I know that higher on the staff means a higher sound
+- [ ] I can say which line the treble clef marks (G) and which the bass clef marks (F)
+- [ ] I can find Middle C in both staves and on the keyboard
+- [ ] I can name the treble lines (E G B D F) and spaces (F A C E)

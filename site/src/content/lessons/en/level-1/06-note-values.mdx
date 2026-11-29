@@ -1,0 +1,82 @@
+---
+title: "Note values: whole, half, quarter"
+description: How long each note lasts, how to count it, and the dotted half note.
+level: 1
+order: 6
+---
+
+import Staff from '@/components/notation/Staff';
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+import RhythmTapTrainer from '@/components/trainers/rhythm-tap/RhythmTapTrainer';
+
+The **shape** of a note tells you **how long** to hold it, counted in beats.
+The **position** on the staff tells you **which key**. You read both at the same time.
+
+## The four first note values
+
+| Note | Looks like | Beats (in 4/4) | Count |
+|------|------------|----------------|-------|
+| **Quarter note** | Filled head with a stem | **1** | "1" |
+| **Half note** | Empty head with a stem | **2** | "1 – 2" |
+| **Dotted half note** | Half note with a dot | **3** | "1 – 2 – 3" |
+| **Whole note** | Empty head, no stem | **4** | "1 – 2 – 3 – 4" |
+
+A **dot** after a note adds **half of its value**: a half note (2) + dot (1) = **3 beats**.
+
+<Staff
+  client:visible lang="en" clef="treble" time="4/4"
+  notes="C5:4 | C5:2 C5:2 | C5:3 C5 | C5 C5 C5 C5"
+  caption="One whole note, two half notes, a dotted half + a quarter, four quarter notes. Every bar has 4 beats."
+/>
+
+## How they fit together
+
+One whole note lasts as long as **2 half notes**, or **4 quarter notes**:
+
+<Staff
+  client:visible lang="en" clef="percussion" time="4/4"
+  notes="C4:4 | C4:2 C4:2 | C4 C4 C4 C4"
+  caption="Whole = 2 halves = 4 quarters."
+/>
+
+## Hold for the full value
+
+The most common beginner mistake is **letting go too early**. Keep the key down and **keep counting**:
+for a half note say "1 – 2" while holding; for a whole note "1 – 2 – 3 – 4". Release exactly when the next note starts.
+
+Listen to all four values on one note. Count along:
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" tempo={70}
+  notes="C4 C4 C4 C4 | C4:2 C4:2 | C4:3 C4 | C4:4"
+/>
+
+## Practise: tap the rhythm
+
+Press **Listen**, count along, then **Tap it**. Tap **once at the start** of each note and hold your count through long notes.
+Use **Next rhythm** for new patterns.
+
+<RhythmTapTrainer
+  client:visible lang="en" bpm={70}
+  patterns={[
+    "C4:2 C4:2 | C4 C4 C4:2",
+    "C4 C4 C4 C4 | C4:4",
+    "C4:2 C4 C4 | C4:2 C4:2",
+    "C4:3 C4 | C4:4",
+    "C4 C4 C4:2 | C4:3 C4",
+    "C4:4 | C4:2 C4 C4 | C4 C4 C4:2 | C4:4",
+  ]}
+/>
+
+In **3/4** there are 3 beats in a bar, and the dotted half note fills a whole bar:
+
+<RhythmTapTrainer
+  client:visible lang="en" bpm={70} time="3/4"
+  patterns={["C4 C4 C4 | C4:3", "C4:2 C4 | C4:3", "C4 C4:2 | C4:2 C4 | C4:3"]}
+/>
+
+## Checkpoint
+
+- [ ] I know how many beats a quarter, half, dotted half and whole note last
+- [ ] I hold long notes for their full value while counting
+- [ ] I can tap the rhythms above perfectly at 70 BPM

@@ -1,0 +1,53 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { langList, type Lang } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import { localizePath } from '@/i18n/utils';
+import { getLessons, type Lesson } from '@/lib/lessons';
+
+export async function getStaticPaths() {
+  const perLang = await Promise.all(
+    langList.map(async (lang) => {
+      const lessons = await getLessons(lang);
+      return lessons.map((lesson, i) => ({
+        params: { lang, slug: lesson.slug },
+        props: { lesson, prev: lessons[i - 1], next: lessons[i + 1] },
+      }));
+    }),
+  );
+  return perLang.flat();
+}
+
+interface Props {
+  lesson: Lesson;
+  prev?: Lesson;
+  next?: Lesson;
+}
+
+const lang = Astro.params.lang as Lang;
+const { lesson, prev, next } = Astro.props;
+const t = useTranslations(lang);
+const { Content } = await render(lesson.entry);
+const { title, description, level } = lesson.entry.data;
+---
+
+<BaseLayout lang={lang} title={title} description={description}>
+  <p class="muted">
+    <a href={localizePath(lang, 'lessons')}>{t.lessons.backToLessons}</a>
+    {` · ${t.lessons.level(level)}. ${t.levels[level]?.name}`}
+  </p>
+  {lesson.isFallback && <p class="notice">{t.lessons.notTranslated}</p>}
+  <article lang={lesson.contentLang}>
+    <h1>{title}</h1>
+    <Content />
+  </article>
+  <nav class="pager">
+    <span>
+      {prev && <a href={localizePath(lang, `lessons/${prev.slug}`)}>← {t.lessons.previous}: {prev.entry.data.title}</a>}
+    </span>
+    <span>
+      {next && <a href={localizePath(lang, `lessons/${next.slug}`)}>{t.lessons.next}: {next.entry.data.title} →</a>}
+    </span>
+  </nav>
+</BaseLayout>

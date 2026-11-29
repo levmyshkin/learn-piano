@@ -1,0 +1,86 @@
+---
+title: Dotted quarter notes and ties
+description: The long-short rhythm of the dotted quarter and eighth, and ties — how they differ from slurs.
+level: 2
+order: 3
+---
+
+import Staff from '@/components/notation/Staff';
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+import RhythmTapTrainer from '@/components/trainers/rhythm-tap/RhythmTapTrainer';
+
+## Ties
+
+A **tie** is a curved line joining **two notes of the same pitch**. Play the first note and **hold it** for both values together —
+don't play the second one again. Ties let a note last **across a bar line**.
+
+<Staff
+  client:visible lang="en" clef="treble" time="4/4" counts
+  notes="C5:2~ C5 C5 | E5:2 G5:2~ | G5:4"
+  caption="C held for 3 beats; G held from beat 3 through the whole next bar (6 beats)."
+/>
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" tempo={80} labels title="Ties"
+  notes="C4:2~ C4 E4 | G4:2 E4:2~ | E4 D4 C4:2"
+  fingers="1 3 5 3 2 1"
+/>
+
+### Tie or slur?
+
+They look alike, but:
+
+- a **tie** joins the **same** note → hold it longer;
+- a **slur** joins **different** notes → play them legato.
+
+## The dotted quarter note
+
+A **dot** adds half the value. A **dotted quarter** = 1 + ½ = **1½ beats**. It is almost always followed by an **eighth note**,
+making a **long – short** pair that together fills 2 beats.
+
+Count it like this: the dotted quarter on **"1"**, held through **"2"**, and the eighth on **"&"**: **1 – (2) – & 3 4**.
+
+<Staff
+  client:visible lang="en" clef="treble" time="4/4" counts
+  notes="C5:1.5 C5:0.5 C5:2 | C5 C5:1.5 C5:0.5 C5 | C5:1.5 C5:0.5 C5:1.5 C5:0.5 | C5:4"
+  caption="Dotted quarter + eighth: long – short. It's the same as a quarter tied to an eighth."
+/>
+
+## Hear it in famous tunes
+
+*Ode to Joy* in its real rhythm — the end of each line has a dotted quarter:
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" tempo={90} counts title="Ode to Joy (original rhythm)"
+  notes="E4 E4 F4 G4 | G4 F4 E4 D4 | C4 C4 D4 E4 | E4:1.5 D4:0.5 D4:2 | E4 E4 F4 G4 | G4 F4 E4 D4 | C4 C4 D4 E4 | D4:1.5 C4:0.5 C4:2"
+  fingers="3 3 4 5 5 4 3 2 1 1 2 3 3 2 2 3 3 4 5 5 4 3 2 1 1 2 3 2 1 1"
+/>
+
+*Jingle Bells* with its real rhythm ("jin-gle all the way"):
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" tempo={110} title="Jingle Bells (original rhythm)"
+  notes="E4 E4 E4:2 | E4 E4 E4:2 | E4 G4 C4:1.5 D4:0.5 | E4:4 | F4 F4 F4:1.5 F4:0.5 | F4 E4 E4 E4:0.5 E4:0.5 | E4 D4 D4 E4 | D4:2 G4:2"
+  fingers="3 3 3 3 3 3 3 5 1 2 3 4 4 4 4 4 3 3 3 3 3 2 2 3 2 5"
+/>
+
+## Practise: tap dotted rhythms and ties
+
+Tap once for a tied pair — the second note of a tie is **not** tapped.
+
+<RhythmTapTrainer
+  client:visible lang="en" bpm={70}
+  patterns={[
+    "C4:1.5 C4:0.5 C4:2 | C4:1.5 C4:0.5 C4:2",
+    "C4 C4:1.5 C4:0.5 C4 | C4:4",
+    "C4:1.5 C4:0.5 C4:1.5 C4:0.5 | C4 C4 C4:2",
+    "C4:2~ C4 C4 | C4:4",
+    "C4 C4 C4:2~ | C4:2 C4:2",
+  ]}
+/>
+
+## Checkpoint
+
+- [ ] I can tell a tie from a slur
+- [ ] I count "1 – (2) – &" for a dotted quarter and eighth
+- [ ] I can play *Ode to Joy* and *Jingle Bells* in their real rhythm

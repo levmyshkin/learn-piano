@@ -1,0 +1,77 @@
+---
+title: Upbeats and syncopation
+description: Music that starts before beat 1, and rhythms that push against the beat.
+level: 2
+order: 4
+---
+
+import Staff from '@/components/notation/Staff';
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+import RhythmTapTrainer from '@/components/trainers/rhythm-tap/RhythmTapTrainer';
+
+## Upbeat (pickup)
+
+Many pieces don't start on beat 1. The first, **incomplete bar** is called an **upbeat**, **pickup** or **anacrusis**.
+Before playing, count the missing beats silently, then come in on the right beat.
+The **last bar** is usually shortened by the same amount, so together they make one full bar.
+
+<Staff
+  client:visible lang="en" clef="treble" time="4/4" counts
+  notes="C4 E4 F4 | G4:4 | C4:2 E4 F4 | G4:4"
+  caption="A 3-beat pickup: count '1' silently, then play on 2, 3, 4 — into the strong beat 1 of the first full bar."
+/>
+
+*When the Saints Go Marching In*, written with its pickup (compare it with the version in Level 1, which used rests):
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" tempo={110} counts title="When the Saints — with a pickup"
+  notes="C4 E4 F4 | G4:4 | r C4 E4 F4 | G4:4 | r C4 E4 F4 | G4:2 E4:2 | C4:2 E4:2 | D4:4"
+  fingers="1 3 4 5 1 3 4 5 1 3 4 5 3 1 3 2"
+/>
+
+A pickup in **3/4**: *Happy Birthday* (simplified) starts with two eighth notes before beat 1. Listen and count "**3** & | **1** 2 3":
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="3/4" tempo={100} counts title="Happy Birthday (simplified)"
+  notes="G4:0.5 G4:0.5 | A4 G4 C5 | B4:2 G4:0.5 G4:0.5 | A4 G4 D5 | C5:2 G4:0.5 G4:0.5 | G5 E5 C5 | B4 A4 F5:0.5 F5:0.5 | E5 C5 D5 | C5:2"
+/>
+
+## Syncopation
+
+Normally the strong notes fall **on** the beats. **Syncopation** puts a note **between** the beats (on an "&") and holds it
+**over** the next beat — the accent "jumps early". It makes music feel lively; you hear it everywhere in pop, jazz and Latin music.
+
+<Staff
+  client:visible lang="en" clef="treble" time="4/4" counts
+  notes="C5 C5 C5 C5 | C5:0.5 C5 C5:0.5 C5:2 | C5:0.5 C5:0.5~ C5:0.5 C5:0.5 C5:2"
+  caption="Bar 1: on the beats. Bar 2: the middle note starts on '&' and lasts over beat 2. Bar 3: a tie over beat 2."
+/>
+
+Listen to the same melody straight, then syncopated:
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" tempo={90} counts title="Straight, then syncopated"
+  notes="C4 E4 G4 E4 | F4 D4 C4:2 | C4:0.5 E4 G4:0.5 r:0.5 E4 E4:0.5 | F4:0.5 D4 C4:2 r:0.5"
+  fingers="1 3 5 3 4 2 1 1 3 5 3 3 4 2 1"
+/>
+
+## Practise: upbeats and syncopation
+
+Pickups are written here with rests at the start, so the count-in stays one full bar.
+
+<RhythmTapTrainer
+  client:visible lang="en" bpm={70}
+  patterns={[
+    "r r r C4 | C4 C4 C4:2",
+    "r r C4 C4 | C4:4",
+    "C4:0.5 C4 C4:0.5 C4:2 | C4:0.5 C4 C4:0.5 C4:2",
+    "C4 C4:0.5 C4 C4:0.5 C4 | C4:4",
+    "C4:0.5 C4:0.5~ C4:0.5 C4:0.5 C4:2 | C4 C4 C4:2",
+  ]}
+/>
+
+## Checkpoint
+
+- [ ] I can find the first beat of a piece with a pickup and count in correctly
+- [ ] I can explain syncopation: a note on "&" held over the beat
+- [ ] I can tap the syncopated rhythms above at 70 BPM

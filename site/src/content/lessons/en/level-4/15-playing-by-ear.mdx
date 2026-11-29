@@ -1,0 +1,86 @@
+---
+title: Playing songs by ear
+description: A step-by-step method for working out a song's melody and chords without sheet music — key, melody, rhythm, chords from the melody and the bass — with a worked example.
+level: 4
+order: 15
+---
+
+import Staff from '@/components/notation/Staff';
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+import EarTrainer from '@/components/trainers/ear/EarTrainer';
+
+Playing **by ear** — sitting down and working out a song you know, without sheet music — is one of the most
+rewarding piano skills. It isn't a mysterious talent: it's the skills you've built (intervals, scale degrees, chord
+functions, bass lines) used in a fixed order.
+
+## The method
+
+1. **Choose a song you know very well** — you must be able to sing or hum all of it. Start with simple folk songs,
+   carols and children's songs.
+2. **Find the key**: sing the **last note** of the song — it's almost always the tonic. Find it on the piano. Is the song
+   major or minor?
+3. **Find the first melody note** relative to the tonic (sing from the tonic up to the first note).
+4. **Melody in small pieces**: two to four notes at a time. For each note: up or down? step or skip? Use the scale of the
+   key — most melodies stay on scale notes.
+5. **Rhythm**: sing the phrase and tap it; decide which notes are long.
+6. **Chords**: start with only **I, IV and V** (add **vi** and **ii** later). For each bar, look at the **melody notes on
+   the strong beats** and choose the chord that contains them. Then **listen**: does it sound right? Check the **bass**
+   by humming the lowest note of the original.
+7. **Put it together**: melody in the right hand, chord roots (later full chords or a pattern) in the left.
+8. **Change key** if it's uncomfortable to sing or play — you know how to transpose.
+
+## Worked example: Twinkle, Twinkle
+
+The melody is easy to find by ear (it starts on the tonic, jumps a fifth, and steps down). Here it is in C major, without
+chords:
+
+<Staff
+  client:visible lang="en" clef="treble" time="4/4"
+  notes="C4 C4 G4 G4 | A4 A4 G4:2 | F4 F4 E4 E4 | D4 D4 C4:2 | G4 G4 F4 F4 | E4 E4 D4:2 | G4 G4 F4 F4 | E4 E4 D4:2 | C4 C4 G4 G4 | A4 A4 G4:2 | F4 F4 E4 E4 | D4 D4 C4:2"
+  caption="Twinkle, Twinkle: the melody alone. Which chords fit?"
+/>
+
+Now choose chords from **C, F and G (G7)** — the notes of each chord:
+
+| Chord | Notes | Fits melody notes |
+|-------|-------|-------------------|
+| **C** (I) | C E G | C, E, G |
+| **F** (IV) | F A C | F, A, C |
+| **G7** (V7) | G B D F | G, B, D, F |
+
+Bar 1 has C and G → **C**. Bar 2 starts with A → **F**, then G → **C**. Bar 3: F → **F**, E → **C**. Bar 4: D → **G**, C →
+**C**. In the middle part, G–G → C, F–F → **G7** (F is the 7th of G7), and so on. Listen to the result:
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" tempo={100} accompany title="Twinkle, Twinkle — with the chords found by ear"
+  notes="[C] C4 C4 G4 G4 | [F] A4 A4 [C] G4:2 | [F] F4 F4 [C] E4 E4 | [G] D4 D4 [C] C4:2 | [C] G4 G4 [G7] F4 F4 | [C] E4 E4 [G] D4:2 | [C] G4 G4 [G7] F4 F4 | [C] E4 E4 [G] D4:2 | [C] C4 C4 G4 G4 | [F] A4 A4 [C] G4:2 | [F] F4 F4 [C] E4 E4 | [G] D4 D4 [C] C4:2"
+  fingers="1 1 4 4 5 5 4 3 3 2 2 1 1 1 4 4 3 3 2 2 1 4 4 3 3 2 2 1 1 1 4 4 5 5 4 3 3 2 2 1 1 1"
+/>
+
+When two chords fit (C or Am both contain C and E), **listen to the bass** of the original, or try both and choose the
+one that sounds like the song you remember.
+
+## Songs to try
+
+Start with traditional songs and carols you know well, in this rough order of difficulty:
+
+- *Ode to Joy*, *Twinkle, Twinkle*, *Mary Had a Little Lamb*, *Frère Jacques* — I and V only;
+- *When the Saints Go Marching In*, *Oh! Susanna*, *Jingle Bells* — I, IV, V;
+- *Amazing Grace*, *Silent Night*, *Auld Lang Syne* — I, IV, V in 3/4 or with longer notes;
+- *Happy Birthday* — a pickup, a big leap and IV and V7 chords;
+- then the pop songs you love — many use only four chords (lesson on I–V–vi–IV in Level 3).
+
+## Practise the building blocks
+
+Bass lines and progressions, then longer melodies to play back:
+
+<EarTrainer client:visible lang="en" modes={['bass', 'progression']} />
+
+<EarTrainer client:visible lang="en" modes={['echo']} echoLength={8} dictation />
+
+## Checkpoint
+
+- [ ] I find the key of a song by singing its last note
+- [ ] I work out the melody of a simple song in small pieces
+- [ ] I choose chords from I, IV, V (and vi) by matching melody notes and listening
+- [ ] I play three songs by ear with melody and left-hand chords

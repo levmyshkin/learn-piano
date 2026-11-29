@@ -1,0 +1,6 @@
+---
+import { defaultLang } from '@/i18n/config';
+import { localizePath } from '@/i18n/utils';
+
+return Astro.redirect(localizePath(defaultLang));
+---

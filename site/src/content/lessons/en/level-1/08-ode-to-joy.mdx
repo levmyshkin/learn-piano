@@ -1,0 +1,70 @@
+---
+title: "First piece: Ode to Joy"
+description: Read and play a whole melody in C position — Beethoven's famous theme, right hand then left hand.
+level: 1
+order: 8
+---
+
+import Staff from '@/components/notation/Staff';
+import KeyboardDiagram from '@/components/diagrams/KeyboardDiagram.astro';
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+import Metronome from '@/components/piano/Metronome';
+import NoteReadingTrainer from '@/components/trainers/note-reading/NoteReadingTrainer';
+
+Time for a real piece! The melody of *Ode to Joy* from Beethoven's 9th Symphony uses only **five notes**,
+so it fits in **C position**: no hand movement at all. This is a simplified beginner version.
+
+## The notes you need
+
+Right hand in C position: thumb on Middle C, one finger per key up to G.
+
+<KeyboardDiagram
+  lang="en" from="C4" to="B4" labels="white"
+  highlight={[{ notes: ['C4', 'D4', 'E4', 'F4', 'G4'], color: 'green' }]}
+  fingers={[{ note: 'C4', finger: 1 }, { note: 'D4', finger: 2 }, { note: 'E4', finger: 3 }, { note: 'F4', finger: 4 }, { note: 'G4', finger: 5 }]}
+/>
+
+<Staff client:visible lang="en" clef="treble" labels notes="C4 D4 E4 F4 G4" caption="The same five notes on the treble staff: from Middle C up to Treble G." />
+
+Warm up your reading with exactly these notes:
+
+<NoteReadingTrainer client:visible lang="en" clef="treble" notes="C4 D4 E4 F4 G4" />
+
+## The melody
+
+Two lines of four bars. The two lines are almost the same — only the ending is different.
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" tempo={80} labels title="Ode to Joy (right hand)"
+  notes="E4 E4 F4 G4 | G4 F4 E4 D4 | C4 C4 D4 E4 | E4 D4 D4:2 | E4 E4 F4 G4 | G4 F4 E4 D4 | C4 C4 D4 E4 | D4 C4 C4:2"
+  fingers="3 3 4 5 5 4 3 2 1 1 2 3 3 2 2 3 3 4 5 5 4 3 2 1 1 2 3 2 1 1"
+/>
+
+## How to learn it
+
+1. **Clap and count** the rhythm: all quarter notes, a half note at the end of each line.
+2. **Say the note names** in rhythm while pointing at the notes.
+3. **Notice the patterns:** bar 1 goes up by steps, bar 2 comes back down. Bar 3 starts on C and steps up again.
+4. **Play slowly** with the metronome at 60 BPM, counting out loud. The first line first, then the second.
+5. Raise the tempo by 5–10 BPM only after **three clean plays in a row**. Goal: 100 BPM.
+
+<Metronome client:visible lang="en" bpm={60} beats={4} />
+
+## Left hand
+
+Now the same melody with the **left hand**, an octave lower, in the bass staff.
+Left hand in C position: little finger (5) on Bass C (C3), thumb (1) on G3.
+
+<MelodyPlayer
+  client:visible lang="en" clef="bass" time="4/4" tempo={80} labels title="Ode to Joy (left hand)"
+  notes="E3 E3 F3 G3 | G3 F3 E3 D3 | C3 C3 D3 E3 | E3 D3 D3:2 | E3 E3 F3 G3 | G3 F3 E3 D3 | C3 C3 D3 E3 | D3 C3 C3:2"
+  fingers="3 3 2 1 1 2 3 4 5 5 4 3 3 4 4 3 3 2 1 1 2 3 4 5 5 4 3 4 5 5"
+/>
+
+The fingers are **mirrored**: the melody goes up, but the left-hand finger numbers go **down** (3 → 2 → 1).
+
+## Checkpoint
+
+- [ ] I can play Ode to Joy with the right hand at 80 BPM without stopping
+- [ ] I can play it with the left hand, reading the bass staff
+- [ ] I can play it from memory

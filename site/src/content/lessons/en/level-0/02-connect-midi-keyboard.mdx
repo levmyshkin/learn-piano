@@ -1,0 +1,154 @@
+---
+title: Connect a MIDI keyboard
+description: Play the course trainers with real keys. Works with MIDI controllers, digital pianos and synthesizers.
+level: 0
+order: 2
+---
+
+import MidiTester from '@/components/piano/MidiTester';
+
+All trainers on this site can be played with the mouse, but a real keyboard is much better:
+your fingers learn where the keys are, not only your eyes. This guide works for **any MIDI keyboard**.
+At the end there is a section for the [Arturia MiniLab 3](#arturia-minilab-3).
+
+## What MIDI is
+
+**MIDI** is a standard language that musical instruments use to talk to computers.
+When you press a key, the keyboard sends a short message: *"key C4 pressed, this hard"*.
+When you release it: *"key C4 released"*. The trainer on the page listens to these messages.
+
+MIDI carries **no sound**, only which keys you press. So:
+
+- A **MIDI controller** (MiniLab, Launchkey, Keystation, etc.) makes **no sound by itself**.
+- A **digital piano** or **synthesizer** plays its own sound as usual, and also sends MIDI to the computer.
+
+> **The site plays a grand piano sound** for every key you press on a MIDI keyboard (or click on screen),
+> including how hard you press and the sustain pedal. Browsers allow sound only after you click the page once.
+> If the trainer shows **🔈 Click to turn on sound**, click it. Use **🔊 Sound on** to mute it, for example
+> when you play a digital piano that has its own speakers.
+
+## Which keyboards work
+
+| Your keyboard | How to connect |
+|---------------|----------------|
+| **MIDI controller with USB** (Arturia, Novation, M-Audio, Akai, Native Instruments…) | USB cable directly to the computer |
+| **Digital piano or synthesizer with a USB port** (Yamaha, Roland, Casio, Kawai, Korg…) | USB cable from the port marked **USB to Host** (or **USB Computer**) |
+| **Older keyboard with only round 5-pin MIDI ports** | A **USB-MIDI interface** (a cable with a USB plug on one end and two 5-pin plugs on the other). Connect the keyboard's **MIDI OUT** to the interface's **IN** plug |
+| **Bluetooth MIDI keyboard** | Possible, but needs extra setup and can lag. Use a USB cable if your keyboard has one |
+
+### USB ports and cables
+
+- **USB to Host** is the port for a computer. Digital pianos often have a second port, **USB to Device**,
+  which is only for flash drives. It will not work for MIDI.
+- Common plugs on the keyboard side: **USB-B** (square, like a printer cable), **USB-C**, or **micro-USB**.
+- Plug it **directly into the computer** if you can. Unpowered USB hubs and very long cables cause problems.
+
+### Drivers
+
+Most modern keyboards are **class compliant**: Windows and macOS recognise them without installing anything.
+Some older models (for example some Yamaha, Roland and Kawai digital pianos) need a **USB-MIDI driver**
+from the manufacturer's website. If the computer doesn't see your keyboard, check its manual for "USB driver".
+
+## What you need
+
+- The keyboard and a matching USB cable
+- A computer with **Google Chrome** or **Microsoft Edge**
+- Not supported: **Safari** (Mac, iPhone, iPad). **Firefox** works only after installing
+  a small "site permission add-on" that it offers, so Chrome or Edge is simpler.
+
+## Step 1 — Connect and turn on
+
+1. Connect the keyboard to the computer with the USB cable.
+2. Turn the keyboard on. Controllers powered over USB turn on by themselves.
+   Digital pianos need their power switch.
+3. Wait a few seconds while the computer recognises the device.
+
+## Step 2 — Close other music programs
+
+On Windows, a MIDI keyboard can often be used by **only one program at a time**.
+Close programs that may be using it: DAWs (Ableton Live, FL Studio, Cubase, GarageBand…),
+synth apps, the manufacturer's editor or update app, and piano-learning apps.
+
+## Step 3 — Allow MIDI in the browser
+
+1. Open any trainer (or use the tester below).
+2. Click **🎹 Connect MIDI keyboard** at the bottom of the trainer.
+3. The browser asks to **use your MIDI devices**. Click **Allow**.
+4. The bottom line now shows a green dot and the keyboard's name.
+
+The site remembers this. Next time, the keyboard connects automatically.
+
+## Step 4 — Test it
+
+Press some keys. They light up below, and the name of the last note appears at the top.
+Press harder and softer, and watch the **velocity** change (1–127).
+
+<MidiTester client:visible lang="en" />
+
+## Using it with the trainers
+
+- **Keys** are the input. Pressing a real key is the same as clicking that key on screen.
+- **Drum pads are ignored.** Pads usually send on MIDI channel 10 (the drum channel), and the site skips that channel.
+  Knobs, faders and the sustain pedal are ignored too.
+- **Several trainers on one page:** the MIDI keyboard sends notes to one trainer at a time.
+  Click anywhere inside a trainer (or its **Use it here** button) to send the notes there.
+- **Small keyboards** (25–49 keys) use **octave buttons** to reach higher or lower notes.
+  In "Find the key", any octave counts.
+- **Note names:** this site calls middle C **C4** (MIDI note 60). Some keyboards and programs call
+  the same key **C3**. The MIDI number is always the same.
+
+## Keyboard settings to check
+
+These settings change which notes the keyboard sends, and can confuse the trainers.
+Their names differ between brands. Look for them in your keyboard's manual.
+
+| Setting | What goes wrong | What to do |
+|---------|-----------------|------------|
+| **Transpose** | Every note is shifted by a few keys | Set transpose to 0 |
+| **Octave shift** | Notes come out an octave too high or low | Usually fine for the trainers. Reset it if the tester shows wrong octaves |
+| **Split / Dual / Layer** | One key sends two notes, or half the keyboard plays a different sound | Turn it off |
+| **Arpeggiator, Chord mode, Auto-accompaniment** | One key sends many notes | Turn it off |
+| **Hold / Latch** | Notes stay "pressed" after you lift your fingers | Turn it off |
+| **MIDI channel 10** | The site ignores all keys | Set the keys to send on channel 1 |
+
+## Troubleshooting
+
+| Problem | What to do |
+|---------|------------|
+| "This browser does not support MIDI" | Open the site in Chrome or Edge on a computer. |
+| "MIDI access is blocked" | Click the icon left of the address bar → **Site settings** → **MIDI devices** → **Allow**. Reload the page. |
+| "No keyboard was found" | Check the keyboard is on and the cable is in the **USB to Host** port. Try another USB port. Close other music programs (Step 2), then reload the page. |
+| Still not found | Check if your keyboard needs a USB driver (see [Drivers](#drivers)). Try another cable: some USB cables only carry power, not data. |
+| Keys work, but notes are wrong | Check transpose, split/dual and arpeggiator settings (see the table above). |
+| A key stays highlighted | Turn off Hold/Latch, or reload the page. |
+
+## Arturia MiniLab 3
+
+The **MiniLab 3** is a compact MIDI controller: 25 velocity-sensitive keys, 8 pads, knobs, faders
+and touch strips. It makes no sound by itself.
+
+### Connecting
+
+- Use the **USB-C to USB-A cable** from the box. The MiniLab gets power over USB, so the display lights up as soon as it's plugged in.
+- **No driver is needed.** The computer usually shows it as **Minilab3 MIDI**.
+- Arturia recommends updating the firmware once, using their free **MIDI Control Center** app.
+  You only need the app for that. Close it before you use the website.
+- Also close **Analog Lab** and **Ableton Live Lite** (included with the MiniLab) if they are open.
+
+### Buttons you need
+
+- **Oct−** / **Oct+** shift the keyboard down or up an octave. Press **both together** to reset.
+- The **pads** send on channel 10 by default, so the trainers ignore them. That's expected.
+
+### Features to keep off
+
+| Feature | How to tell it's on | How to turn it off |
+|---------|---------------------|--------------------|
+| **Hold** | The *Hold* button is lit | Press *Hold* |
+| **Chord mode** | One key plays a whole chord | Hold *Shift* and press *Hold* |
+| **Arpeggiator** | Holding a key plays repeating notes | Hold *Shift* and press *Pad 1* |
+| **Transpose** | Notes are shifted by a few keys; the *Oct* button is blue | Press *Oct−* and *Oct+* together |
+
+### If the display stays dark
+
+The MiniLab gets no power: try another cable or USB port, and avoid unpowered USB hubs.

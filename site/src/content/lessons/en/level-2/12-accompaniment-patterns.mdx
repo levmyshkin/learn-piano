@@ -1,0 +1,82 @@
+---
+title: Accompaniment patterns
+description: Block chords, broken chords, Alberti bass, oom-pah and the famous I–V–vi–IV progression.
+level: 2
+order: 12
+---
+
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+
+Once you know the chords, the left hand can play them in many **patterns**. The pattern gives the music its style:
+calm, flowing, dancing or driving. All examples use the most famous pop progression: **I – V – vi – IV**,
+in C major **C – G – Am – F**.
+
+## 1. Block chords
+
+All notes together, held. Steady and simple — the first pattern for any lead sheet.
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={80} title="Block chords"
+  notes="[C] G4:2 E4:2 | [G] D4:2 G4:2 | [Am] E4:2 C4:2 | [F] C4:4"
+  lh="C3+E3+G3:4 | B2+D3+G3:4 | A2+C3+E3:4 | A2+C3+F3:4"
+  lhFingers="5+3+1 5+3+1 5+3+1 5+3+1"
+/>
+
+Chords in **repeated quarter notes** give more drive:
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={100} title="Repeated chords"
+  notes="[C] G4:2 E4:2 | [G] D4:2 G4:2 | [Am] E4:2 C4:2 | [F] C4:4"
+  lh="C3+E3+G3 C3+E3+G3 C3+E3+G3 C3+E3+G3 | B2+D3+G3 B2+D3+G3 B2+D3+G3 B2+D3+G3 | A2+C3+E3 A2+C3+E3 A2+C3+E3 A2+C3+E3 | A2+C3+F3 A2+C3+F3 A2+C3+F3 A2+C3+F3"
+/>
+
+## 2. Broken chord: 1 – 5 – 8 – 5
+
+Root, fifth, octave, fifth — a wide, open sound. Great for ballads.
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={90} title="1 – 5 – 8 – 5"
+  notes="[C] G4:2 E4:2 | [G] D4:2 G4:2 | [Am] E4:2 C4:2 | [F] C4:4"
+  lh="C3 G3 C4 G3 | G2 D3 G3 D3 | A2 E3 A3 E3 | F2 C3 F3 C3"
+  lhFingers="5 2 1 2 5 2 1 2 5 2 1 2 5 2 1 2"
+/>
+
+## 3. Alberti bass: low – high – middle – high
+
+A classical pattern in eighth notes (Mozart used it all the time). The hand stays on one chord shape.
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={80} title="Alberti bass"
+  notes="[C] G4:2 E4:2 | [G] D4:2 G4:2 | [Am] E4:2 C4:2 | [F] C4:4"
+  lh="C3:0.5 G3:0.5 E3:0.5 G3:0.5 C3:0.5 G3:0.5 E3:0.5 G3:0.5 | B2:0.5 G3:0.5 D3:0.5 G3:0.5 B2:0.5 G3:0.5 D3:0.5 G3:0.5 | A2:0.5 E3:0.5 C3:0.5 E3:0.5 A2:0.5 E3:0.5 C3:0.5 E3:0.5 | A2:0.5 F3:0.5 C3:0.5 F3:0.5 A2:0.5 F3:0.5 C3:0.5 F3:0.5"
+  lhFingers="5 1 3 1 5 1 3 1 5 1 3 1 5 1 3 1 5 1 3 1 5 1 3 1 5 1 3 1 5 1 3 1"
+/>
+
+## 4. Oom-pah (bass + chord)
+
+The bass note on beats 1 and 3, the chord on 2 and 4 — a march or a country song. In 3/4 it becomes a **waltz**: *oom-pah-pah*.
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={100} title="Oom-pah"
+  notes="[C] G4:2 E4:2 | [G] D4:2 G4:2 | [Am] E4:2 C4:2 | [F] C4:4"
+  lh="C3 E3+G3 G2 E3+G3 | G2 B2+D3 D3 B2+D3 | A2 C3+E3 E2 C3+E3 | F2 A2+C3 C3 A2+C3"
+/>
+
+<MelodyPlayer
+  client:visible lang="en" time="3/4" tempo={120} title="Waltz: oom-pah-pah"
+  notes="[C] E4:3 | G4:3 | [G] D4:3 | G4:3 | [Am] E4:2 C4 | E4:3 | [F] C4:3 | A3:3"
+  lh="C3 E3+G3 E3+G3 | C3 E3+G3 E3+G3 | G2 B2+D3 B2+D3 | G2 B2+D3 B2+D3 | A2 C3+E3 C3+E3 | A2 C3+E3 C3+E3 | F2 A2+C3 A2+C3 | F2 A2+C3 A2+C3"
+/>
+
+## How to practise a pattern
+
+1. Play the pattern on **one chord** until it runs by itself (eyes closed!).
+2. Change chords **every bar**, slowly, without stopping between bars.
+3. Add the melody: first only the **first note** of each bar, then the whole melody.
+4. Try the same song with **different patterns** — you'll hear how the style changes.
+
+## Checkpoint
+
+- [ ] I can play C – G – Am – F with block chords, 1-5-8-5, Alberti bass and oom-pah
+- [ ] I can play a waltz pattern in 3/4
+- [ ] I can choose a pattern for a song and keep it steady while playing the melody

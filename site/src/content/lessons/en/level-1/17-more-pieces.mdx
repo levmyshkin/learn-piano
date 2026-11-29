@@ -1,0 +1,100 @@
+---
+title: More pieces
+description: Five traditional songs around C position to practise reading, counting and hands together.
+level: 1
+order: 17
+---
+
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+import KeyboardDiagram from '@/components/diagrams/KeyboardDiagram.astro';
+import Metronome from '@/components/piano/Metronome';
+
+Five well-known traditional songs, all in or near **C position** (right-hand thumb on Middle C).
+They are arranged simply, for Level 1. Learn them one at a time.
+
+## How to learn a new piece
+
+1. **Look first:** time signature, first note of each hand, the highest and lowest note, repeated bars.
+2. **Clap** the rhythm and count out loud.
+3. **Say** the note names in rhythm.
+4. **Play hands separately**, slowly, with the metronome. Then hands together at half speed.
+5. **Small parts:** two bars at a time. Join them when each is clean.
+6. Speed up by 5–10 BPM only after **three clean plays** in a row.
+
+<Metronome client:visible lang="en" bpm={60} beats={4} />
+
+## 1. Mary Had a Little Lamb
+
+The melody stays between C and G. The left hand plays one long note per bar.
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={90} labels title="Mary Had a Little Lamb"
+  notes="E4 D4 C4 D4 | E4 E4 E4:2 | D4 D4 D4:2 | E4 G4 G4:2 | E4 D4 C4 D4 | E4 E4 E4 E4 | D4 D4 E4 D4 | C4:4"
+  fingers="3 2 1 2 3 3 3 2 2 2 3 5 5 3 2 1 2 3 3 3 3 2 2 3 2 1"
+  lh="C3:4 | C3:4 | G3:4 | C3:4 | C3:4 | C3:4 | G3:4 | C3:4"
+  lhFingers="5 5 1 5 5 5 1 5"
+/>
+
+## 2. Lightly Row
+
+A longer melody in four lines. Look for the **repeated line**: lines 1 and 4 are almost the same.
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" tempo={100} labels title="Lightly Row"
+  notes="G4 E4 E4:2 | F4 D4 D4:2 | C4 D4 E4 F4 | G4 G4 G4:2 | G4 E4 E4:2 | F4 D4 D4:2 | C4 E4 G4 G4 | E4:4 | D4 D4 D4 D4 | D4 E4 F4:2 | E4 E4 E4 E4 | E4 F4 G4:2 | G4 E4 E4:2 | F4 D4 D4:2 | C4 E4 G4 G4 | C4:4"
+  fingers="5 3 3 4 2 2 1 2 3 4 5 5 5 5 3 3 4 2 2 1 3 5 5 3 2 2 2 2 2 3 4 3 3 3 3 3 4 5 5 3 3 4 2 2 1 3 5 5 1"
+/>
+
+## 3. Jingle Bells (chorus)
+
+Count carefully in bars 4, 8, 12 and 16: the **whole note** lasts all four beats. Bar 3 has a big **skip** from G down to C — prepare the thumb.
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" tempo={110} labels title="Jingle Bells"
+  notes="E4 E4 E4:2 | E4 E4 E4:2 | E4 G4 C4 D4 | E4:4 | F4 F4 F4 F4 | F4 E4 E4 E4 | E4 D4 D4 E4 | D4:2 G4:2 | E4 E4 E4:2 | E4 E4 E4:2 | E4 G4 C4 D4 | E4:4 | F4 F4 F4 F4 | F4 E4 E4 E4 | G4 G4 F4 D4 | C4:4"
+  fingers="3 3 3 3 3 3 3 5 1 2 3 4 4 4 4 4 3 3 3 3 2 2 3 2 5 3 3 3 3 3 3 3 5 1 2 3 4 4 4 4 4 3 3 3 5 5 4 2 1"
+/>
+
+## 4. When the Saints Go Marching In
+
+Each phrase **starts after a rest** on beat 1 — count "**1** (rest) 2 3 4" and come in on beat 2.
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" tempo={110} labels title="When the Saints Go Marching In"
+  notes="r C4 E4 F4 | G4:4 | r C4 E4 F4 | G4:4 | r C4 E4 F4 | G4:2 E4:2 | C4:2 E4:2 | D4:4 | r E4 E4 D4 | C4:3 C4 | E4:2 G4:2 | G4 F4:3 | r E4 F4 G4 | E4:2 C4:2 | D4:4 | C4:4"
+  fingers="1 3 4 5 1 3 4 5 1 3 4 5 3 1 3 2 3 3 2 1 1 3 5 5 4 3 4 5 3 1 2 1"
+/>
+
+## 5. Twinkle, Twinkle, Little Star
+
+This melody uses **six** notes, C to A — one more than five fingers. Put the hand over **D–A** (thumb on D),
+and let the **thumb reach down to C** for the first and last notes. Any keyboard with 25 keys or more is enough.
+
+<KeyboardDiagram
+  lang="en" from="C4" to="B4" labels="white"
+  highlight={[{ notes: ['C4'], color: 'yellow' }, { notes: ['D4', 'E4', 'F4', 'G4', 'A4'], color: 'green' }]}
+  fingers={[{ note: 'D4', finger: 1 }, { note: 'E4', finger: 2 }, { note: 'F4', finger: 3 }, { note: 'G4', finger: 4 }, { note: 'A4', finger: 5 }]}
+  markers={[{ note: 'C4', label: 'thumb reaches here' }]}
+/>
+
+Phrases 3 and 4 (two bars each) are the same, and phrases 5–6 repeat phrases 1–2. The left hand plays C, F or G, changing in the middle of most bars.
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={90} labels title="Twinkle, Twinkle, Little Star"
+  notes="C4 C4 G4 G4 | A4 A4 G4:2 | F4 F4 E4 E4 | D4 D4 C4:2 | G4 G4 F4 F4 | E4 E4 D4:2 | G4 G4 F4 F4 | E4 E4 D4:2 | C4 C4 G4 G4 | A4 A4 G4:2 | F4 F4 E4 E4 | D4 D4 C4:2"
+  fingers="1 1 4 4 5 5 4 3 3 2 2 1 1 1 4 4 3 3 2 2 1 4 4 3 3 2 2 1 1 1 4 4 5 5 4 3 3 2 2 1 1 1"
+  lh="C3:4 | F3:2 C3:2 | F3:2 C3:2 | G3:2 C3:2 | C3:2 F3:2 | C3:2 G3:2 | C3:2 F3:2 | C3:2 G3:2 | C3:4 | F3:2 C3:2 | F3:2 C3:2 | G3:2 C3:2"
+  lhFingers="5 2 5 2 5 1 5 5 2 5 1 5 2 5 1 5 2 5 2 5 1 5"
+/>
+
+## Make them your own
+
+- Play each song with the **left hand alone**, an octave lower (left-hand C position: 5 on C3).
+- Add a **left-hand C3 or G3** whole note in each bar, like in *Mary Had a Little Lamb*.
+- Play them **f** and then **p**, legato and then staccato. Which version do you like?
+
+## Checkpoint
+
+- [ ] I can play two of these songs with the right hand at the player's tempo
+- [ ] I can play *Mary Had a Little Lamb* hands together
+- [ ] I can play at least one song from memory

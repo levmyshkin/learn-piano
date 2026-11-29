@@ -1,0 +1,94 @@
+---
+title: Major and minor triads
+description: Three-note chords built in thirds — how major and minor triads are made, played and heard.
+level: 2
+order: 8
+---
+
+import Staff from '@/components/notation/Staff';
+import KeyboardDiagram from '@/components/diagrams/KeyboardDiagram.astro';
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+import ChordTrainer from '@/components/trainers/chords/ChordTrainer';
+import EarTrainer from '@/components/trainers/ear/EarTrainer';
+
+A **chord** is three or more notes played together. The most important chord is the **triad**: three notes stacked in **thirds**.
+
+## Root, 3rd, 5th
+
+A triad has a **root** (the note it is named after), a **3rd** (a skip above) and a **5th** (another skip above).
+On the staff a triad in this shape looks like a **snowman**: three lines or three spaces in a row.
+In C position you play it with fingers **1–3–5** (right hand) or **5–3–1** (left hand).
+
+<KeyboardDiagram
+  lang="en" from="C4" to="B4" labels="white"
+  highlight={[{ notes: ['C4', 'E4', 'G4'], color: 'green' }]}
+  fingers={[{ note: 'C4', finger: 1 }, { note: 'E4', finger: 3 }, { note: 'G4', finger: 5 }]}
+  markers={[{ note: 'C4', label: 'root' }, { note: 'E4', label: '3rd' }, { note: 'G4', label: '5th' }]}
+/>
+
+## Major or minor: the 3rd decides
+
+Count the half steps:
+
+- **Major triad** = root **+ 4** half steps (a major 3rd) **+ 3** half steps. Bright, happy.
+- **Minor triad** = root **+ 3** half steps (a minor 3rd) **+ 4** half steps. Darker, sadder.
+
+The 5th is the same in both. To turn a major triad into minor, **lower the 3rd by a half step**.
+
+<KeyboardDiagram
+  lang="en" from="C4" to="B4" labels="all"
+  highlight={[{ notes: ['C4', 'E4', 'G4'], color: 'green' }]}
+  arcs={[{ from: 'C4', to: 'E4', label: '4' }, { from: 'E4', to: 'G4', label: '3' }]}
+  caption="C major: C–E is 4 half steps, E–G is 3."
+/>
+
+<KeyboardDiagram
+  lang="en" from="C4" to="B4" labels="all"
+  highlight={[{ notes: ['C4', 'D#4', 'G4'], color: 'blue' }]}
+  arcs={[{ from: 'C4', to: 'D#4', label: '3' }, { from: 'D#4', to: 'G4', label: '4' }]}
+  caption="C minor: C–E♭ is 3 half steps, E♭–G is 4."
+/>
+
+Hear each chord major, then minor:
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" tempo={70} title="Major → minor"
+  notes="[C] C4+E4+G4:2 [Cm] C4+Eb4+G4:2 | [D] D4+F#4+A4:2 [Dm] D4+F4+A4:2 | [E] E4+G#4+B4:2 [Em] E4+G4+B4:2 | [G] G4+B4+D5:2 [Gm] G4+Bb4+D5:2"
+  fingers="1+3+5 1+3+5 1+3+5 1+3+5 1+3+5 1+3+5 1+3+5 1+3+5"
+/>
+
+## Triads on the white keys
+
+Build a triad on every white key (only white keys, "every other key"). Some come out major, some minor:
+
+<Staff
+  client:visible lang="en" clef="treble" labels
+  notes="[C] C4+E4+G4:2 [Dm] D4+F4+A4:2 [Em] E4+G4+B4:2 [F] F4+A4+C5:2 [G] G4+B4+D5:2 [Am] A4+C5+E5:2 [Bdim] B4+D5+F5:2"
+  caption="C, F, G are major. Dm, Em, Am are minor. B–D–F is 'diminished' (two minor 3rds)."
+/>
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" tempo={80} title="White-key triads, up and down"
+  notes="C4+E4+G4 D4+F4+A4 E4+G4+B4 F4+A4+C5 G4+B4+D5 A4+C5+E5 B4+D5+F5 C5+E5+G5:2 r:2"
+/>
+
+**Practise:** play the white-key triads up and down with fingers 1-3-5, saying the names: "C major, D minor, E minor…".
+Then play each triad **broken** (one note at a time: 1-3-5-3-1).
+
+## Practise: build and name triads
+
+<ChordTrainer client:visible lang="en" chords={['C', 'Dm', 'Em', 'F', 'G', 'Am']} modes={['build', 'identify']} />
+
+With black keys:
+
+<ChordTrainer client:visible lang="en" chords={['D', 'E', 'A', 'Cm', 'Fm', 'Gm']} modes={['build']} />
+
+## Practise: hear major and minor
+
+<EarTrainer client:visible lang="en" modes={['chordQuality']} />
+
+## Checkpoint
+
+- [ ] I can build a major and a minor triad on any white key, counting 4+3 or 3+4 half steps
+- [ ] I know which white-key triads are major (C, F, G) and which are minor (Dm, Em, Am)
+- [ ] I can hear the difference between major and minor

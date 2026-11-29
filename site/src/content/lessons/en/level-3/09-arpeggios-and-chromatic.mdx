@@ -1,0 +1,120 @@
+---
+title: Arpeggios and the chromatic scale
+description: Broken chords over two octaves with a smooth thumb crossing, and the chromatic scale — all twelve notes in a row — with its fingering.
+level: 3
+order: 9
+---
+
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+import KeyboardDiagram from '@/components/diagrams/KeyboardDiagram.astro';
+import ScaleTrainer from '@/components/trainers/scale/ScaleTrainer';
+
+Two more technical patterns that appear in almost every piece from now on. An **arpeggio** is a chord played one note
+at a time across the keyboard — the shape of countless accompaniments and runs. The **chromatic scale** plays every
+key, white and black, in a row.
+
+## Arpeggios
+
+An **arpeggio** (Italian *arpa* = harp) plays the notes of a triad one after another, continuing into the next
+octave: **C E G C E G C**. Compared with a scale, the gaps are wider, so the thumb has to travel **farther** under the
+hand.
+
+<KeyboardDiagram
+  lang="en" from="C4" to="C6" labels="white"
+  highlight={[{ notes: ['C4', 'E4', 'G4', 'C5', 'E5', 'G5', 'C6'], color: 'yellow' }]}
+  fingers={[{ note: 'C4', finger: 1 }, { note: 'E4', finger: 2 }, { note: 'G4', finger: 3 }, { note: 'C5', finger: 1 }, { note: 'E5', finger: 2 }, { note: 'G5', finger: 3 }, { note: 'C6', finger: 5 }]}
+  arcs={[{ from: 'G4', to: 'C5', label: 'thumb under' }]}
+  caption="C major arpeggio, right hand, two octaves: 1 2 3 – 1 2 3 – 5."
+/>
+
+### Fingering (root-position triads on white keys)
+
+| | Up | Coming down |
+|---|---|---|
+| Right hand | 1 2 3 **1** 2 3 5 | 5 3 2 **1** 3 2 1 |
+| Left hand | 5 4 2 **1** 4 2 1 | 1 2 4 **1** 2 4 5 |
+
+This works for **C, G, F major and A, E, D minor** — the Level 3 arpeggios. (Some teachers prefer left hand 5 3 2 1
+in keys where the 3rd is a black key; arpeggios on black keys use other fingerings you'll meet in Level 4.)
+
+### The thumb crossing
+
+The secret of a smooth arpeggio is the **wrist**, not the thumb alone:
+
+1. Play **1 2 3** as a chord first — that is the hand shape.
+2. While finger 3 plays, the **thumb already moves** under the hand towards the next C.
+3. The wrist and elbow **glide sideways** at an even height; don't let the wrist drop or twist.
+4. Practise just the crossing — G (3) to C (1) and back — ten times, slowly, without a bump in the sound.
+
+### Hear and play it
+
+Arpeggios fit naturally in **triplets**: one chord shape per beat.
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={60} title="C major arpeggio, two octaves, hands together"
+  notes="C4:1/3 E4:1/3 G4:1/3 C5:1/3 E5:1/3 G5:1/3 C6:1/3 G5:1/3 E5:1/3 C5:1/3 G4:1/3 E4:1/3 | C4:4"
+  fingers="1 2 3 1 2 3 5 3 2 1 3 2 1"
+  lh="C2:1/3 E2:1/3 G2:1/3 C3:1/3 E3:1/3 G3:1/3 C4:1/3 G3:1/3 E3:1/3 C3:1/3 G2:1/3 E2:1/3 | C2:4"
+  lhFingers="5 4 2 1 4 2 1 2 4 1 2 4 5"
+/>
+
+The hands are two octaves apart here; practise them **separately** first. In A minor the same shapes give
+**A C E A C E A**.
+
+## The chromatic scale
+
+The **chromatic scale** moves by **half steps** only — all twelve keys. It has no tonic and no key; it can start on
+any note. Written music uses **sharps going up** and **flats going down**.
+
+### Fingering
+
+- **Black keys: always finger 3.**
+- **White keys: thumb (1)** — except where two white keys are next to each other (E–F and B–C):
+  - **right hand**: **2** on **F and C** (going up: E 1 – F 2, B 1 – C 2),
+  - **left hand**: **2** on **E and B** (going up: E 2 – F 1, B 2 – C 1).
+
+<KeyboardDiagram
+  lang="en" from="C4" to="C5" labels="all"
+  highlight={[{ notes: ['C#4', 'D#4', 'F#4', 'G#4', 'A#4'], color: 'blue' }, { notes: ['F4', 'C5'], color: 'yellow' }]}
+  fingers={[{ note: 'C4', finger: 1 }, { note: 'C#4', finger: 3 }, { note: 'D4', finger: 1 }, { note: 'D#4', finger: 3 }, { note: 'E4', finger: 1 }, { note: 'F4', finger: 2 }, { note: 'F#4', finger: 3 }, { note: 'G4', finger: 1 }, { note: 'G#4', finger: 3 }, { note: 'A4', finger: 1 }, { note: 'A#4', finger: 3 }, { note: 'B4', finger: 1 }, { note: 'C5', finger: 2 }]}
+  caption="Chromatic scale, right hand: 3 on every black key, 1 on white keys, 2 on F and C (yellow)."
+/>
+
+Keep the hand **close to the black keys** (fingers slightly forward), so the thumb and 3 just alternate with tiny
+movements. The thumb plays on its side, near the black keys.
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" tempo={60} title="Chromatic scale from C, right hand"
+  notes="C4:0.5 C#4:0.5 D4:0.5 D#4:0.5 E4:0.5 F4:0.5 F#4:0.5 G4:0.5 | G#4:0.5 A4:0.5 A#4:0.5 B4:0.5 C5:0.5 B4:0.5 Bb4:0.5 An4:0.5 | Ab4:0.5 G4:0.5 Gb4:0.5 F4:0.5 E4:0.5 Eb4:0.5 D4:0.5 Db4:0.5 | C4:4"
+  fingers="1 3 1 3 1 2 3 1 3 1 3 1 2 1 3 1 3 1 3 2 1 3 1 3 1"
+/>
+
+The chromatic scale is everywhere: fast runs in classical pieces, and **chromatic passing notes** in jazz, blues and
+ragtime (you'll use them in the 12-bar blues).
+
+## How to practise
+
+1. **Arpeggios**: hands separately, one octave → two octaves. Aim for an even sound across the thumb crossing — record
+   yourself and listen for a bump.
+2. Then hands together, in **C, G, F, Am, Em, Dm**.
+3. **Chromatic**: one octave, hands separately, slowly — the challenge is the fingering, not speed. Then two octaves,
+   then hands together (start both on C, an octave apart; the hands mirror each other's fingers on E–F and B–C).
+4. Goal for Level 3: **arpeggios in C, G, F, Am, Em, Dm, two octaves, hands separately**, and a chromatic scale over two
+   octaves without stopping.
+
+## Practise: arpeggios and chromatic
+
+Choose *Major arpeggio*, *Minor arpeggio* or *Chromatic* in the menu:
+
+<ScaleTrainer client:visible lang="en" picker kind="arpeggio" scale="C" octaves={2} />
+
+<ScaleTrainer client:visible lang="en" kind="arpeggio-minor" scale="A" hand="left" octaves={2} />
+
+<ScaleTrainer client:visible lang="en" kind="chromatic" scale="C" hand="right" />
+
+## Checkpoint
+
+- [ ] I play C, G and F major and A, E, D minor arpeggios, two octaves, hands separately
+- [ ] My thumb crossing in arpeggios is smooth — no accent, no gap
+- [ ] I know the chromatic fingering for both hands
+- [ ] I play a chromatic scale over one octave with each hand, up and down

@@ -1,0 +1,90 @@
+---
+title: Time signatures, bars and repeats
+description: 4/4, 3/4 and 2/4 time, bar lines, strong beats and repeat signs.
+level: 1
+order: 9
+---
+
+import Staff from '@/components/notation/Staff';
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+import Metronome from '@/components/piano/Metronome';
+import RhythmTapTrainer from '@/components/trainers/rhythm-tap/RhythmTapTrainer';
+
+## Bars and bar lines
+
+Music is divided into **bars** (also called **measures**) by vertical **bar lines**.
+Every bar has the same number of beats. A **thin + thick double bar line** marks the end of the piece.
+
+<Staff
+  client:visible lang="en" clef="treble" time="4/4" labels
+  notes="C4 D4 E4 F4 | G4:2 G4:2 | A4 G4 F4 E4 | D4:2 C4:2"
+  caption="Four bars of 4/4. The final bar line (thin + thick) means: the end."
+/>
+
+## The time signature
+
+The two numbers at the start are the **time signature**:
+
+- The **top number** = how many beats in each bar.
+- The **bottom number** = which note gets one beat. **4** means the **quarter note** is one beat.
+
+| Time signature | Beats per bar | Feels like | Count |
+|----------------|---------------|------------|-------|
+| **4/4** (also written **C**, "common time") | 4 | Most pop, rock and classical pieces | **1** 2 *3* 4 |
+| **3/4** | 3 | A waltz: *OOM-pah-pah* | **1** 2 3 |
+| **2/4** | 2 | A march: *LEFT-right* | **1** 2 |
+
+The **first beat** of every bar is the strongest. In 4/4 beat 3 is a little strong too.
+Play the first note of each bar slightly louder, and the music starts to *feel* like 3/4 or 4/4.
+
+## Hear the difference
+
+Here the strong first beat is marked ***f*** (loud) and the other beats ***p*** (soft), so you can hear it clearly.
+In real music the difference is smaller — just a gentle lean on beat 1.
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="3/4" tempo={100} title="3/4 — a little waltz"
+  notes="!f C4:3 | !p E4 D4 C4 | !f D4:3 | !p G4 F4 E4 | !f E4 D4 C4 | !p D4 E4 D4 | !f C4:3"
+  fingers="1 3 2 1 2 5 4 3 3 2 1 2 3 2 1"
+/>
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="2/4" tempo={100} title="2/4 — a little march"
+  notes="C4 E4 | G4:2 | E4 G4 | C4:2 | D4 F4 | E4 D4 | C4:2"
+  fingers="1 3 5 3 5 1 2 4 3 2 1"
+/>
+
+Count along with the metronome. Switch **Beats per bar** to 2, 3 and 4 and feel where "1" falls:
+
+<Metronome client:visible lang="en" bpm={90} beats={3} />
+
+## Repeat signs
+
+A **repeat sign** is a double bar line with **two dots**. Play the part between **𝄆** and **𝄇** **twice**.
+If there is no start sign, go back to the beginning.
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" tempo={100} labels
+  notes="|: C4 D4 E4 C4 | E4 F4 G4:2 :| G4 F4 E4 D4 | C4:4"
+  fingers="1 2 3 1 3 4 5 5 4 3 2 1"
+/>
+
+The player plays bars 1–2, repeats them, then continues with bars 3–4: six bars in total.
+
+## Practise: tap in 2/4 and 3/4
+
+<RhythmTapTrainer
+  client:visible lang="en" bpm={80} time="3/4"
+  patterns={["C4:3 | C4 C4 C4 | C4:2 C4 | C4:3", "C4 C4 C4 | C4:2 C4 | C4 C4:2 | C4:3", "C4:2 r | C4 C4 C4 | C4 r C4 | C4:3"]}
+/>
+
+<RhythmTapTrainer
+  client:visible lang="en" bpm={80} time="2/4"
+  patterns={["C4 C4 | C4:2 | C4 C4 | C4:2", "C4:2 | C4 C4 | C4 r | C4:2", "C4 C4 | C4 C4 | C4:2 | r:2"]}
+/>
+
+## Checkpoint
+
+- [ ] I can explain what the top and bottom numbers of a time signature mean
+- [ ] I can count and feel 2/4, 3/4 and 4/4 with the metronome
+- [ ] I know what repeat signs and the final bar line mean

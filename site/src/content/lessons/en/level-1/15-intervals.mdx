@@ -1,0 +1,74 @@
+---
+title: Intervals from 2nd to 5th
+description: See, play and hear the distances between notes — seconds, thirds, fourths and fifths.
+level: 1
+order: 15
+---
+
+import Staff from '@/components/notation/Staff';
+import KeyboardDiagram from '@/components/diagrams/KeyboardDiagram.astro';
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+import StepsSkipsTrainer from '@/components/trainers/steps-skips/StepsSkipsTrainer';
+import EarTrainer from '@/components/trainers/ear/EarTrainer';
+
+An **interval** is the distance between two notes. You already know two: the **step** (a 2nd) and the **skip** (a 3rd).
+Now we add the **4th** and the **5th**.
+
+## Counting intervals
+
+Count the letter names **including both notes**: from C to E is C–D–E = **3** letters, so it's a **3rd**.
+
+| Interval | From C | On the staff | In C position |
+|----------|--------|--------------|---------------|
+| **2nd** (step) | C–D | line → next space | neighbouring fingers (1–2) |
+| **3rd** (skip) | C–E | line → next line | skip one finger (1–3) |
+| **4th** | C–F | line → space, skipping a line | fingers 1–4 |
+| **5th** | C–G | line → line, skipping a line | fingers 1–5 (the whole hand) |
+
+<Staff
+  client:visible lang="en" clef="treble" labels
+  notes="C4:2 D4:2 C4:2 E4:2 C4:2 F4:2 C4:2 G4:2"
+  caption="From C: a 2nd (C–D), a 3rd (C–E), a 4th (C–F) and a 5th (C–G)."
+/>
+
+<KeyboardDiagram
+  lang="en" from="C4" to="B4" labels="white"
+  highlight={[{ notes: ['C4'], color: 'yellow' }, { notes: ['D4', 'E4', 'F4', 'G4'], color: 'green' }]}
+  arcs={[{ from: 'C4', to: 'D4', label: '2' }, { from: 'C4', to: 'E4', label: '3' }, { from: 'C4', to: 'F4', label: '4' }, { from: 'C4', to: 'G4', label: '5' }]}
+/>
+
+## Melodic and harmonic
+
+Two notes **one after the other** make a **melodic** interval. Two notes **together** make a **harmonic** interval:
+on the staff they are stacked on top of each other.
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" tempo={70} title="Melodic, then harmonic"
+  notes="C4 D4 C4+D4:2 | C4 E4 C4+E4:2 | C4 F4 C4+F4:2 | C4 G4 C4+G4:2"
+  fingers="1 2 1+2 1 3 1+3 1 4 1+4 1 5 1+5"
+/>
+
+## How they sound
+
+Each interval has its own colour. Listen several times and find your own words:
+
+- **2nd** — close, a little tense (the notes rub).
+- **3rd** — sweet and warm (the sound of many happy melodies).
+- **4th** — open, like a call or a signal.
+- **5th** — strong and hollow, very stable.
+
+## Practise: see the interval
+
+<StepsSkipsTrainer client:visible lang="en" clef="treble" maxInterval={5} />
+
+## Practise: hear the interval
+
+Start with the button **Play** and answer what you hear, without looking at the keyboard.
+
+<EarTrainer client:visible lang="en" modes={['interval']} maxInterval={5} />
+
+## Checkpoint
+
+- [ ] I can name 2nds, 3rds, 4ths and 5ths on the staff and on the keyboard
+- [ ] I can play them melodically and harmonically in C position
+- [ ] I can tell a 2nd, 3rd, 4th and 5th apart by ear most of the time

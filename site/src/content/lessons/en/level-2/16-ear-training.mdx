@@ -1,0 +1,61 @@
+---
+title: "Ear training: major, minor and cadences"
+description: Hear chords as major or minor, hear when music is finished, and find chords for songs by ear.
+level: 2
+order: 16
+---
+
+import EarTrainer from '@/components/trainers/ear/EarTrainer';
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+
+In Level 1 you trained your ear on single notes. Now you'll listen to **chords** and **progressions** —
+the skills you need to accompany songs without written music.
+
+## 1. Major or minor?
+
+Major sounds **bright and open**; minor sounds **darker, more serious**. Don't think — react to the colour.
+The trainer plays the chord together, then note by note.
+
+<EarTrainer client:visible lang="en" modes={['chordQuality']} />
+
+## 2. Finished or unfinished?
+
+A progression that ends on **I** feels **finished** — the music has come home. One that stops on **V** feels like a **question**.
+Composers use both: a "question" phrase, then an "answer" phrase that ends on I.
+
+<EarTrainer client:visible lang="en" modes={['cadence']} />
+
+## 3. Intervals up to the octave
+
+<EarTrainer client:visible lang="en" modes={['interval']} maxInterval={8} />
+
+Tip: link intervals to songs you know. An octave is the start of *Somewhere Over the Rainbow*, a 4th the start of *Here Comes the Bride*,
+a 5th the start of *Twinkle, Twinkle* (C → G).
+
+## 4. Finding chords by ear
+
+Most simple songs use only **I, IV and V**. To accompany a song by ear in C major:
+
+1. Play the melody, or sing it.
+2. Start with **C** (I). When it starts to sound wrong, try **G** (V); if that's wrong too, try **F** (IV).
+3. The chord usually changes at the **start of a bar** — sometimes in the middle.
+4. The last chord is almost always **I**.
+
+Try it with this melody. Which chord fits each bar? (The answer is below.)
+
+<MelodyPlayer client:visible lang="en" clef="treble" time="4/4" tempo={90} title="Find the chords" notes="E4 D4 C4 D4 | E4 E4 E4:2 | D4 D4 D4:2 | E4 G4 G4:2 | E4 D4 C4 D4 | E4 E4 E4 E4 | D4 D4 E4 D4 | C4:4" />
+
+<details>
+<summary>Show the chords</summary>
+
+C | C | G | C | C | C | G | C — it's *Mary Had a Little Lamb*:
+
+<MelodyPlayer client:visible lang="en" clef="treble" time="4/4" tempo={90} accompany title="With the chords" notes="[C] E4 D4 C4 D4 | E4 E4 E4:2 | [G] D4 D4 D4:2 | [C] E4 G4 G4:2 | E4 D4 C4 D4 | E4 E4 E4 E4 | [G] D4 D4 E4 D4 | [C] C4:4" />
+
+</details>
+
+## Checkpoint
+
+- [ ] I hear major vs minor almost always correctly
+- [ ] I hear whether a progression ends on I or V
+- [ ] I can find I, IV and V for a simple song by ear

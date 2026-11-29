@@ -1,0 +1,169 @@
+---
+// The plan of sonata form: exposition (repeated), development, recapitulation, with the keys of each part.
+//   <SonataFormDiagram lang="en" />
+import { pick, type Lang } from '@/i18n/config';
+
+interface Props {
+  lang: Lang;
+  caption?: string;
+}
+
+const text = {
+  en: {
+    sections: ['Exposition', 'Development', 'Recapitulation'],
+    parts: [
+      { label: 'Theme 1', key: 'tonic (C)' },
+      { label: 'Bridge', key: '→' },
+      { label: 'Theme 2', key: 'dominant (G)' },
+      { label: 'Themes taken apart', key: 'many keys, often minor' },
+      { label: 'Theme 1', key: 'tonic (C)' },
+      { label: 'Theme 2', key: 'tonic (C)' },
+      { label: 'Coda', key: 'C' },
+    ],
+    repeat: 'repeated',
+    caption: 'Sonata form in a major key. In a minor key, theme 2 is usually in the relative major.',
+  },
+  ru: {
+    sections: ['Экспозиция', 'Разработка', 'Реприза'],
+    parts: [
+      { label: 'Главная партия', key: 'тоника (До)' },
+      { label: 'Связующая', key: '→' },
+      { label: 'Побочная партия', key: 'доминанта (Соль)' },
+      { label: 'Темы разбираются на части', key: 'много тональностей, часто минор' },
+      { label: 'Главная партия', key: 'тоника (До)' },
+      { label: 'Побочная партия', key: 'тоника (До)' },
+      { label: 'Кода', key: 'До' },
+    ],
+    repeat: 'повторяется',
+    caption: 'Сонатная форма в мажоре. В миноре побочная партия обычно в параллельном мажоре.',
+  },
+};
+
+const t = pick(text, Astro.props.lang);
+const caption = Astro.props.caption ?? t.caption;
+// Widths of the parts (out of 680 px): exposition 260, development 170, recapitulation 250.
+const parts = [
+  { x: 10, w: 92, section: 0, color: 'a' },
+  { x: 102, w: 72, section: 0, color: 'b' },
+  { x: 174, w: 96, section: 0, color: 'c' },
+  { x: 270, w: 170, section: 1, color: 'd' },
+  { x: 440, w: 100, section: 2, color: 'a' },
+  { x: 540, w: 100, section: 2, color: 'c' },
+  { x: 640, w: 40, section: 2, color: 'e' },
+];
+const sections = [
+  { x: 10, w: 260 },
+  { x: 270, w: 170 },
+  { x: 440, w: 240 },
+];
+---
+
+<figure class="sonata">
+  <svg viewBox="0 0 690 190" role="img" aria-label={caption}>
+    {sections.map((s, i) => (
+      <g>
+        <text x={s.x + s.w / 2} y="22" class="section">{t.sections[i]}</text>
+        <line x1={s.x + 2} x2={s.x + s.w - 2} y1="32" y2="32" class="bracket" />
+      </g>
+    ))}
+    <text x="140" y="48" class="repeat">‖: {t.repeat} :‖</text>
+    {parts.map((p, i) => (
+      <g>
+        <rect x={p.x} y="58" width={p.w} height="70" class:list={['part', p.color]} />
+        <foreignObject x={p.x + 2} y="62" width={p.w - 4} height="62">
+          <div class="label">{t.parts[i].label}</div>
+        </foreignObject>
+        <foreignObject x={p.x} y="134" width={p.w} height="52">
+          <div class="key">{t.parts[i].key}</div>
+        </foreignObject>
+      </g>
+    ))}
+  </svg>
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+  .sonata {
+    margin: 24px auto;
+    max-width: 720px;
+    text-align: center;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    color: var(--text);
+  }
+
+  text {
+    fill: currentColor;
+    text-anchor: middle;
+    font-family: inherit;
+  }
+
+  .section {
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .repeat {
+    font-size: 11px;
+    fill: var(--muted);
+  }
+
+  .bracket {
+    stroke: var(--muted);
+    stroke-width: 2;
+  }
+
+  .part {
+    stroke: var(--surface);
+    stroke-width: 2;
+  }
+
+  .a {
+    fill: #9cc3ea;
+  }
+
+  .b {
+    fill: #d9d4c8;
+  }
+
+  .c {
+    fill: #ffe08a;
+  }
+
+  .d {
+    fill: #f3a297;
+  }
+
+  .e {
+    fill: #8fd6a8;
+  }
+
+  .label {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #1d1b18;
+    display: flex;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .key {
+    font-size: 11px;
+    line-height: 1.2;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  figcaption {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+</style>

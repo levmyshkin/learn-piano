@@ -1,0 +1,21 @@
+.figure {
+  margin: 20px 0;
+  text-align: center;
+}
+
+/* Sheet music is drawn in black, so it always sits on a light "paper" background. */
+.staff {
+  display: flex;
+  justify-content: center;
+  background: #fffdf7;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 4px 8px;
+  color: #111;
+}
+
+.figure figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}

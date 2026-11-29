@@ -1,0 +1,161 @@
+---
+title: Keyboard geography
+description: Find your way on the keyboard using the groups of black keys.
+level: 0
+order: 5
+---
+
+import KeyboardGeographyTrainer from '@/components/trainers/keyboard-geography/KeyboardGeographyTrainer';
+import KeyboardDiagram from '@/components/diagrams/KeyboardDiagram.astro';
+import NameTheKeyTrainer from '@/components/trainers/name-the-key/NameTheKeyTrainer';
+
+The keyboard looks like a long row of identical keys, but it has a clear map.
+The **black keys** come in groups of **two** and **three**. This pattern repeats along the whole keyboard,
+and it is how you find every note.
+
+<KeyboardDiagram
+  lang="en" from="C3" to="B4"
+  highlight={[{ notes: ['C#', 'D#'], color: 'blue' }, { notes: ['F#', 'G#', 'A#'], color: 'yellow' }]}
+  brackets={[
+    { from: 'C#3', to: 'D#3', label: '2' }, { from: 'F#3', to: 'A#3', label: '3' },
+    { from: 'C#4', to: 'D#4', label: '2' }, { from: 'F#4', to: 'A#4', label: '3' },
+  ]}
+  caption="Black keys come in groups of two (blue) and three (yellow). The pattern repeats along the keyboard."
+/>
+
+## The white keys
+
+White keys use seven letter names that repeat: **C D E F G A B**, then C again.
+
+- **C** is the white key just **left of the two black keys**
+- **F** is the white key just **left of the three black keys**
+- From C, go up: C D E — they surround the two black keys
+- From F, go up: F G A B — they surround the three black keys
+
+<KeyboardDiagram
+  lang="en" from="C3" to="B4" labels="white"
+  highlight={[{ notes: ['C'], color: 'yellow' }, { notes: ['F'], color: 'green' }]}
+  brackets={[
+    { from: 'C3', to: 'E3', label: 'C D E' }, { from: 'F3', to: 'B3', label: 'F G A B' },
+    { from: 'C4', to: 'E4', label: 'C D E' }, { from: 'F4', to: 'B4', label: 'F G A B' },
+  ]}
+  caption="C (yellow) is just left of the two black keys. F (green) is just left of the three black keys."
+/>
+
+## Middle C
+
+**Middle C** is the C closest to the middle of the keyboard, usually right in front of the brand name.
+It is the main landmark for reading music.
+
+<KeyboardDiagram
+  lang="en" from="A0" to="C8"
+  highlight={[{ notes: ['C4'], color: 'blue' }, { notes: ['C'], color: 'yellow' }]}
+  markers={[{ note: 'C4', label: 'Middle C (C4)' }]}
+  caption="A full 88-key piano has eight Cs (yellow). Middle C (blue) is the one in the middle."
+/>
+
+## Octaves
+
+The distance from one C to the next C is an **octave**. Each octave has 12 keys: 7 white and 5 black.
+Going **right** = higher sounds, going **left** = lower sounds.
+
+<KeyboardDiagram
+  lang="en" from="C3" to="C5" labels="white"
+  highlight={[{ notes: ['C3', 'C4', 'C5'], color: 'yellow' }]}
+  brackets={[{ from: 'C3', to: 'B3', label: '1 octave = 12 keys' }, { from: 'C4', to: 'B4', label: '1 octave = 12 keys' }]}
+  markers={[{ note: 'D3', label: '← lower' }, { note: 'A4', label: 'higher →' }]}
+  caption="From one C to the next C is an octave: 7 white keys and 5 black keys."
+/>
+
+## The black keys
+
+A black key takes its name from a white key next to it:
+
+- **Sharp (♯)** = one key **higher**. The black key right of C is **C♯** ("C sharp").
+- **Flat (♭)** = one key **lower**. The same black key is also **D♭** ("D flat").
+
+So every black key has **two names**: C♯ = D♭.
+
+<KeyboardDiagram
+  lang="en" from="C4" to="B4" labels="all"
+  highlight={[{ notes: ['C4'], color: 'blue' }, { notes: ['C#4'], color: 'yellow' }, { notes: ['D4'], color: 'green' }]}
+  markers={[{ note: 'C#4', label: 'C♯ = D♭' }]}
+  caption="The black key between C and D: one key above C (C♯) and one key below D (D♭)."
+/>
+
+All five black keys, each with its sharp name (top) and flat name (bottom):
+
+<KeyboardDiagram
+  lang="en" from="C4" to="B4" labels="all"
+  highlight={[{ notes: ['C#', 'D#', 'F#', 'G#', 'A#'], color: 'yellow' }]}
+  caption="Every black key has a sharp name and a flat name."
+/>
+
+| Black key between | Sharp name | Flat name |
+|-------------------|------------|-----------|
+| C and D | C♯ (C sharp) | D♭ (D flat) |
+| D and E | D♯ (D sharp) | E♭ (E flat) |
+| F and G | F♯ (F sharp) | G♭ (G flat) |
+| G and A | G♯ (G sharp) | A♭ (A flat) |
+| A and B | A♯ (A sharp) | B♭ (B flat) |
+
+### Natural (♮)
+
+The **natural sign ♮** cancels a sharp or a flat: the note goes back to the white key.
+F♯ becomes F♮, which is simply the white key F again. You will meet it in sheet music in Level 1.
+
+<KeyboardDiagram
+  lang="en" from="E4" to="A4" labels="all"
+  highlight={[{ notes: ['F4'], color: 'green' }, { notes: ['F#4'], color: 'yellow' }, { notes: ['G4'], color: 'blue' }]}
+  arcs={[{ from: 'F4', to: 'F#4', label: '♯' }, { from: 'G4', to: 'F#4', label: '♭' }]}
+  markers={[{ note: 'F4', label: 'F♮ = F' }]}
+  caption="F + sharp → F♯. G + flat → G♭ (the same black key). A natural sign takes F♯ back to F."
+/>
+
+## Practise: find the key
+
+Start with the note names turned **on**, then turn them **off** when it gets easy.
+
+<KeyboardGeographyTrainer client:visible lang="en" />
+
+When the white keys are easy, try the **black keys**. The trainer asks for each black key by its sharp **or** its flat name.
+Both names mean the same key:
+
+<KeyboardGeographyTrainer client:visible lang="en" keySet="black" />
+
+Then mix white and black keys:
+
+<KeyboardGeographyTrainer client:visible lang="en" keySet="all" />
+
+Now the other way round: a key lights up, and you name it.
+
+<NameTheKeyTrainer client:visible lang="en" />
+
+Finally, the octave counts: find exactly **C4** (Middle C), **G2**, **A5**… The C keys show their numbers.
+
+<KeyboardGeographyTrainer client:visible lang="en" withOctave from="C2" to="B5" />
+
+### On a small MIDI keyboard: 25 and 37 keys
+
+The same exercise, but the keyboard on screen has exactly as many keys as a small MIDI keyboard,
+so every key on screen matches one real key. White and black keys are both used.
+
+**First, line up the octave.** Press the lowest C on your keyboard. If the trainer says *Correct!* or *That was C3*, you're ready.
+If it shows another number (for example *That was C4*), press **Oct−** or **Oct+** until the lowest key plays C3.
+On the MiniLab, press **Oct−** and **Oct+** together to reset first.
+
+**25 keys (Arturia MiniLab 3):** C3 to C5.
+
+<KeyboardGeographyTrainer client:visible lang="en" withOctave keySet="all" from="C3" to="C5" />
+
+**37 keys (Arturia MiniLab 37):** C3 to C6.
+
+<KeyboardGeographyTrainer client:visible lang="en" withOctave keySet="all" from="C3" to="C6" />
+
+> Repeat these trainers every day for 15 minutes with the [daily keyboard workout](/en/lessons/level-0/08-daily-keyboard-workout/).
+
+## Checkpoint
+
+- [ ] I can name any white key in under 2 seconds
+- [ ] I can find every C and F on my piano with my eyes closed, by touching the black-key groups
+- [ ] I can find Middle C immediately

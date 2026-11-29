@@ -1,0 +1,11 @@
+# Dependencies and build output (site/ has its own .gitignore too)
+node_modules/
+dist/
+.astro/
+
+# Local Claude Code settings (the project skills in .claude/skills are shared)
+.claude/settings.local.json
+
+# OS / editor
+.DS_Store
+Thumbs.db

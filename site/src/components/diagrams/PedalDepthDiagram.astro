@@ -1,0 +1,146 @@
+---
+// Pedal depth: up, half and full — what the damper does on the string at each depth.
+//   <PedalDepthDiagram lang="en" />
+import { pick, type Lang } from '@/i18n/config';
+
+interface Props {
+  lang: Lang;
+}
+
+const text = {
+  en: {
+    columns: [
+      { title: 'Pedal up', damper: 'damper on the string', sound: 'sound stops' },
+      { title: 'Half pedal', damper: 'damper just touches', sound: 'sound thins out, bass rings on' },
+      { title: 'Pedal down', damper: 'damper lifted', sound: 'everything keeps ringing' },
+    ],
+    string: 'string',
+    caption: 'Half pedal: the damper only brushes the string, so high, quiet sounds stop while low, loud ones keep ringing.',
+  },
+  ru: {
+    columns: [
+      { title: 'Педаль отпущена', damper: 'демпфер лежит на струне', sound: 'звук гаснет' },
+      { title: 'Полупедаль', damper: 'демпфер слегка касается', sound: 'звук редеет, бас продолжает звучать' },
+      { title: 'Педаль нажата', damper: 'демпфер поднят', sound: 'всё продолжает звучать' },
+    ],
+    string: 'струна',
+    caption: 'Полупедаль: демпфер лишь касается струны, поэтому высокие тихие звуки гаснут, а низкие громкие продолжают звучать.',
+  },
+};
+
+const t = pick(text, Astro.props.lang);
+const W = 600;
+const col = W / 3;
+// Damper height above the string (0 = resting on it) and pedal angle for each column.
+const states = [
+  { lift: 0, angle: 0 },
+  { lift: 5, angle: 9 },
+  { lift: 24, angle: 18 },
+];
+---
+
+<figure class="pedal-depth">
+  <svg viewBox={`0 0 ${W} 250`} role="img" aria-label={t.caption}>
+    {states.map((s, i) => {
+      const cx = col * i + col / 2;
+      return (
+        <g>
+          <text x={cx} y="22" class="title">{t.columns[i].title}</text>
+          {/* string with a vibration wave when it may ring */}
+          <line x1={cx - 70} x2={cx + 70} y1="100" y2="100" class="string" />
+          {i > 0 && (
+            <path
+              d={`M${cx - 70},100 Q${cx - 35},${i === 1 ? 94 : 88} ${cx},100 T${cx + 70},100`}
+              class:list={['wave', i === 1 && 'thin']}
+            />
+          )}
+          {/* damper (felt block) */}
+          <rect x={cx - 22} y={100 - 26 - s.lift} width="44" height="24" rx="4" class="damper" />
+          <text x={cx} y="124" class="small">{t.columns[i].damper}</text>
+          {/* pedal lever */}
+          <g transform={`rotate(${s.angle} ${cx - 45} 175)`}>
+            <rect x={cx - 50} y="168" width="100" height="14" rx="5" class="pedal" />
+          </g>
+          <circle cx={cx - 45} cy="175" r="4" class="pivot" />
+          <text x={cx} y="225" class="sound">{t.columns[i].sound}</text>
+        </g>
+      );
+    })}
+    <text x="12" y="96" class="small left">{t.string}</text>
+  </svg>
+  <figcaption>{t.caption}</figcaption>
+</figure>
+
+<style>
+  .pedal-depth {
+    margin: 24px auto;
+    max-width: 640px;
+    text-align: center;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    color: var(--text);
+  }
+
+  text {
+    fill: currentColor;
+    text-anchor: middle;
+    font-family: inherit;
+  }
+
+  .title {
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .small {
+    font-size: 11px;
+    fill: var(--muted);
+  }
+
+  .left {
+    text-anchor: start;
+  }
+
+  .sound {
+    font-size: 12px;
+  }
+
+  .string {
+    stroke: var(--muted);
+    stroke-width: 2;
+  }
+
+  .wave {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2;
+  }
+
+  .wave.thin {
+    stroke-dasharray: 4 3;
+  }
+
+  .damper {
+    fill: #c9a27a;
+    stroke: var(--border);
+  }
+
+  .pedal {
+    fill: #b8b2a6;
+    stroke: var(--border);
+  }
+
+  .pivot {
+    fill: var(--muted);
+  }
+
+  figcaption {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+</style>

@@ -1,0 +1,111 @@
+---
+title: The 12-bar blues
+description: The 12-bar blues form, a left-hand shuffle pattern, the blues scale, and your first improvisation over a backing track.
+level: 3
+order: 16
+---
+
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+import KeyboardDiagram from '@/components/diagrams/KeyboardDiagram.astro';
+
+The **12-bar blues** is a chord pattern twelve bars long, repeated again and again. It is the root of blues, rock'n'roll,
+boogie-woogie and much of jazz — and the perfect place to start **improvising**, because the chords are always the
+same. Everything here is played with a **swing** feel (Level 3, lesson 5).
+
+## The form
+
+Three chords — the **I7, IV7 and V7** of the key, all dominant sevenths — in a fixed order. In C: **C7, F7, G7**.
+
+| Bars 1–4 | | | |
+|---|---|---|---|
+| **C7** (I) | **F7** (IV) | **C7** (I) | **C7** (I) |
+| **F7** (IV) | **F7** (IV) | **C7** (I) | **C7** (I) |
+| **G7** (V) | **F7** (IV) | **C7** (I) | **G7** (V) |
+
+Read it as three 4-bar lines: home — away to IV and back — up to V, down through IV, home, and the last bar (V) turns
+around to start again. One time through the 12 bars is a **chorus**. (Many versions keep C7 in bar 2: the "slow change".
+The F7 in bar 2 is the "quick change".)
+
+## Left hand: the shuffle
+
+The classic left-hand pattern plays the **root with the 5th**, then the **root with the 6th**, back and forth — two
+notes of each, in swung eighths:
+
+<KeyboardDiagram
+  lang="en" from="C3" to="B3" labels="white"
+  highlight={[{ notes: ['C3'], color: 'blue' }, { notes: ['G3'], color: 'yellow' }, { notes: ['A3'], color: 'green' }]}
+  fingers={[{ note: 'C3', finger: 5 }, { note: 'G3', finger: 2 }, { note: 'A3', finger: 1 }]}
+  caption="Shuffle on C: C (5) stays; finger 2 plays G, then the thumb plays A."
+/>
+
+For F7 the same shape starts on F (F–C, F–D); for G7 on G (G–D, G–E).
+
+<MelodyPlayer
+  client:visible lang="en" clef="bass" time="4/4" tempo={100} swing title="Shuffle: C, F and G"
+  notes="[C7] C3+G3:0.5 C3+G3:0.5 C3+A3:0.5 C3+A3:0.5 C3+G3:0.5 C3+G3:0.5 C3+A3:0.5 C3+A3:0.5 | [F7] F2+C3:0.5 F2+C3:0.5 F2+D3:0.5 F2+D3:0.5 F2+C3:0.5 F2+C3:0.5 F2+D3:0.5 F2+D3:0.5 | [G7] G2+D3:0.5 G2+D3:0.5 G2+E3:0.5 G2+E3:0.5 G2+D3:0.5 G2+D3:0.5 G2+E3:0.5 G2+E3:0.5 | [C7] C3+G3:4"
+/>
+
+### Backing track: 12-bar blues in C
+
+The whole form with the shuffle. Turn on **Repeat** and let it loop — this is your band.
+
+<MelodyPlayer
+  client:visible lang="en" clef="bass" time="4/4" tempo={100} swing title="12-bar blues in C — left-hand shuffle"
+  notes="[C7] C3+G3:0.5 C3+G3:0.5 C3+A3:0.5 C3+A3:0.5 C3+G3:0.5 C3+G3:0.5 C3+A3:0.5 C3+A3:0.5 | [F7] F2+C3:0.5 F2+C3:0.5 F2+D3:0.5 F2+D3:0.5 F2+C3:0.5 F2+C3:0.5 F2+D3:0.5 F2+D3:0.5 | [C7] C3+G3:0.5 C3+G3:0.5 C3+A3:0.5 C3+A3:0.5 C3+G3:0.5 C3+G3:0.5 C3+A3:0.5 C3+A3:0.5 | C3+G3:0.5 C3+G3:0.5 C3+A3:0.5 C3+A3:0.5 C3+G3:0.5 C3+G3:0.5 C3+A3:0.5 C3+A3:0.5 | [F7] F2+C3:0.5 F2+C3:0.5 F2+D3:0.5 F2+D3:0.5 F2+C3:0.5 F2+C3:0.5 F2+D3:0.5 F2+D3:0.5 | F2+C3:0.5 F2+C3:0.5 F2+D3:0.5 F2+D3:0.5 F2+C3:0.5 F2+C3:0.5 F2+D3:0.5 F2+D3:0.5 | [C7] C3+G3:0.5 C3+G3:0.5 C3+A3:0.5 C3+A3:0.5 C3+G3:0.5 C3+G3:0.5 C3+A3:0.5 C3+A3:0.5 | C3+G3:0.5 C3+G3:0.5 C3+A3:0.5 C3+A3:0.5 C3+G3:0.5 C3+G3:0.5 C3+A3:0.5 C3+A3:0.5 | [G7] G2+D3:0.5 G2+D3:0.5 G2+E3:0.5 G2+E3:0.5 G2+D3:0.5 G2+D3:0.5 G2+E3:0.5 G2+E3:0.5 | [F7] F2+C3:0.5 F2+C3:0.5 F2+D3:0.5 F2+D3:0.5 F2+C3:0.5 F2+C3:0.5 F2+D3:0.5 F2+D3:0.5 | [C7] C3+G3:0.5 C3+G3:0.5 C3+A3:0.5 C3+A3:0.5 C3+G3:0.5 C3+G3:0.5 C3+A3:0.5 C3+A3:0.5 | [G7] G2+D3:0.5 G2+D3:0.5 G2+E3:0.5 G2+E3:0.5 G2+D3:0.5 G2+D3:0.5 G2+E3:0.5 G2+E3:0.5"
+/>
+
+Practise the left hand alone until you can play the whole chorus **without looking and without stopping** — count the
+bars by saying the bar number on beat 1: "**one**-2-3-4, **two**-2-3-4, **three**-2-3-4…". The right hand can only be free when the left hand is automatic.
+
+## The blues scale
+
+The **blues scale** on C: **C – E♭ – F – F♯ – G – B♭ – C** (degrees 1, ♭3, 4, ♯4, 5, ♭7). It's the minor pentatonic
+plus one extra note, the **blue note** (F♯/G♭) between 4 and 5.
+
+<KeyboardDiagram
+  lang="en" from="C4" to="C5" labels="all"
+  highlight={[{ notes: ['C4', 'Eb4', 'F4', 'G4', 'Bb4', 'C5'], color: 'blue' }, { notes: ['F#4'], color: 'yellow' }]}
+  fingers={[{ note: 'C4', finger: 1 }, { note: 'Eb4', finger: 3 }, { note: 'F4', finger: 1 }, { note: 'F#4', finger: 2 }, { note: 'G4', finger: 3 }, { note: 'Bb4', finger: 4 }, { note: 'C5', finger: 5 }]}
+  caption="C blues scale, right hand: 1 3 1 2 3 4 5. The yellow key is the blue note."
+/>
+
+The magic of the blues scale: **the same six notes sound good over all three chords** — C7, F7 and G7. The "wrong"
+notes (E♭ against the E of C7) are exactly the bluesy sound. A typical blues lick slides from **E♭ up to E**.
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" tempo={90} swing title="C blues scale, up and down"
+  notes="C4:0.5 Eb4:0.5 F4:0.5 F#4:0.5 G4:0.5 Bb4:0.5 C5 | Bb4:0.5 G4:0.5 Gb4:0.5 F4:0.5 Eb4:0.5 C4:1.5"
+  fingers="1 3 1 2 3 4 5 4 3 2 1 3 1"
+/>
+
+## A blues melody
+
+A simple 12-bar melody built from one **riff** (G–B♭–C), moved to fit the chords. Right hand riff, left hand shuffle:
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={100} swing title="Riff blues in C"
+  notes="[C7] G4:0.5 Bb4:0.5 C5 Bb4:0.5 G4:0.5 C5 | [F7] C5:4 | [C7] G4:0.5 Bb4:0.5 C5 Bb4:0.5 G4:0.5 C5 | C5:4 | [F7] C5:0.5 Eb5:0.5 F5 Eb5:0.5 C5:0.5 F5 | F5:4 | [C7] G4:0.5 Bb4:0.5 C5 Bb4:0.5 G4:0.5 C5 | C5:4 | [G7] D5:0.5 F5:0.5 G5 F5:0.5 D5:0.5 G5 | [F7] C5:0.5 Eb5:0.5 F5 Eb5:0.5 C5:0.5 F5 | [C7] G4:0.5 Bb4:0.5 C5 Bb4:0.5 G4:0.5 C5 | [G7] B4:2 r:2"
+  lh="C3+G3:0.5 C3+G3:0.5 C3+A3:0.5 C3+A3:0.5 C3+G3:0.5 C3+G3:0.5 C3+A3:0.5 C3+A3:0.5 | F2+C3:0.5 F2+C3:0.5 F2+D3:0.5 F2+D3:0.5 F2+C3:0.5 F2+C3:0.5 F2+D3:0.5 F2+D3:0.5 | C3+G3:0.5 C3+G3:0.5 C3+A3:0.5 C3+A3:0.5 C3+G3:0.5 C3+G3:0.5 C3+A3:0.5 C3+A3:0.5 | C3+G3:0.5 C3+G3:0.5 C3+A3:0.5 C3+A3:0.5 C3+G3:0.5 C3+G3:0.5 C3+A3:0.5 C3+A3:0.5 | F2+C3:0.5 F2+C3:0.5 F2+D3:0.5 F2+D3:0.5 F2+C3:0.5 F2+C3:0.5 F2+D3:0.5 F2+D3:0.5 | F2+C3:0.5 F2+C3:0.5 F2+D3:0.5 F2+D3:0.5 F2+C3:0.5 F2+C3:0.5 F2+D3:0.5 F2+D3:0.5 | C3+G3:0.5 C3+G3:0.5 C3+A3:0.5 C3+A3:0.5 C3+G3:0.5 C3+G3:0.5 C3+A3:0.5 C3+A3:0.5 | C3+G3:0.5 C3+G3:0.5 C3+A3:0.5 C3+A3:0.5 C3+G3:0.5 C3+G3:0.5 C3+A3:0.5 C3+A3:0.5 | G2+D3:0.5 G2+D3:0.5 G2+E3:0.5 G2+E3:0.5 G2+D3:0.5 G2+D3:0.5 G2+E3:0.5 G2+E3:0.5 | F2+C3:0.5 F2+C3:0.5 F2+D3:0.5 F2+D3:0.5 F2+C3:0.5 F2+C3:0.5 F2+D3:0.5 F2+D3:0.5 | C3+G3:0.5 C3+G3:0.5 C3+A3:0.5 C3+A3:0.5 C3+G3:0.5 C3+G3:0.5 C3+A3:0.5 C3+A3:0.5 | G2+D3:0.5 G2+D3:0.5 G2+E3:0.5 G2+E3:0.5 G2+D3:0.5 G2+D3:0.5 G2+E3:0.5 G2+E3:0.5"
+/>
+
+Riff fingering: G–B♭–C–B♭–G–C = 1–2–3–2–1–3; the same shape on C–E♭–F (bars 5, 6, 10) and D–F–G (bar 9).
+
+## Improvising: your first chorus
+
+Improvising is composing on the spot — start with **very few choices**:
+
+1. **Rhythm first.** Over the backing track, play just **one note** (C) in different rhythms. Leave space.
+2. **Two notes**, then three: C, E♭, F. Make short phrases of 3–5 notes, then **rest** for a bar.
+3. **Call and response**: play a phrase in bar 1, answer it (a variation) in bar 3 — like the riff melody above.
+4. Use the **whole blues scale**. End phrases on **C** or **G** — they sound stable over every chord.
+5. Steal: copy licks from recordings and from the riff above, then change them a little.
+
+There are **no wrong notes** in the blues scale over this form — only better and worse rhythm. Keep the left hand
+going no matter what the right hand does.
+
+## Checkpoint
+
+- [ ] I can write out the 12-bar blues in C from memory (C7 F7 C7 C7 | F7 F7 C7 C7 | G7 F7 C7 G7)
+- [ ] I play the left-hand shuffle through a whole chorus without stopping, with swing
+- [ ] I play the C blues scale up and down with each hand
+- [ ] I improvise over the backing track for **two choruses** (24 bars) without losing my place

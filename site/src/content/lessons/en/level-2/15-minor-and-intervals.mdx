@@ -1,0 +1,90 @@
+---
+title: Intervals to the octave and the relative minor
+description: 6ths, 7ths and the octave, major vs minor 3rds, and A minor — C major's sister key.
+level: 2
+order: 15
+---
+
+import Staff from '@/components/notation/Staff';
+import KeyboardDiagram from '@/components/diagrams/KeyboardDiagram.astro';
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+import StepsSkipsTrainer from '@/components/trainers/steps-skips/StepsSkipsTrainer';
+import EarTrainer from '@/components/trainers/ear/EarTrainer';
+
+## Intervals up to the octave
+
+In Level 1 you learned 2nds to 5ths. Three more complete the octave:
+
+<Staff
+  client:visible lang="en" clef="treble" labels
+  notes="C4:2 A4:2 C4:2 B4:2 C4:2 C5:2"
+  caption="From C: a 6th (C–A), a 7th (C–B) and an octave (C–C, 8 letters)."
+/>
+
+- **6th** — sweet and wide (the start of many love songs).
+- **7th** — tense, wants to move on.
+- **Octave** — the same note, higher: so similar it almost sounds like one.
+
+## Major and minor 3rds
+
+Two 3rds can look the same on the staff but differ by a half step — that's what makes chords major or minor:
+
+- **Major 3rd** = 4 half steps (C–E).
+- **Minor 3rd** = 3 half steps (A–C, or C–E♭).
+
+## A minor: the relative minor of C major
+
+Start the white keys on **A** instead of C: **A B C D E F G A**. This is the **A natural minor** scale.
+It uses **exactly the same notes** as C major, so it has the **same key signature** (none). A minor is C major's **relative minor**.
+
+<KeyboardDiagram
+  lang="en" from="C4" to="B5" labels="white"
+  highlight={[{ notes: ['A4', 'A5'], color: 'yellow' }, { notes: ['B4', 'C5', 'D5', 'E5', 'F5', 'G5'], color: 'blue' }]}
+  arcs={[
+    { from: 'A4', to: 'B4', label: 'W' }, { from: 'B4', to: 'C5', label: 'H' }, { from: 'C5', to: 'D5', label: 'W' },
+    { from: 'D5', to: 'E5', label: 'W' }, { from: 'E5', to: 'F5', label: 'H' }, { from: 'F5', to: 'G5', label: 'W' },
+    { from: 'G5', to: 'A5', label: 'W' },
+  ]}
+  caption="A natural minor: W H W W H W W. Same notes as C major, but home is A."
+/>
+
+How to find any relative minor: go **down 3 half steps** from the major key's tonic (C → A, G → E, F → D).
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" tempo={80} labels title="A minor scale (natural)"
+  notes="A4 B4 C5 D5 | E5 F5 G5 A5 | G5 F5 E5 D5 | C5 B4 A4:2"
+  fingers="1 2 3 1 2 3 4 5 4 3 2 1 3 2 1"
+/>
+
+### The harmonic minor: G♯
+
+In minor keys you often see **G♯** instead of G. It makes the 7th note lead strongly up to A, and turns the V chord into **E major**,
+which pulls home like V7 does in major. A minor with G♯ is the **harmonic minor** scale.
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" tempo={80} labels title="A harmonic minor"
+  notes="A4 B4 C5 D5 | E5 F5 G#5 A5 | G#5 F5 E5 D5 | C5 B4 A4:2"
+  fingers="1 2 3 1 2 3 4 5 4 3 2 1 3 2 1"
+/>
+
+### A minor five-finger position
+
+Right hand A B C D E, left hand A2 B2 C3 D3 E3. A short melody with chords Am and E:
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="3/4" tempo={100} accompany labels title="Little song in A minor"
+  notes="[Am] A4 B4 C5 | D5:2 C5 | B4 C5 B4 | [E] B4:3 | [Am] C5 B4 A4 | [E] E5 D5 B4 | [Am] A4:3"
+  fingers="1 2 3 4 3 2 3 2 2 3 2 1 5 4 2 1"
+/>
+
+## Practise: intervals up to the octave
+
+<StepsSkipsTrainer client:visible lang="en" clef="treble" maxInterval={8} />
+
+<EarTrainer client:visible lang="en" modes={['interval', 'chordQuality']} maxInterval={8} />
+
+## Checkpoint
+
+- [ ] I can name 6ths, 7ths and octaves on the staff
+- [ ] I know that a major 3rd has 4 half steps and a minor 3rd has 3
+- [ ] I can play the A minor scale (natural and harmonic) and explain why it's C major's relative minor

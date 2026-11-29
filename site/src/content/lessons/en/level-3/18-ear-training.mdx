@@ -1,0 +1,127 @@
+---
+title: "Ear training: intervals, triads, rhythm, bass lines"
+description: All intervals up to the octave with song reminders, the four triad types by ear, rhythmic dictation, and hearing the bass line of a progression.
+level: 3
+order: 18
+---
+
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+import Staff from '@/components/notation/Staff';
+import EarTrainer from '@/components/trainers/ear/EarTrainer';
+import RhythmDictationTrainer from '@/components/trainers/rhythm-dictation/RhythmDictationTrainer';
+
+A good ear makes everything faster: you notice wrong notes, learn pieces by listening, find chords for songs and
+improvise with intention. Four skills for Level 3 — **5 minutes a day** is enough if you do it every day.
+
+## 1. Intervals up to the octave
+
+Each interval has its own colour. The fastest way to recognise them is a **reference melody** that starts with that
+interval — sing the beginning in your head and compare.
+
+| Interval | Half steps | Sound | Reference (start of the tune) |
+|----------|-----------|-------|-------------------------------|
+| Minor 2nd | 1 | tense, rubbing | the *Jaws* film theme |
+| Major 2nd | 2 | a plain step | *Happy Birthday* (2nd and 3rd notes) |
+| Minor 3rd | 3 | soft, sad | *Greensleeves* |
+| Major 3rd | 4 | bright, open | *When the Saints Go Marching In* |
+| Perfect 4th | 5 | strong, "calling" | *Amazing Grace*, *Here Comes the Bride* |
+| Tritone | 6 | unstable, eerie | *Maria* (*West Side Story*) |
+| Perfect 5th | 7 | hollow, stable | *Twinkle, Twinkle* (2nd → 3rd note) |
+| Major 6th | 9 | warm, wide | *My Bonnie Lies Over the Ocean* |
+| Minor 7th | 10 | bluesy, wants to resolve | *Somewhere* (*West Side Story*) |
+| Octave | 12 | the same note, higher | *Somewhere Over the Rainbow* |
+
+Minor 6th (8) and major 7th (11): hear the major 7th as "a half step short of the octave" and the minor 6th as "a half
+step past the fifth".
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" tempo={70} title="Intervals from C: 2nd, 3rd, 4th, 5th, 6th, 7th, octave"
+  notes="C4 D4:2 C4 E4:2 C4 F4:2 C4 G4:2 C4 A4:2 C4 B4:2 C4 C5:2"
+/>
+
+Exercise: play an interval on the piano, **sing** the two notes, then sing the reference tune. Practise them also
+**harmonically** (both notes together) and **going down**.
+
+## 2. The four triad types
+
+| Type | Thirds | Sound | On C |
+|------|--------|-------|------|
+| Major | major + minor | bright, stable | C E G |
+| Minor | minor + major | darker, stable | C E♭ G |
+| Diminished | minor + minor | tense, squeezed | C E♭ G♭ |
+| Augmented | major + major | floating, dreamy, unresolved | C E G♯ |
+
+<Staff client:visible lang="en" clef="treble" notes="C4+E4+G4:2 C4+Eb4+G4:2 C4+Eb4+Gb4:2 C4+E4+G#4:2" caption="Major, minor, diminished, augmented — all on C." />
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" tempo={50} title="The four types, together and broken"
+  notes="C4+E4+G4:2 C4:0.5 E4:0.5 G4 C4+Eb4+G4:2 C4:0.5 Eb4:0.5 G4 C4+Eb4+Gb4:2 C4:0.5 Eb4:0.5 Gb4 C4+E4+G#4:2 C4:0.5 E4:0.5 G#4"
+/>
+
+Listen for the **5th** first: perfect (major and minor), smaller (diminished — everything shrinks) or larger
+(augmented — it stretches). Then the **3rd** tells major from minor.
+
+## 3. Rhythmic dictation
+
+**Rhythmic dictation** = writing down a rhythm you hear. Method:
+
+1. Find the **beat** and tap it while listening (the count-in helps).
+2. Notice where notes fall **on** the beats and where **between** them.
+3. Long notes: count how many beats they hold.
+4. Compare with the options — or write it down yourself, then check.
+
+<RhythmDictationTrainer
+  client:visible lang="en" bpm={80}
+  patterns={[
+    "C4 C4 C4:0.5 C4:0.5 C4 | C4:2 C4:2",
+    "C4:0.5 C4:0.5 C4 C4 C4 | C4:2 C4:2",
+    "C4 C4:0.5 C4:0.5 C4 C4 | C4:2 C4:2",
+    "C4:1.5 C4:0.5 C4 C4 | C4:2 C4:2",
+    "C4 C4:1.5 C4:0.5 C4 | C4:2 C4:2",
+    "C4 C4 C4 C4:0.5 C4:0.5 | C4:2 C4:2",
+  ]}
+/>
+
+With sixteenths and triplets:
+
+<RhythmDictationTrainer
+  client:visible lang="en" bpm={70}
+  patterns={[
+    "C4:0.25 C4:0.25 C4:0.25 C4:0.25 C4 C4 C4 | C4:4",
+    "C4 C4:0.25 C4:0.25 C4:0.25 C4:0.25 C4 C4 | C4:4",
+    "C4:0.5 C4:0.25 C4:0.25 C4 C4 C4 | C4:4",
+    "C4:0.25 C4:0.25 C4:0.5 C4 C4 C4 | C4:4",
+    "C4:1/3 C4:1/3 C4:1/3 C4 C4 C4 | C4:4",
+    "C4 C4:1/3 C4:1/3 C4:1/3 C4 C4 | C4:4",
+  ]}
+/>
+
+## 4. The bass line
+
+In most music the **bass** moves to the root of each chord — so hearing the bass is the first step to finding the chords
+of a song by ear.
+
+1. While listening, **hum the lowest note** of each chord — ignore the melody.
+2. Find that note on the piano. Is it a step or a leap from the last one?
+3. In a major key, the bass of I, IV, V and vi is the 1st, 4th, 5th and 6th scale note — so knowing the bass tells you
+   the chord.
+
+The trainer plays four chords in C major (C, Dm, F, G or Am); play their bass notes in any octave:
+
+<EarTrainer client:visible lang="en" modes={['bass', 'chordQuality', 'interval']} maxInterval={8} triads={['major', 'minor', 'dim', 'aug']} />
+
+## A 5-minute daily ear routine
+
+| Minutes | Exercise |
+|---------|----------|
+| 1 | Intervals: 10 questions, sing each before answering |
+| 1 | Triad types: 10 questions |
+| 1 | One rhythmic dictation |
+| 2 | Bass lines — or find the bass of a song you like on the piano |
+
+## Checkpoint
+
+- [ ] I recognise intervals from a 2nd to an octave (with reference songs)
+- [ ] I tell major, minor, diminished and augmented triads apart by ear
+- [ ] I identify a 2-bar rhythm with eighths, dotted notes and sixteenths
+- [ ] I find the bass notes of a simple four-chord progression

@@ -1,0 +1,110 @@
+---
+// Timeline of three chords and the sustain pedal: direct pedalling vs legato (syncopated) pedalling.
+import { pick, type Lang } from '@/i18n/config';
+
+interface Props {
+  lang: Lang;
+}
+
+const text = {
+  en: {
+    direct: 'Direct pedal: down with the chord, up before the next one',
+    legato: 'Legato pedal: change (up–down) just AFTER each new chord',
+    keys: 'Hands',
+    pedal: 'Pedal',
+    down: 'down',
+    up: 'up',
+    gap: 'small gap in the sound',
+    smooth: 'no gap, no blur',
+    caption: 'Pedal timing. In legato pedalling the foot moves a moment after the hands.',
+  },
+  ru: {
+    direct: 'Прямая педаль: нажать вместе с аккордом, отпустить перед следующим',
+    legato: 'Запаздывающая педаль: смена (вверх–вниз) сразу ПОСЛЕ нового аккорда',
+    keys: 'Руки',
+    pedal: 'Педаль',
+    down: 'нажата',
+    up: 'отпущена',
+    gap: 'маленький разрыв звука',
+    smooth: 'без разрыва и без «грязи»',
+    caption: 'Как нажимать педаль. При запаздывающей педали нога движется чуть позже рук.',
+  },
+};
+
+const t = pick(text, Astro.props.lang);
+const chords = ['C', 'F', 'G'];
+const x0 = 110;
+const w = 170;
+const rows = [
+  { y: 40, title: t.direct, kind: 'direct' as const, note: t.gap },
+  { y: 200, title: t.legato, kind: 'legato' as const, note: t.smooth },
+];
+
+/** Pedal line: high = up, low = down. */
+function pedalPath(kind: 'direct' | 'legato', y: number) {
+  const up = y + 92;
+  const down = y + 118;
+  if (kind === 'direct') {
+    const parts = chords.map((_, i) => {
+      const s = x0 + i * w + 4;
+      const e = x0 + (i + 1) * w - 22;
+      return `M${s} ${up} V${down} H${e} V${up}`;
+    });
+    return parts.join(' ');
+  }
+  let d = `M${x0} ${up} H${x0 + 18} V${down}`;
+  for (let i = 1; i < chords.length; i++) {
+    const change = x0 + i * w + 18;
+    d += ` H${change - 6} L${change} ${up} L${change + 6} ${down}`;
+  }
+  d += ` H${x0 + chords.length * w - 10} V${up}`;
+  return d;
+}
+---
+
+<figure class="diagram">
+  <svg viewBox="0 0 660 360" role="img" aria-label={t.caption}>
+    {
+      rows.map((row) => (
+        <g>
+          <text x="10" y={row.y + 12} font-size="14" font-weight="700" fill="currentColor">{row.title}</text>
+          <text x="10" y={row.y + 52} font-size="12" fill="currentColor" opacity="0.7">{t.keys}</text>
+          <text x="10" y={row.y + 110} font-size="12" fill="currentColor" opacity="0.7">{t.pedal}</text>
+          {chords.map((name, i) => (
+            <g>
+              <rect x={x0 + i * w + 2} y={row.y + 30} width={w - 6} height="34" rx="6" fill="#9cc3ea" stroke="#2f6db0" />
+              <text x={x0 + i * w + w / 2} y={row.y + 52} text-anchor="middle" font-size="15" font-weight="700" fill="#123">
+                {name}
+              </text>
+            </g>
+          ))}
+          <path d={pedalPath(row.kind, row.y)} fill="none" stroke="#e0a800" stroke-width="3" stroke-linejoin="round" />
+          <text x={x0 + chords.length * w + 6} y={row.y + 96} font-size="11" fill="currentColor" opacity="0.7">{t.up}</text>
+          <text x={x0 + chords.length * w + 6} y={row.y + 122} font-size="11" fill="currentColor" opacity="0.7">{t.down}</text>
+          <text x={x0} y={row.y + 145} font-size="12" fill="currentColor" font-style="italic">→ {row.note}</text>
+        </g>
+      ))
+    }
+  </svg>
+  <figcaption>{t.caption}</figcaption>
+</figure>
+
+<style>
+  .diagram {
+    margin: 24px 0;
+    text-align: center;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    max-width: 660px;
+    height: auto;
+    margin: 0 auto;
+    color: var(--text);
+  }
+  figcaption {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+</style>

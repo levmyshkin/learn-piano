@@ -1,0 +1,100 @@
+---
+title: Voicing and rubato
+description: Making one note of a chord sing above the others in the same hand, and shaping a phrase with flexible tempo — rubato, ritardando and fermata.
+level: 4
+order: 5
+---
+
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+
+Two skills turn correct playing into expressive playing. **Voicing**: in a chord or a texture, one note — usually the
+melody — sounds clearly above the rest, even when the same hand plays both. **Rubato**: the tempo breathes, slowing and
+pushing with the phrase instead of ticking like a machine.
+
+## Voicing inside one hand
+
+In Level 3 you made the melody hand louder than the accompaniment hand. Harder — and more common in Romantic music —
+is when **one hand plays the melody and part of the accompaniment at the same time**. Here the right hand plays the
+melody (stems up) *and* the inner notes of the chords (stems down).
+
+First with **all notes equally loud** — the melody gets lost:
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={66} title="Equal voices: the melody disappears"
+  notes="!f C5:2 C5:2 | B4:2 C5:2 | E5:2 D5:2 | C5:4"
+  voice2="!f E4+G4:2 F4+A4:2 | D4+G4:2 E4+G4:2 | G4+C5:2 F4+B4:2 | E4+G4:4"
+  fingers="5 5 5 5 5 5 5"
+  lh="C3:2 F2:2 | G2:2 C3:2 | C3:2 G2:2 | C3:4"
+/>
+
+Now **voiced**: melody *f*, inner notes *pp*:
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={66} title="Voiced: the top note sings"
+  notes="!f C5:2 C5:2 | B4:2 C5:2 | E5:2 D5:2 | C5:4"
+  voice2="!pp E4+G4:2 F4+A4:2 | D4+G4:2 E4+G4:2 | G4+C5:2 F4+B4:2 | E4+G4:4"
+  fingers="5 5 5 5 5 5 5"
+  lh="!p C3:2 F2:2 | G2:2 C3:2 | C3:2 G2:2 | C3:4"
+/>
+
+How to do it physically:
+
+1. **Lean** the hand towards the melody finger (usually 5): the arm's weight goes into that finger, the others touch
+   their keys lightly.
+2. The melody finger is **firm**, the others **soft** — like holding a cup with one finger hooked and the rest relaxed.
+3. **Practice trick**: play the melody note *forte* and the other notes **silently** (press them down without sound),
+   then barely audible, then a little louder — until you can control each finger's loudness separately.
+4. Sometimes the melody is in the **middle** (the thumb) or at the **bottom** — the same principle applies: weight into
+   the melody finger.
+
+## Rubato: flexible tempo
+
+**Rubato** (Italian: "robbed" time) means bending the tempo for expression: taking a little time at an important note
+and making it up elsewhere. It belongs mostly to **Romantic** music (Chopin, Schumann, Tchaikovsky); Baroque and Classical
+music keep a steadier pulse, with flexibility mainly at cadences.
+
+Two notated forms of tempo flexibility:
+
+- **ritardando / rit.** (or *rallentando, rall.*): gradually slower — usually at the end of a phrase or piece.
+  **a tempo** returns to the original speed.
+- **Fermata** (𝄐): hold this note longer than written.
+
+The end of *Greensleeves* — first strictly in time, then with a **rit.** in the last two bars and a **fermata** on the
+final note:
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="3/4" tempo={90} accompany title="Strict tempo"
+  notes="A4 | [Am] C5:2 D5 | E5:1.5 F5:0.5 E5 | [G] D5:2 B4 | G4:1.5 A4:0.5 B4 | [Am] C5:1.5 B4:0.5 A4 | [E] G#4:1.5 F#4:0.5 G#4 | [Am] A4:2"
+/>
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="3/4" tempo={90} accompany title="With rit. and fermata"
+  notes="A4 | [Am] C5:2 D5 | E5:1.5 F5:0.5 E5 | [G] D5:2 B4 | G4:1.5 A4:0.5 B4 | {rit} [Am] C5:1.5 B4:0.5 A4 | [E] G#4:1.5 F#4:0.5 G#4 | [Am] {fermata}A4:2"
+/>
+
+### Shaping a phrase
+
+Good rubato follows the **shape of the phrase**:
+
+1. Find the **high point** of the phrase (often the highest or longest note, or the most dissonant chord).
+2. **Move towards it** — a slight forward push and *crescendo*.
+3. **Arrive** — a tiny extra moment on the high point.
+4. **Relax after it** — *diminuendo* and a little slower towards the cadence, like a speaker finishing a sentence.
+5. **Breathe** between phrases: a small gap before a new phrase is natural.
+
+In Chopin's music the classic description is: the **left hand keeps time** like a conductor while the **right hand
+sings freely** above it, sometimes slightly ahead or behind.
+
+### Rubato without losing the pulse
+
+- Always know where the beat is — rubato bends the pulse, it doesn't break it.
+- Practise first **strictly with the metronome**, then add rubato on purpose, in the same places each time.
+- Record yourself: if the rubato sounds like hesitation, it's too much or in the wrong place.
+- Less is more: listen to two or three great pianists play the same piece and notice how *little* they actually bend.
+
+## Checkpoint
+
+- [ ] I can make the top note of a right-hand chord sing while the inner notes stay soft
+- [ ] I practise voicing with the "silent notes" trick
+- [ ] I know what rit., a tempo and a fermata mean and can play them
+- [ ] I shape a phrase towards its high point and relax at the cadence, without losing the pulse

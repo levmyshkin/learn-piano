@@ -1,0 +1,76 @@
+---
+title: Контрольная точка уровня 2
+description: Ежедневная программа для уровня 2 и проверка всего, что нужно перед переходом на уровень 3.
+level: 2
+order: 18
+---
+
+import ScaleTrainer from '@/components/trainers/scale/ScaleTrainer';
+import ChordTrainer from '@/components/trainers/chords/ChordTrainer';
+import RhythmTapTrainer from '@/components/trainers/rhythm-tap/RhythmTapTrainer';
+import NoteReadingTrainer from '@/components/trainers/note-reading/NoteReadingTrainer';
+import EarTrainer from '@/components/trainers/ear/EarTrainer';
+
+Вы дошли до конца уровня 2. Используйте эту страницу как **ежедневную программу** на последние недели
+и как **проверку** перед уровнем 3.
+
+## Ежедневная программа (30 минут)
+
+| Минуты | Занятие |
+|--------|---------|
+| 5 | Гаммы: одна тональность, каждой рукой, медленно и легато (тренажёр ниже) |
+| 4 | Аккорды: I – IV – V7 – I в обращениях в тональности гаммы |
+| 4 | Чтение со знаками при ключе, ритм с восьмыми и нотами с точкой |
+| 14 | Пьесы: одна новая и одна знакомая |
+| 3 | Слух: мажор/минор и каденции |
+
+## Проверка 1 — Гаммы
+
+Цель: До, Соль, Ре и Фа мажор, каждой рукой, **без ошибок**, с **выключенной** подсказкой следующей клавиши.
+
+<ScaleTrainer client:visible lang="ru" scale="G" hand="right" />
+
+<ScaleTrainer client:visible lang="ru" scale="F" hand="right" />
+
+<ScaleTrainer client:visible lang="ru" scale="C" hand="left" />
+
+Остальные тональности и руки — на [странице тренажёра гамм](/ru/trainers/scale/).
+
+## Проверка 2 — Аккорды
+
+Цель: строить каждый аккорд быстрее чем за 3 секунды и 10 раз подряд верно называть обращения.
+
+<ChordTrainer client:visible lang="ru" chords={['C', 'F', 'G', 'G7', 'D', 'D7', 'Bb', 'C7', 'Am', 'Dm', 'Em']} modes={['build', 'inversion']} />
+
+## Проверка 3 — Чтение и ритм
+
+Цель: 20 нот подряд в Соль мажоре и в Фа мажоре; каждый ритм без ошибок при 80 уд/мин.
+
+<NoteReadingTrainer client:visible lang="ru" clef="grand" keySig="G" notes="G2 A2 B2 C3 D3 E3 F#3 G3 A3 B3 C4 D4 E4 F#4 G4 A4 B4 C5 D5 E5 F#5 G5" />
+
+<RhythmTapTrainer
+  client:visible lang="ru" bpm={80}
+  patterns={[
+    "C4:1.5 C4:0.5 C4 C4:0.5 C4:0.5 | C4:2 C4:2",
+    "r C4:0.5 C4:0.5 C4:1.5 C4:0.5 | C4:4",
+    "C4:0.5 C4 C4:0.5 C4:2 | C4:0.5 C4:0.5 C4 C4:2",
+  ]}
+/>
+
+## Проверка 4 — Слух
+
+Цель: 10 подряд для мажора/минора и для каденций.
+
+<EarTrainer client:visible lang="ru" modes={['chordQuality', 'cadence']} />
+
+## Проверка 5 — Игра
+
+- [ ] Пьеса со знаками при ключе и восьмыми (Менуэт соль мажор или «Greensleeves»)
+- [ ] Лид-шит с аккордами левой рукой и педалью («Amazing Grace»)
+- [ ] I – V – vi – IV двумя разными фактурами
+- [ ] Одна пьеса наизусть — запишите и послушайте себя
+
+## Когда всё отмечено
+
+Отлично — вы играете гаммы, аккорды, аккомпанемент и настоящие пьесы двумя руками!
+**[Уровень 3](/ru/lessons/level-3/01-overview/)** — все мажорные гаммы, минорные тональности, септаккорды и первая сонатина.

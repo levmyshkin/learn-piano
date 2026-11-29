@@ -1,0 +1,85 @@
+---
+title: Half steps and whole steps
+description: The two smallest distances in music, and the two white-key pairs that surprise every beginner.
+level: 0
+order: 7
+---
+
+import KeyboardDiagram from '@/components/diagrams/KeyboardDiagram.astro';
+import StepsTrainer from '@/components/trainers/steps/StepsTrainer';
+
+Music measures distances between notes in **steps**. These are the building blocks of every scale and chord you will learn later.
+
+## Half step
+
+A **half step** (also called a *semitone*) is the distance from one key to the **very next key**, left or right,
+**whatever its colour**. There is no key in between.
+
+<KeyboardDiagram
+  lang="en" from="C4" to="B4" labels="all"
+  highlight={[{ notes: ['C4', 'C#4', 'E4', 'F4', 'A4', 'A#4'], color: 'yellow' }]}
+  arcs={[{ from: 'C4', to: 'C#4', label: '½' }, { from: 'E4', to: 'F4', label: '½' }, { from: 'A4', to: 'A#4', label: '½' }]}
+  caption="Half steps: C → C♯ (white to black), E → F (white to white), A → A♯."
+/>
+
+## Whole step
+
+A **whole step** (a *tone*) is **two half steps**: you skip exactly one key.
+
+<KeyboardDiagram
+  lang="en" from="C4" to="B4" labels="all"
+  highlight={[{ notes: ['C4', 'D4'], color: 'green' }, { notes: ['E4', 'F#4'], color: 'blue' }]}
+  arcs={[{ from: 'C4', to: 'C#4', label: '½' }, { from: 'C#4', to: 'D4', label: '½' }, { from: 'E4', to: 'F#4', label: '1' }]}
+  caption="C → D is a whole step: C → C♯ → D, two half steps. E → F♯ is a whole step too."
+/>
+
+## The surprise: E–F and B–C
+
+Most neighbouring white keys have a black key between them, so they are a **whole step** apart.
+But **E–F** and **B–C** have **no black key between them**: they are only a **half step** apart.
+
+<KeyboardDiagram
+  lang="en" from="C4" to="C5" labels="white"
+  highlight={[{ notes: ['E4', 'F4', 'B4', 'C5'], color: 'red' }]}
+  arcs={[{ from: 'E4', to: 'F4', label: '½' }, { from: 'B4', to: 'C5', label: '½' }]}
+  caption="E–F and B–C: neighbouring white keys with no black key between = half steps."
+/>
+
+**Rule:** two neighbouring white keys are a **whole step** apart if there is a black key between them,
+and a **half step** if there isn't.
+
+## Why this matters: the major scale
+
+Play the white keys from C to the next C. The steps between them are not all the same.
+This pattern of whole (1) and half (½) steps is what makes the **major scale** sound "major":
+
+<KeyboardDiagram
+  lang="en" from="C4" to="C5" labels="white"
+  highlight={[{ notes: ['C4', 'C5'], color: 'yellow' }]}
+  arcs={[
+    { from: 'C4', to: 'D4', label: '1' }, { from: 'D4', to: 'E4', label: '1' }, { from: 'E4', to: 'F4', label: '½' },
+    { from: 'F4', to: 'G4', label: '1' }, { from: 'G4', to: 'A4', label: '1' }, { from: 'A4', to: 'B4', label: '1' },
+    { from: 'B4', to: 'C5', label: '½' },
+  ]}
+  caption="C major scale: 1 – 1 – ½ – 1 – 1 – 1 – ½. You will use this pattern in Level 2."
+/>
+
+## At the piano
+
+1. **Chromatic walk:** play every key, white and black, from Middle C up to the next C. Say "half" on each key.
+   You will count **12 half steps**: one octave.
+2. **Whole-step walk:** from C, play every other key: C, D, E, F♯, G♯, A♯, C. These are 6 whole steps, also one octave.
+3. Find all the half steps between white keys on your whole piano: every **E–F** and every **B–C**.
+
+## Practise: half or whole?
+
+**Name the step** shows two keys and asks which step it is. **Play the step** asks you to play a step up or down,
+with the mouse or a MIDI keyboard.
+
+<StepsTrainer client:visible lang="en" />
+
+## Checkpoint
+
+- [ ] I can explain the difference between a half step and a whole step
+- [ ] I know the two white-key half steps: E–F and B–C
+- [ ] I can play a half step and a whole step up and down from any key

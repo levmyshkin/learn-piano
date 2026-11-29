@@ -1,0 +1,40 @@
+.stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin: 12px 0;
+}
+
+.beat {
+  min-width: 5em;
+  font-size: 1.8rem;
+  font-weight: 800;
+  text-align: center;
+  color: var(--accent);
+}
+
+.tap {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.tap:active:not(:disabled) {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.tap:disabled {
+  opacity: 0.45;
+  cursor: default;
+}

@@ -1,0 +1,82 @@
+---
+title: Dynamics and tempo words
+description: How loud (p, mp, mf, f) and how fast (Andante, Moderato, Allegro) — the Italian words in music.
+level: 1
+order: 13
+---
+
+import Staff from '@/components/notation/Staff';
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+import MidiTester from '@/components/piano/MidiTester';
+
+Composers tell you **how loud** and **how fast** to play with short Italian words and letters.
+They make the music come alive: the same melody can whisper or shout.
+
+## Dynamics — how loud
+
+| Sign | Italian | Meaning |
+|------|---------|---------|
+| ***pp*** | pianissimo | very soft |
+| ***p*** | piano | soft |
+| ***mp*** | mezzo piano | medium soft |
+| ***mf*** | mezzo forte | medium loud |
+| ***f*** | forte | loud |
+| ***ff*** | fortissimo | very loud |
+
+A sign stays valid **until the next sign**. (The instrument's name *pianoforte* means "soft-loud":
+it was the first keyboard that could play both.)
+
+<Staff
+  client:visible lang="en" clef="treble" time="4/4"
+  notes="!p C4 D4 E4 F4 | G4:4 | !f G4 F4 E4 D4 | C4:4"
+  caption="Soft going up, loud coming down."
+/>
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" tempo={80} title="Echo: loud, then soft"
+  notes="!f E4 E4 F4 G4 | G4 F4 E4 D4 | !p E4 E4 F4 G4 | G4 F4 E4 D4 | !mf C4 C4 D4 E4 | D4 C4 C4:2"
+  fingers="3 3 4 5 5 4 3 2 3 3 4 5 5 4 3 2 1 1 2 3 2 1 1"
+/>
+
+**Crescendo** (*cresc.*, a widening `<` sign) means *getting louder*; **diminuendo** (*dim.*, `>`) means *getting softer*:
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" tempo={80} title="Crescendo, then diminuendo"
+  notes="!pp C4 !p D4 !mp E4 !mf F4 | !f G4:4 | !mf F4 !mp E4 !p D4 !pp C4 | C4:4"
+  fingers="1 2 3 4 5 4 3 2 1 1"
+/>
+
+### Control the loudness with your keyboard
+
+Loudness comes from **how fast** the key goes down (arm weight), not from pushing hard.
+With a MIDI keyboard, watch the **velocity** number: aim for about **40** (*p*), **70** (*mf*) and **100** (*f*).
+
+<MidiTester client:visible lang="en" />
+
+## Tempo words — how fast
+
+| Word | Meaning | About (BPM) |
+|------|---------|-------------|
+| **Largo / Adagio** | slow, calm | 50–76 |
+| **Andante** | at a walking pace | 76–108 |
+| **Moderato** | moderate | 108–120 |
+| **Allegro** | fast, cheerful | 120–156 |
+| **Presto** | very fast | 168+ |
+
+Tempo changes during a piece:
+
+- ***rit.*** (ritardando) — gradually slower, often at the end;
+- ***a tempo*** — back to the original speed;
+- **fermata** 𝄐 (a dot under an arch) — hold this note longer than written.
+
+The same melody, Andante and Allegro:
+
+<MelodyPlayer client:visible lang="en" clef="treble" time="4/4" tempo={84} title="Andante (84 BPM)" notes="C4 E4 G4 E4 | F4 D4 G4:2 | E4 C4 D4:2 | C4:4" fingers="1 3 5 3 4 2 5 3 1 2 1" />
+
+<MelodyPlayer client:visible lang="en" clef="treble" time="4/4" tempo={140} title="Allegro (140 BPM)" notes="C4 E4 G4 E4 | F4 D4 G4:2 | E4 C4 D4:2 | C4:4" fingers="1 3 5 3 4 2 5 3 1 2 1" />
+
+## Checkpoint
+
+- [ ] I know *pp, p, mp, mf, f, ff*, crescendo and diminuendo
+- [ ] I can play the same five-finger pattern *p*, *mf* and *f* on purpose
+- [ ] I know Adagio, Andante, Moderato, Allegro, *rit.*, *a tempo* and the fermata

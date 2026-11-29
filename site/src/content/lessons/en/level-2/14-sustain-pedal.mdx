@@ -1,0 +1,82 @@
+---
+title: The sustain pedal
+description: What the right pedal does, direct pedalling, legato pedalling and how pedal marks are written.
+level: 2
+order: 14
+---
+
+import Staff from '@/components/notation/Staff';
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+import PedalDiagram from '@/components/diagrams/PedalDiagram.astro';
+
+The **right pedal** (sustain or damper pedal) lifts all the dampers off the strings: every note you play **keeps ringing**,
+even after you lift your fingers. It makes the piano sound warm and connected — and, used badly, muddy.
+
+## How to use it
+
+- Keep your **heel on the floor**, the **ball of the foot** on the pedal. Move from the ankle, not the knee.
+- Press it **all the way down** and let it come **all the way up** — quietly, no stamping.
+- No pedal? Most digital pianos and controllers (the MiniLab 3 too) have a jack for a simple **sustain pedal**. This site hears it over MIDI.
+
+## Pedal marks
+
+- **Ped.** — press the pedal; **✱** — release it.
+- Some music uses a **line under the staff** instead: the line goes down at "press" and a notch **∧** means "change" (up and immediately down).
+
+<Staff
+  client:visible lang="en" clef="bass" time="4/4"
+  notes="Ped C3 G3 C4 G3 | Ped F2 C3 F3 C3 | Ped G2 D3 G3 D3 | Ped C3 G3 C4:2 *"
+  caption="Pedal changes with every new chord; ✱ Ped. means: up and down again."
+/>
+
+## Direct pedal
+
+Press the pedal **together with** the note, release it **before** the next one. Easy, but there's a tiny gap in the sound.
+Use it for single chords or the last chord of a piece.
+
+## Legato pedal (syncopated pedal)
+
+The most important pedal technique. The foot moves **just after** the hands:
+
+1. Play the chord.
+2. **Then** press the pedal.
+3. When the next chord comes: play it, and **at the same moment lift the pedal and press it again** right after.
+
+The old sound is cleared exactly when the new one starts — **no gap, no blur**.
+
+<PedalDiagram lang="en" />
+
+**The rule:** change the pedal **every time the harmony changes**. Same chord = keep it down; new chord = change.
+
+## Hear the difference
+
+Without pedal, the broken chords sound dry. With the pedal changed on each new chord, they ring together into one sound:
+
+<MelodyPlayer
+  client:visible lang="en" clef="bass" time="4/4" tempo={80} title="Without pedal"
+  notes="C3 G3 C4 G3 | F2 C3 F3 C3 | G2 D3 G3 D3 | C3 G3 C4:2"
+/>
+
+<MelodyPlayer
+  client:visible lang="en" clef="bass" time="4/4" tempo={80} title="With pedal, changed on every chord"
+  notes="Ped C3 G3 C4 G3 | Ped F2 C3 F3 C3 | Ped G2 D3 G3 D3 | Ped C3 G3 C4:2 *"
+/>
+
+And what happens when you **forget to change** — the chords blur into each other:
+
+<MelodyPlayer
+  client:visible lang="en" clef="bass" time="4/4" tempo={80} title="Pedal held too long (blur!)"
+  notes="Ped C3 G3 C4 G3 | F2 C3 F3 C3 | G2 D3 G3 D3 | C3 G3 C4:2 *"
+/>
+
+## Exercises
+
+1. **Pedal alone:** count "1 2 3 4"; on every "1" lift and press the pedal again. Smooth, quiet foot.
+2. **Chords:** left-hand C – F – G – C as block chords, one per bar, legato pedal on each change.
+3. **Broken chords:** the pattern above, with the pedal. Listen: no gap, no blur.
+
+## Checkpoint
+
+- [ ] I can explain what the sustain pedal does
+- [ ] I can play legato pedalling: change just after each new chord
+- [ ] I change the pedal every time the harmony changes, and I can hear when it's blurred

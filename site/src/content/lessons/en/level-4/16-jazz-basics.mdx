@@ -1,0 +1,104 @@
+---
+title: Jazz piano basics
+description: Shell voicings, rootless voicings and comping — how jazz pianists play chords, with the ii–V–I in three keys, a walking bass and the Charleston rhythm.
+level: 4
+order: 16
+---
+
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+import ChordTrainer from '@/components/trainers/chords/ChordTrainer';
+
+Jazz pianists rarely play chords the way they're spelled in a textbook. They choose a few **essential notes**, add
+**colour tones**, and play them in **rhythm** — that's called **comping** (accompanying). Three steps take you from
+block chords to a real jazz sound: shell voicings, rootless voicings, and comping rhythms. Everything here uses the
+**ii–V–I** (Level 3) and the extended chords from lesson 11.
+
+## 1. Shell voicings
+
+A **shell** is the **root** plus the **3rd or the 7th** — the notes that define the chord. In the left hand, alternate
+"root + 3rd" and "root + 7th" so the hand hardly moves:
+
+| Chord | Shell | Notes (left hand) |
+|-------|-------|-------------------|
+| Dm7 | root + 3rd | D – F |
+| G7 | root + 7th | G – F |
+| Cmaj7 | root + 3rd | C – E |
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={90} swing title="ii–V–I with left-hand shells and a melody"
+  notes="[Dm7] F4 A4 C5 E5 | [G7] D5 B4 G4 F4 | [Cmaj7] E4 G4 B4 D5 | C5:4"
+  lh="D3+F3:4 | G2+F3:4 | C3+E3:4 | C3+E3:4"
+  lhFingers="5+3 5+1 5+3 5+3"
+/>
+
+Shells leave the right hand free for the melody — this is how you play a lead sheet "jazz style".
+
+## 2. Rootless voicings
+
+When a bass player plays the roots — or when you want a richer sound — leave the root **out** and play four notes:
+**3rd, 5th (or 13th), 7th and 9th**. The famous ii–V–I "A-form" voicings in C:
+
+| Chord | Rootless voicing (bottom to top) | Degrees |
+|-------|----------------------------------|---------|
+| **Dm9** | F – A – C – E | 3 5 7 9 |
+| **G13** | F – A – B – E | 7 9 3 13 |
+| **Cmaj9** | E – G – B – D | 3 5 7 9 |
+
+From one chord to the next only **one or two notes move by a step** — that's why they sound so smooth. Here the left hand
+plays the rootless voicings in the middle of the keyboard (where a jazz pianist plays them when there's a bassist), and
+the right hand plays the melody:
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={80} swing title="Rootless voicings in the left hand"
+  notes="[Dm9] C5 D5 E5 C5 | [G13] B4 A4 G4 F4 | [Cmaj9] E5:2 D5:2 | C5:4"
+  lh="F3+A3+C4+E4:4 | F3+A3+B3+E4:4 | E3+G3+B3+D4:4 | E3+G3+B3+D4:4"
+  lhFingers="5+3+2+1 5+3+2+1 5+3+2+1 5+3+2+1"
+/>
+
+The same shapes **move to every key**. ii–V–I in F and B♭ with the same A-form voicings:
+
+| Key | ii9 | V13 | Imaj9 |
+|-----|-----|-----|-------|
+| C | Dm9: F A C E | G13: F A B E | Cmaj9: E G B D |
+| F | Gm9: B♭ D F A | C13: B♭ D E A | Fmaj9: A C E G |
+| B♭ | Cm9: E♭ G B♭ D | F13: E♭ G A D | B♭maj9: D F A C |
+
+## 3. Comping rhythms
+
+**Comping** means playing the chords in a rhythm that supports the soloist — not on every beat, but with **space** and
+**syncopation**. The classic first rhythm is the **Charleston**: a chord on **beat 1** and on the **"and" of 2**, then
+silence. With swing, the second chord comes late and light.
+
+Here: rootless voicings in the right hand with the Charleston rhythm, and a **walking bass** in the left hand — one note
+per beat, walking through chord notes and steps:
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={100} swing title="Comping: Charleston rhythm over a walking bass"
+  notes="[Dm9] F4+A4+C5+E5:1.5 F4+A4+C5+E5:0.5 r:2 | [G13] F4+A4+B4+E5:1.5 F4+A4+B4+E5:0.5 r:2 | [Cmaj9] E4+G4+B4+D5:1.5 E4+G4+B4+D5:0.5 r:2 | E4+G4+B4+D5:4"
+  fingers="1+2+3+5 1+2+3+5 1+2+3+5 1+2+3+5 1+2+4+5 1+2+4+5 1+2+4+5"
+  lh="D3 E3 F3 A3 | G2 A2 B2 D3 | C3 E3 G3 E3 | C3:4"
+/>
+
+Other comping ideas once the Charleston is easy: chords only on **beats 2 and 4**; the "anticipation" (a chord on the
+"and" of 4, tied over the bar line); short **staccato** chords versus long ones. Always keep the left hand (or the
+bass) steady.
+
+## How to practise
+
+1. Shells in the left hand: ii–V–I in **C, F, B♭, E♭, G, D** — then play a melody you know over them.
+2. Rootless voicings: one hand only, say the chord names aloud, in the three keys of the table.
+3. Swing: play everything with the swing feel from Level 3; quarter notes in the bass, eighths long–short.
+4. Listen to jazz pianists comping (Wynton Kelly, Red Garland, Bill Evans) — notice how much **space** they leave.
+
+## Practise: jazz chords
+
+Name and build the rootless-voicing chords (the trainer accepts the full chord in any voicing):
+
+<ChordTrainer client:visible lang="en" chords={['Dm9', 'G13', 'Cmaj9', 'Gm9', 'C13', 'Fmaj9', 'Dm7', 'G7', 'Cmaj7']} modes={['identify', 'build']} />
+
+## Checkpoint
+
+- [ ] I play ii–V–I with left-hand shells in C, F and B♭ and a melody on top
+- [ ] I play the A-form rootless voicings (Dm9 – G13 – Cmaj9) in C, F and B♭
+- [ ] I comp a ii–V–I with the Charleston rhythm, with swing
+- [ ] I play a short walking bass line under right-hand voicings

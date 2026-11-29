@@ -1,0 +1,126 @@
+---
+title: "Technique: even playing, staccato, voicing"
+description: How to practise for evenness and speed (Hanon, études), wrist rotation, finger vs wrist staccato, and making the melody louder than the accompaniment.
+level: 3
+order: 10
+---
+
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+import Metronome from '@/components/piano/Metronome';
+import EvennessTrainer from '@/components/trainers/evenness/EvennessTrainer';
+
+From Level 3 on, pieces have fast passages, staccato chords and melodies over busy accompaniments. Four skills make
+the difference between "all the notes" and "music": **evenness**, **relaxed speed**, **two kinds of staccato**, and
+**voicing** — playing one hand (or one note) louder than the rest. Spend about **5 minutes a day** on them, right after
+your scales.
+
+## Evenness: every note the same
+
+Uneven playing is the most common problem at this level — usually the **thumb** is too loud and fingers **4–5** too
+weak or late. The cure is slow, attentive repetition of simple patterns, with a metronome.
+
+### Hanon, exercise 1
+
+Charles-Louis Hanon's *The Virtuoso Pianist* (1873) is a book of finger patterns that move up the keyboard step by
+step. Exercise 1 uses the pattern **C E F G A G F E**, then the same from D, from E… Both hands play the same notes an
+octave apart: right hand **1 2 3 4 5 4 3 2**, left hand **5 4 3 2 1 2 3 4**.
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={50} title="Hanon No. 1 (going up)"
+  notes="C4:0.25 E4:0.25 F4:0.25 G4:0.25 A4:0.25 G4:0.25 F4:0.25 E4:0.25 D4:0.25 F4:0.25 G4:0.25 A4:0.25 B4:0.25 A4:0.25 G4:0.25 F4:0.25 | E4:0.25 G4:0.25 A4:0.25 B4:0.25 C5:0.25 B4:0.25 A4:0.25 G4:0.25 F4:0.25 A4:0.25 B4:0.25 C5:0.25 D5:0.25 C5:0.25 B4:0.25 A4:0.25 | G4:0.25 B4:0.25 C5:0.25 D5:0.25 E5:0.25 D5:0.25 C5:0.25 B4:0.25 A4:0.25 C5:0.25 D5:0.25 E5:0.25 F5:0.25 E5:0.25 D5:0.25 C5:0.25 | B4:0.25 D5:0.25 E5:0.25 F5:0.25 G5:0.25 F5:0.25 E5:0.25 D5:0.25 C5:2"
+  fingers="1 2 3 4 5 4 3 2 1 2 3 4 5 4 3 2 1 2 3 4 5 4 3 2 1 2 3 4 5 4 3 2 1 2 3 4 5 4 3 2 1 2 3 4 5 4 3 2 1 2 3 4 5 4 3 2 1"
+  lh="C3:0.25 E3:0.25 F3:0.25 G3:0.25 A3:0.25 G3:0.25 F3:0.25 E3:0.25 D3:0.25 F3:0.25 G3:0.25 A3:0.25 B3:0.25 A3:0.25 G3:0.25 F3:0.25 | E3:0.25 G3:0.25 A3:0.25 B3:0.25 C4:0.25 B3:0.25 A3:0.25 G3:0.25 F3:0.25 A3:0.25 B3:0.25 C4:0.25 D4:0.25 C4:0.25 B3:0.25 A3:0.25 | G3:0.25 B3:0.25 C4:0.25 D4:0.25 E4:0.25 D4:0.25 C4:0.25 B3:0.25 A3:0.25 C4:0.25 D4:0.25 E4:0.25 F4:0.25 E4:0.25 D4:0.25 C4:0.25 | B3:0.25 D4:0.25 E4:0.25 F4:0.25 G4:0.25 F4:0.25 E4:0.25 D4:0.25 C4:2"
+  lhFingers="5 4 3 2 1 2 3 4 5 4 3 2 1 2 3 4 5 4 3 2 1 2 3 4 5 4 3 2 1 2 3 4 5 4 3 2 1 2 3 4 5 4 3 2 1 2 3 4 5 4 3 2 1 2 3 4 5"
+/>
+
+How to use Hanon well — it's easy to use badly:
+
+1. **Slowly**: ♩ = 50 in sixteenths is plenty at first. Fast and sloppy trains sloppiness.
+2. **Listen** to every note: same loudness, same length. Record yourself.
+3. **Relaxed**: after each note the finger lets go of all pressure. If the forearm tires, stop.
+4. **Vary it**: play it *legato*, then *staccato*, then *forte*, then *piano*, then dotted (long–short).
+5. **Short**: 2–3 minutes. Then use the evenness in real music — that's what counts.
+
+### Études
+
+An **étude** ("study") is a real piece that trains one technique. Good ones at this level are **Czerny**'s *Practical
+Method for Beginners* Op. 599 and **Burgmüller**'s *25 Easy and Progressive Studies* Op. 100 (try *Candour*,
+*Arabesque* and *Pastorale*). All are in the public domain — free scores are on IMSLP (the repertoire lesson gives
+links).
+
+## Practise: measure your evenness
+
+Play any pattern — five fingers up and down, a scale, Hanon — with the metronome. The trainer shows every note: **green**
+dots are within 25 ms of the beat. With a MIDI keyboard it also shows **how loud** each note was: aim for bars of the
+same height.
+
+<EvennessTrainer client:visible lang="en" bpm={60} perBeat={2} count={16} />
+
+Try the weak fingers on purpose: play **4-5-4-5** in eighths, then **3-4-3-4**. Uneven bars show you exactly which
+finger to work on.
+
+## Speed without tension
+
+Speed is not "moving faster" — it is moving **less**:
+
+- Fingers stay **close to the keys** (never lift high).
+- Use **groups**: practise fast passages in short bursts — 4 notes fast, stop, next 4 notes (*chunking*). Then 8, then
+  the whole passage.
+- Raise the tempo in small steps (60 → 66 → 72 …), only after three clean repetitions.
+- **Wrist rotation**: for broken chords and Alberti bass, let the forearm rotate slightly, like turning a door key,
+  instead of lifting each finger. The motion goes thumb-side ↔ little-finger-side.
+
+## Two kinds of staccato
+
+| | Finger staccato | Wrist staccato |
+|---|---|---|
+| Movement | the finger pulls back quickly, like flicking a crumb | the hand bounces from the wrist, like dribbling a ball |
+| Used for | light, fast single notes | chords, octaves, repeated notes |
+| Sound | small, crisp | fuller, more accented |
+
+Play both versions:
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="4/4" tempo={90} title="Finger staccato — light single notes"
+  notes="C4:0.5' D4:0.5' E4:0.5' F4:0.5' G4' r | G4:0.5' F4:0.5' E4:0.5' D4:0.5' C4' r"
+  fingers="1 2 3 4 5 5 4 3 2 1"
+/>
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={80} title="Wrist staccato — chords"
+  notes="C4+E4+G4' C4+E4+G4' C4+F4+A4' C4+F4+A4' | B3+D4+G4' B3+D4+G4' C4+E4+G4:2"
+  fingers="1+3+5 1+3+5 1+3+5 1+3+5 1+2+5 1+2+5 1+3+5"
+  lh="C3' C3' F3' F3' | G2' G2' C3:2"
+  lhFingers="5 5 2 2 5 5 5"
+/>
+
+## Voicing: melody louder than accompaniment
+
+In most piano music, **one line is the melody** and the rest accompanies it. The melody must sing above — the
+accompaniment softer, about **two dynamic levels** below (melody *mf*, accompaniment *p*).
+
+The opening of Mozart's *Sonata in C major*, K. 545 — melody **mf**, the Alberti bass **p**:
+
+<MelodyPlayer
+  client:visible lang="en" time="4/4" tempo={100} title="Mozart, Sonata K. 545 — opening"
+  notes="!mf C5:2 E5 G5 | B4:1.5 C5:0.25 D5:0.25 C5:2"
+  lh="!p C3:0.5 G3:0.5 E3:0.5 G3:0.5 C3:0.5 G3:0.5 E3:0.5 G3:0.5 | D3:0.5 G3:0.5 F3:0.5 G3:0.5 C3:0.5 G3:0.5 E3:0.5 G3:0.5"
+  lhFingers="5 1 3 1 5 1 3 1 4 1 2 1 5 1 3 1"
+/>
+
+How to practise voicing:
+
+1. Play the accompaniment **alone**, very softly (*pp*) — it should sound like a background hum.
+2. Play the melody alone with a **full, singing** tone: arm weight into the key, not a hit.
+3. Together: keep listening to the **melody**. If you can't hear it clearly, the left hand is too loud.
+4. Exercise: play a C major chord with the right hand and make **only the top note** sound louder (more weight on
+   finger 5, the others lighter). Then only the bottom note. This is the beginning of voicing chords.
+
+<Metronome client:visible lang="en" bpm={60} beats={4} />
+
+## Checkpoint
+
+- [ ] I practise Hanon No. 1 slowly and evenly, both hands, ♩ = 60 in sixteenths
+- [ ] The evenness trainer shows most of my notes green at 60 in eighths
+- [ ] I can play finger staccato and wrist staccato and know when to use which
+- [ ] I can make the melody clearly louder than the accompaniment (K. 545 opening)

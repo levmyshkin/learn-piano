@@ -1,0 +1,118 @@
+---
+title: 6/8 and 3/8 time
+description: Compound time — beats that divide into three. Counting 6/8 and 3/8, with Row, Row, Row Your Boat and Für Elise.
+level: 3
+order: 4
+---
+
+import Staff from '@/components/notation/Staff';
+import MelodyPlayer from '@/components/piano/MelodyPlayer';
+import Metronome from '@/components/piano/Metronome';
+import RhythmTapTrainer from '@/components/trainers/rhythm-tap/RhythmTapTrainer';
+
+In 2/4, 3/4 and 4/4 every beat divides into **two** eighths — that's **simple time**. In **compound time** every beat
+divides into **three**. The music rocks or sways: lullabies, jigs, barcarolles, many Christmas carols.
+
+## What 6/8 means
+
+**6/8** = six **eighth notes** per bar. But they are grouped **3 + 3**, so a bar has **two main beats**, each one a
+**dotted quarter** long.
+
+<Staff
+  client:visible lang="en" clef="treble" time="6/8" counts
+  notes="C5:0.5 C5:0.5 C5:0.5 C5:0.5 C5:0.5 C5:0.5 | C5:1.5 C5:1.5 | C5 C5:0.5 C5 C5:0.5 | C5:1.5 C5:0.5 C5:0.5 C5:0.5"
+  caption="6/8: six eighths in two groups of three, two dotted quarters, the 'long–short' quarter + eighth, and a mix."
+/>
+
+| | Simple time: 2/4 | Compound time: 6/8 |
+|---|---|---|
+| Main beats per bar | 2 | 2 |
+| One beat is | a quarter ♩ | a dotted quarter ♩. |
+| A beat divides into | 2 eighths | **3 eighths** |
+| Count | 1 & 2 & | **1 2 3 4 5 6** (slow) or **1 & a 2 & a** (fast) |
+
+## Counting 6/8
+
+- **Slowly**: count all six eighths, **accent 1 and 4**: "**ONE** two three **FOUR** five six".
+- **At normal speed**: feel two big beats, each split in three. The metronome then clicks dotted quarters.
+
+Try it with the metronome on **6 beats** at 120 BPM — one click per eighth note, the accent on 1. Say the count and
+clap on 1 and 4.
+
+<Metronome client:visible lang="en" bpm={120} beats={6} />
+
+The most typical 6/8 figure is **quarter + eighth** ("**1** – 3, **4** – 6"): long–short, long–short. It's the
+rhythm of a jig and of a child skipping.
+
+### Hear it: Row, Row, Row Your Boat
+
+A traditional round in 6/8. Bars 1–4 use dotted quarters and the long–short figure; bars 5–6 are pure eighth-note
+triplet groups. In bar 5 the hand moves up — thumb on G4, finger 4 on C5 — and moves back in bar 6.
+
+<MelodyPlayer
+  client:visible lang="en" clef="treble" time="6/8" tempo={80} counts title="Row, Row, Row Your Boat"
+  notes="C4:1.5 C4:1.5 | C4 D4:0.5 E4:1.5 | E4 D4:0.5 E4 F4:0.5 | G4:3 | C5:0.5 C5:0.5 C5:0.5 G4:0.5 G4:0.5 G4:0.5 | E4:0.5 E4:0.5 E4:0.5 C4:0.5 C4:0.5 C4:0.5 | G4 F4:0.5 E4 D4:0.5 | C4:3"
+  fingers="1 1 1 2 3 3 2 3 4 5 4 4 4 1 1 1 3 3 3 1 1 1 5 4 3 2 1"
+  lh="C3:1.5 G3:1.5 | C3:1.5 G3:1.5 | C3:1.5 G3:1.5 | C3:1.5 G3:1.5 | C3:1.5 G3:1.5 | C3:1.5 G3:1.5 | G2:1.5 G3:1.5 | C3:3"
+  lhFingers="5 1 5 1 5 1 5 1 5 1 5 1 5 1 5"
+/>
+
+(The player's tempo counts quarter notes: 80 here ≈ 53 dotted-quarter beats per minute.)
+
+## Other compound times
+
+| Time | Eighths per bar | Main beats | Typical for |
+|------|-----------------|------------|-------------|
+| **3/8** | 3 | 1 (felt in one) | fast waltzes, Beethoven's *Für Elise* |
+| **6/8** | 6 | 2 | jigs, lullabies, barcarolles |
+| **9/8** | 9 | 3 | slip jigs, some Bach |
+| **12/8** | 12 | 4 | slow blues, gospel ballads |
+
+## 3/8: one beat per bar
+
+**3/8** has three eighths per bar — one group of three. At a slow tempo count "1 2 3"; at a normal tempo feel **one
+beat per bar**.
+
+### Hear it: Für Elise
+
+The first phrase of Beethoven's *Für Elise* is in 3/8 and moves in sixteenth notes — six per bar. It starts with an
+upbeat (E–D♯). The two hands take turns: the left hand plays the first three sixteenths of bars 2–4, the right hand
+answers with the next three. A common fingering for the opening: **E–D♯–E–D♯–E–B–D–C–A = 5–4–5–4–5–2–4–3–1**.
+
+<MelodyPlayer
+  client:visible lang="en" time="3/8" tempo={60} title="Für Elise — first phrase (Beethoven)"
+  notes="E5:0.25 D#5:0.25 | E5:0.25 D#5:0.25 E5:0.25 B4:0.25 D5:0.25 C5:0.25 | A4:0.5 r:0.25 C4:0.25 E4:0.25 A4:0.25 | B4:0.5 r:0.25 E4:0.25 G#4:0.25 B4:0.25 | C5:0.5 r:0.25 E4:0.25 E5:0.25 D#5:0.25 | E5:0.25 D#5:0.25 E5:0.25 B4:0.25 D5:0.25 C5:0.25 | A4:0.5 r:0.25 C4:0.25 E4:0.25 A4:0.25 | B4:0.5 r:0.25 E4:0.25 C5:0.25 B4:0.25 | A4:1.5"
+  lh="r:0.5 | r:1.5 | A2:0.25 E3:0.25 A3:0.25 r:0.75 | E2:0.25 E3:0.25 G#3:0.25 r:0.75 | A2:0.25 E3:0.25 A3:0.25 r:0.75 | r:1.5 | A2:0.25 E3:0.25 A3:0.25 r:0.75 | E2:0.25 E3:0.25 G#3:0.25 r:0.75 | A2:1.5"
+/>
+
+Here the phrase ends on a long A so it sounds finished; in the original it continues and repeats.
+
+## At the piano
+
+1. **Count before you play**: say "1 2 3 4 5 6" with accents on 1 and 4 for a whole song before touching the keys.
+2. *Row, Row*: right hand alone, then left hand alone (it plays on 1 and 4 only), then together at 60.
+3. *Für Elise*: practise the E–D♯ "wiggle" slowly and lightly, fingers 5–4 close to the keys. Then the hand-to-hand
+   arpeggios in bars 2–4: they should sound like **one** line, with no gap where the hands meet.
+4. Keep 6/8 **lilting**: the first eighth of each group a little stronger, the other two lighter.
+
+## Practise: tap in 6/8
+
+The metronome clicks **every eighth note** (six per bar). Start at 120 and speed up later.
+
+<RhythmTapTrainer
+  client:visible lang="en" time="6/8" bpm={120}
+  patterns={[
+    "C4:1.5 C4:1.5 | C4:0.5 C4:0.5 C4:0.5 C4:1.5",
+    "C4 C4:0.5 C4 C4:0.5 | C4:1.5 C4:1.5",
+    "C4:0.5 C4:0.5 C4:0.5 C4 C4:0.5 | C4:3",
+    "C4 C4:0.5 C4:0.5 C4:0.5 C4:0.5 | C4 C4:0.5 C4:1.5",
+    "C4:1.5 C4 C4:0.5 | C4:0.5 C4:0.5 C4:0.5 C4:0.5 C4:0.5 C4:0.5",
+  ]}
+/>
+
+## Checkpoint
+
+- [ ] I can explain why 6/8 has two beats, not six
+- [ ] I count 6/8 in six and feel it in two
+- [ ] I play *Row, Row, Row Your Boat* hands together with a lilting 6/8 feel
+- [ ] I play the first phrase of *Für Elise* evenly, with smooth hand-to-hand passing
