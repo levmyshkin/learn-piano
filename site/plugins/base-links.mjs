@@ -1,6 +1,6 @@
 // Astro integration: when the site is built for a sub-folder (GitHub Pages: /learn-piano/), put the base path in front of
-// the root-relative lesson links written in Markdown/MDX ("/en/lessons/…", "/ru/…"). Components already build their
-// links with localizePath() from src/i18n/utils.ts; this covers the links typed into lesson text.
+// the root-relative links written in Markdown/MDX ("/lessons/…", "/ru/lessons/…"). Components already build their
+// links with localizePath() / withBase() from src/i18n/utils.ts; this covers the links typed into lesson text.
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,6 +13,9 @@ export default function baseLinks({ base }) {
     hooks: {
       'astro:build:done': ({ dir, logger }) => {
         if (!prefix) return;
+        const escaped = prefix.slice(1).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        // A root-relative href/src that is not protocol-relative ("//cdn…") and doesn't start with the base yet.
+        const link = new RegExp(`(href|src)="/(?!/|${escaped}(?:/|"))`, 'g');
         const root = fileURLToPath(dir);
         let changed = 0;
         /** @param {string} folder */
@@ -22,7 +25,7 @@ export default function baseLinks({ base }) {
             if (entry.isDirectory()) walk(path);
             else if (entry.name.endsWith('.html')) {
               const html = readFileSync(path, 'utf8');
-              const fixed = html.replace(/(href|src)="\/(en|ru)\//g, `$1="${prefix}/$2/`);
+              const fixed = html.replace(link, `$1="${prefix}/`);
               if (fixed !== html) {
                 writeFileSync(path, fixed);
                 changed++;

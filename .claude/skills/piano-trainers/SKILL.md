@@ -6,7 +6,7 @@ description: How to build an interactive trainer (React) for the learn-piano sit
 # Building trainers for the learn-piano site
 
 A trainer is a React component in `site/src/components/trainers/<id>/`. It runs as an Astro island
-(`client:visible`) inside lessons and on its own page `/<lang>/trainers/<id>/`. Every trainer must work with the
+(`client:visible`) inside lessons and on its own page `/trainers/<id>/` (`/ru/trainers/<id>/`). Every trainer must work with the
 **mouse/touch**, with a **USB MIDI keyboard** (the owner uses an Arturia MiniLab 3), and in **English and Russian**.
 
 ## File layout
@@ -106,7 +106,7 @@ export default function MyTrainer({ lang = 'en' }: { lang?: Lang }) {
 
 1. `TrainerHost.tsx`: import the component and add `'<id>': Component` to `COMPONENTS`.
 2. `registry.ts`: add `{ id, level, title: {en, ru}, description: {en, ru}, instances: [{ label: {en, ru}, props }] }`.
-   The page `/<lang>/trainers/<id>/` appears automatically, one section per instance.
+   The page `/trainers/<id>/` (and `/ru/…`) appears automatically, one section per instance.
 3. In lessons: `import X from '@/components/trainers/<id>/<Name>Trainer';` then `<X client:visible lang="en" … />`
    (and the same in the Russian lesson with `lang="ru"`).
 4. Document new trainers briefly in `site/README.md`.
@@ -122,4 +122,4 @@ export default function MyTrainer({ lang = 'en' }: { lang?: Lang }) {
 4. MIDI without hardware: before clicking "Connect", replace `navigator.requestMIDIAccess` with a fake that returns
    `{ inputs: new Map([['1', fakeInput]]) }` and call `fakeInput.onmidimessage({ data: new Uint8Array([0x90, 60, 90]) })`.
    Clear `localStorage['learn-piano:midi-enabled']` afterwards. Never approve real browser permission prompts.
-5. Check both `/en/` and `/ru/` pages.
+5. Check both the English (`/…`) and Russian (`/ru/…`) pages.

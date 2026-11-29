@@ -1,4 +1,4 @@
-// List of trainers. Each one gets a page at /<lang>/trainers/<id>/ (src/pages/[lang]/trainers/[id].astro).
+// List of trainers. Each one gets a page at /trainers/<id>/ and /ru/trainers/<id>/ (src/pages/[...lang]/trainers/[id].astro).
 // To add a trainer: add it here and to COMPONENTS in TrainerHost.tsx.
 import type { Lang } from '@/i18n/config';
 

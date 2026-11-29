@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { langStaticPaths, type Lang } from '@/i18n/config';
+import { langFromParams, langStaticPaths } from '@/i18n/config';
 import { useTranslations } from '@/i18n/ui';
 import { localizePath } from '@/i18n/utils';
 import { getLessons } from '@/lib/lessons';
@@ -9,7 +9,7 @@ export function getStaticPaths() {
   return langStaticPaths();
 }
 
-const lang = Astro.params.lang as Lang;
+const lang = langFromParams(Astro.params);
 const t = useTranslations(lang);
 const lessons = await getLessons(lang);
 ---

@@ -1,13 +1,13 @@
 ---
 // Privacy policy. Required by Google AdSense: it must say that third parties (Google) use cookies to show ads.
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { langStaticPaths, type Lang } from '@/i18n/config';
+import { langFromParams, langStaticPaths } from '@/i18n/config';
 
 export function getStaticPaths() {
   return langStaticPaths();
 }
 
-const lang = Astro.params.lang as Lang;
+const lang = langFromParams(Astro.params);
 
 const text = {
   en: {

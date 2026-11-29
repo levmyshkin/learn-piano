@@ -1,20 +1,20 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import TrainerHost from '@/components/trainers/TrainerHost';
-import { langList, type Lang } from '@/i18n/config';
+import { langFromParams, langList, langParam } from '@/i18n/config';
 import { useTranslations } from '@/i18n/ui';
 import { localizePath } from '@/i18n/utils';
 import { trainers, type TrainerInfo } from '@/components/trainers/registry';
 
 export function getStaticPaths() {
-  return langList.flatMap((lang) => trainers.map((trainer) => ({ params: { lang, id: trainer.id }, props: { trainer } })));
+  return langList.flatMap((lang) => trainers.map((trainer) => ({ params: { lang: langParam(lang), id: trainer.id }, props: { trainer } })));
 }
 
 interface Props {
   trainer: TrainerInfo;
 }
 
-const lang = Astro.params.lang as Lang;
+const lang = langFromParams(Astro.params);
 const { trainer } = Astro.props;
 const t = useTranslations(lang);
 ---

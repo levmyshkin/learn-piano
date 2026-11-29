@@ -26,7 +26,8 @@ Interactive tools: see the `piano-trainers` skill.
 
 - Path: `site/src/content/lessons/<en|ru>/level-<n>/<NN>-<slug>.mdx` (`.md` if no components).
 - Front matter: `title`, `description`, `level` (= folder), `order` (= `NN` in the file name). Quote titles with `:`.
-- The URL is `/<lang>/lessons/level-<n>/<NN>-<slug>/`. Links inside lessons are absolute: `/en/lessons/level-1/02-…/`.
+- The URL is `/lessons/level-<n>/<NN>-<slug>/` in English and `/ru/lessons/…` in Russian. Links inside lessons are
+  absolute: `/lessons/level-1/02-…/` in English lessons, `/ru/lessons/level-1/02-…/` in Russian ones.
 - **Reordering** changes URLs. Rename files in both languages with a script (temp names first so numbers can't collide),
   update `order`, then replace every old path in `src/` and `README.md` — including constants such as
   `MIDI_GUIDE_PATH` (`components/piano/midi.ts`) and `WORKOUT_PATH` (`i18n/utils.ts`). Run `npm run verify` (link check).

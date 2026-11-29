@@ -41,14 +41,16 @@ src/
 ├── layouts/BaseLayout.astro
 ├── lib/lessons.ts             ← loads lessons per language, with English fallback
 └── pages/
-    ├── index.astro            ← redirects to /en/
-    └── [lang]/                ← every page exists once per language
-        ├── index.astro
-        ├── lessons/index.astro, [...slug].astro
-        └── trainers/index.astro, [id].astro
+    ├── [...lang]/             ← every page exists once per language (empty lang = English)
+    │   ├── index.astro, privacy.astro
+    │   ├── lessons/index.astro, [...slug].astro
+    │   └── trainers/index.astro, [id].astro
+    └── en/[...path].astro     ← redirects old /en/… addresses to the English pages
 ```
 
-URLs: `/en/…` and `/ru/…`, for example `/ru/lessons/level-0/05-keyboard-geography/`.
+URLs: English has no language prefix, other languages do — `/lessons/level-0/05-keyboard-geography/` and
+`/ru/lessons/level-0/05-keyboard-geography/`. Pages get the language with `langFromParams(Astro.params)` and list
+their routes with `langStaticPaths()` / `langParam(lang)`; links are built with `localizePath(lang, 'lessons/…')`.
 
 ## Adding a lesson
 
@@ -117,7 +119,7 @@ Note names that keep their spelling (C♭, E♯) come from `spelledNoteName()` i
      Only one trainer on a page gets the notes: the one clicked last while it is on screen, otherwise the most visible one.
      Notes on channel 10 (drum pads) and controller ports named MCU/HUI/DAW/THRU/ALV are ignored.
 2. Add it to `components/trainers/registry.ts` (title, description, variants) and to `COMPONENTS` in `TrainerHost.tsx`.
-   The page `/<lang>/trainers/<id>/` is created automatically.
+   The page `/trainers/<id>/` (and `/ru/trainers/<id>/`) is created automatically.
 
 ## Sound
 
@@ -222,7 +224,7 @@ import MelodyPlayer from '@/components/piano/MelodyPlayer';
 
 ## Adding a language
 
-1. Add it to `languages` in `src/i18n/config.ts` and to `i18n.locales` in `astro.config.mjs`.
+1. Add it to `languages` in `src/i18n/config.ts` (it gets the URL prefix `/<code>/`).
 2. Add a dictionary to `src/i18n/ui.ts`, each trainer's `i18n.ts`, `registry.ts`, and
    `NATURAL_NAMES` in `components/piano/notes.ts`. Type-checking (`npm run check`) shows each place still missing it.
 3. Translate lessons into `src/content/lessons/<lang>/` (missing ones fall back to English).

@@ -17,26 +17,26 @@ From now on a keyboard with **at least 61 keys** (ideally 88, with a sustain ped
 | # | Topic | What you learn |
 |---|-------|----------------|
 | 1 | Overview | This page |
-| 2 | [Scales: more octaves, contrary motion, thirds and sixths](/en/lessons/level-4/02-advanced-scales/) | 3–4 octaves, hands in contrary motion, scales in double notes |
-| 3 | [Octaves, leaps and hand crossings](/en/lessons/level-4/03-octaves-and-leaps/) | Octave technique, jumping without looking, crossing hands |
-| 4 | [Ornaments](/en/lessons/level-4/04-ornaments/) | Trill, mordent, turn, appoggiatura and acciaccatura in Baroque style |
-| 5 | [Voicing and rubato](/en/lessons/level-4/05-voicing-and-rubato/) | A singing top note inside one hand; flexible tempo in Romantic music |
-| 6 | [Advanced pedalling](/en/lessons/level-4/06-advanced-pedalling/) | Half pedal, pedal for colour, the soft pedal (una corda) |
-| 7 | [Polyphony: independent voices](/en/lessons/level-4/07-polyphony/) | Two equal voices, practising each voice, imitation |
-| 8 | [The two-part invention](/en/lessons/level-4/08-inventions/) | Subject, imitation, sequences — how to learn a Bach invention |
-| 9 | [Sonata form](/en/lessons/level-4/09-sonata-form/) | Exposition, development, recapitulation — the plan behind sonatinas |
-| 10 | [Modulation and secondary dominants](/en/lessons/level-4/10-modulation/) | Changing key; V of V and other borrowed dominants |
-| 11 | [Extended and suspended chords](/en/lessons/level-4/11-extended-chords/) | 9ths, 11ths, 13ths, sus2/sus4 in jazz and pop |
-| 12 | [Analysing a score](/en/lessons/level-4/12-score-analysis/) | Marking form, harmony and phrases before you practise |
-| 13 | [Music history in brief](/en/lessons/level-4/13-music-history/) | Baroque → Classical → Romantic → Impressionism → 20th century → jazz and pop |
-| 14 | [Ear training: progressions and melodic dictation](/en/lessons/level-4/14-ear-progressions-and-dictation/) | Hearing I–IV–V–vi and ii–V–I, writing down melodies |
-| 15 | [Playing songs by ear](/en/lessons/level-4/15-playing-by-ear/) | Melody and chords without sheet music |
-| 16 | [Jazz piano basics](/en/lessons/level-4/16-jazz-basics/) | Shell voicings, rootless voicings, comping |
-| 17 | [Pop and ballad piano](/en/lessons/level-4/17-pop-and-ballad/) | Arpeggiated patterns, fills, intros and endings |
-| 18 | [Composing a short piece](/en/lessons/level-4/18-composing/) | A 16–32-bar piece in ABA form |
-| 19 | [Sight-reading](/en/lessons/level-4/19-sight-reading/) | Reading new music fluently at a slow tempo |
-| 20 | [Level 4 repertoire](/en/lessons/level-4/20-repertoire/) | Clementi, Kuhlau, Bach, Beethoven, Chopin, Mozart, Debussy |
-| 21 | [Level 4 checkpoint](/en/lessons/level-4/21-checkpoint/) | Daily routine and the end-of-year test |
+| 2 | [Scales: more octaves, contrary motion, thirds and sixths](/lessons/level-4/02-advanced-scales/) | 3–4 octaves, hands in contrary motion, scales in double notes |
+| 3 | [Octaves, leaps and hand crossings](/lessons/level-4/03-octaves-and-leaps/) | Octave technique, jumping without looking, crossing hands |
+| 4 | [Ornaments](/lessons/level-4/04-ornaments/) | Trill, mordent, turn, appoggiatura and acciaccatura in Baroque style |
+| 5 | [Voicing and rubato](/lessons/level-4/05-voicing-and-rubato/) | A singing top note inside one hand; flexible tempo in Romantic music |
+| 6 | [Advanced pedalling](/lessons/level-4/06-advanced-pedalling/) | Half pedal, pedal for colour, the soft pedal (una corda) |
+| 7 | [Polyphony: independent voices](/lessons/level-4/07-polyphony/) | Two equal voices, practising each voice, imitation |
+| 8 | [The two-part invention](/lessons/level-4/08-inventions/) | Subject, imitation, sequences — how to learn a Bach invention |
+| 9 | [Sonata form](/lessons/level-4/09-sonata-form/) | Exposition, development, recapitulation — the plan behind sonatinas |
+| 10 | [Modulation and secondary dominants](/lessons/level-4/10-modulation/) | Changing key; V of V and other borrowed dominants |
+| 11 | [Extended and suspended chords](/lessons/level-4/11-extended-chords/) | 9ths, 11ths, 13ths, sus2/sus4 in jazz and pop |
+| 12 | [Analysing a score](/lessons/level-4/12-score-analysis/) | Marking form, harmony and phrases before you practise |
+| 13 | [Music history in brief](/lessons/level-4/13-music-history/) | Baroque → Classical → Romantic → Impressionism → 20th century → jazz and pop |
+| 14 | [Ear training: progressions and melodic dictation](/lessons/level-4/14-ear-progressions-and-dictation/) | Hearing I–IV–V–vi and ii–V–I, writing down melodies |
+| 15 | [Playing songs by ear](/lessons/level-4/15-playing-by-ear/) | Melody and chords without sheet music |
+| 16 | [Jazz piano basics](/lessons/level-4/16-jazz-basics/) | Shell voicings, rootless voicings, comping |
+| 17 | [Pop and ballad piano](/lessons/level-4/17-pop-and-ballad/) | Arpeggiated patterns, fills, intros and endings |
+| 18 | [Composing a short piece](/lessons/level-4/18-composing/) | A 16–32-bar piece in ABA form |
+| 19 | [Sight-reading](/lessons/level-4/19-sight-reading/) | Reading new music fluently at a slow tempo |
+| 20 | [Level 4 repertoire](/lessons/level-4/20-repertoire/) | Clementi, Kuhlau, Bach, Beethoven, Chopin, Mozart, Debussy |
+| 21 | [Level 4 checkpoint](/lessons/level-4/21-checkpoint/) | Daily routine and the end-of-year test |
 
 ## How to practise Level 4 (45–60 minutes)
 

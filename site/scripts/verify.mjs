@@ -78,8 +78,10 @@ step('internal links', () => {
   const broken = new Set();
   for (const page of pages) {
     const html = readFileSync(page, 'utf8');
-    for (const m of html.matchAll(/href="(\/(?:en|ru)\/[^"#?]*)/g)) {
-      if (!existsSync(join(dist, decodeURI(m[1]), 'index.html'))) broken.add(`${m[1]}  (in ${relative(dist, page)})`);
+    // Every root-relative link (English pages have no prefix: /lessons/…, Russian: /ru/lessons/…).
+    for (const m of html.matchAll(/(?:href|src)="(\/(?!\/)[^"#?]*)/g)) {
+      const target = join(dist, decodeURI(m[1]));
+      if (!existsSync(join(target, 'index.html')) && !existsSync(target)) broken.add(`${m[1]}  (in ${relative(dist, page)})`);
     }
   }
   return { ok: broken.size === 0, details: [`${pages.length} pages checked`, ...[...broken].slice(0, 30)] };

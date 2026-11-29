@@ -14,16 +14,11 @@ const base = process.env.BASE_PATH || '/';
 export default defineConfig({
   site,
   base,
-  // baseLinks: lessons write links as "/en/lessons/…" — add the base path in front when the site lives in a sub-folder.
+  // baseLinks: lessons write links as "/lessons/…" or "/ru/lessons/…" — add the base path in front when the site lives in a sub-folder.
   integrations: [react(), mdx(), baseLinks({ base: base === '/' ? '' : base })],
-  i18n: {
-    // English first. Keep in sync with `languages` in src/i18n/config.ts.
-    defaultLocale: 'en',
-    locales: ['en', 'ru'],
-    routing: {
-      prefixDefaultLocale: true,
-    },
-  },
+  // Languages are routed by the site itself, not by Astro's `i18n` option: English (the default, src/i18n/config.ts)
+  // at /lessons/…, other languages with a prefix: /ru/lessons/… (src/pages/[...lang]/ and localizePath()).
+  // Astro's i18n middleware would also blank the redirect pages for the old /en/… addresses (src/pages/en/).
   vite: {
     // Tone.js is imported lazily (on the first click); pre-bundle it so the dev server serves it right away.
     optimizeDeps: { include: ['tone', 'vexflow/bravura'] },

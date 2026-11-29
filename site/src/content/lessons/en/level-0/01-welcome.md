@@ -35,7 +35,7 @@ About **30 minutes a day** is enough. Five days with 30 minutes is better than o
 
 ## Daily workout
 
-Every day of Level 0, do the [15-minute daily keyboard workout](/en/lessons/level-0/08-daily-keyboard-workout/).
+Every day of Level 0, do the [15-minute daily keyboard workout](/lessons/level-0/08-daily-keyboard-workout/).
 It has a timer and counts your days in a row.
 
 ## Trainers
