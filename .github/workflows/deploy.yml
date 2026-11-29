@@ -28,6 +28,8 @@ jobs:
       BASE_PATH: /${{ github.event.repository.name }}
       # Google AdSense publisher ID: adds the AdSense script to every page (left out in local dev).
       PUBLIC_ADSENSE_CLIENT: ca-pub-1015104863221116
+      # Google tag container: sends page views to Google Analytics (stream https://levmyshkin.github.io).
+      PUBLIC_GOOGLE_TAG_ID: GTM-5FK3CZ33
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

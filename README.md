@@ -126,6 +126,12 @@ The workflow sets `SITE_URL` and `BASE_PATH` from the repository's owner and nam
 a small build step (`site/plugins/base-links.mjs`) adds the base path, and components build links with
 `localizePath()` / `withBase()` from `site/src/i18n/utils.ts`.
 
+### Analytics (Google Analytics)
+
+The workflow sets `PUBLIC_GOOGLE_TAG_ID` (`GTM-5FK3CZ33`, the Google tag of the Analytics stream for
+`https://levmyshkin.github.io`). When it is set, `BaseLayout.astro` puts the Google tag at the top of every page's
+`<head>`; reports are in Google Analytics. Local builds don't set it, so `npm run dev` sends nothing.
+
 ### Ads (Google AdSense)
 
 The workflow also sets `PUBLIC_ADSENSE_CLIENT` (the AdSense publisher ID). When it is set, `BaseLayout.astro` adds the

@@ -16,10 +16,24 @@ const pageTitle = title ? `${title} — ${t.site.title}` : t.site.title;
 const pathname = Astro.url.pathname;
 // Google AdSense publisher ID (ca-pub-…). Set only in the GitHub Pages build, so local dev shows no ads.
 const adsClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
+// Google tag container (GTM-…) that sends page views to Google Analytics. Also set only in the GitHub Pages build.
+const googleTag = import.meta.env.PUBLIC_GOOGLE_TAG_ID;
 ---
 
 <html lang={lang}>
   <head>
+    {googleTag && <script is:inline async src={`https://www.googletagmanager.com/gtm.js?id=${googleTag}`} />}
+    {
+      googleTag && (
+        <script is:inline>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+            dataLayer.push(arguments);
+          }
+          gtag('js', new Date());
+        </script>
+      )
+    }
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
