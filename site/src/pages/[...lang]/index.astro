@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import AdSlot from '@/components/AdSlot.astro';
 import { langFromParams, langStaticPaths } from '@/i18n/config';
 import { useTranslations } from '@/i18n/ui';
 import { localizePath, WORKOUT_PATH } from '@/i18n/utils';
@@ -66,4 +67,6 @@ const chordDelay: Record<number, number> = { 0: 0, 2: 0.4, 4: 0.8, 7: 1.2 };
       ))
     }
   </div>
+
+  <AdSlot lang={lang} unit="list" />
 </BaseLayout>

@@ -1,0 +1,55 @@
+---
+// One Google AdSense ad unit. The units are created in AdSense (Ads → By ad unit); their slot IDs are below.
+// - Live build (PUBLIC_ADSENSE_CLIENT set): the AdSense block, labelled "Advertisement"; hidden if Google has no ad.
+// - Dev server: a dashed placeholder, so the placement can be checked locally.
+// - Other builds: nothing.
+// Keep ads away from trainers, keyboards and buttons — ads next to controls invite accidental clicks (AdSense policy).
+import type { Lang } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+
+const AD_SLOTS = {
+  lessonEnd: '4192056010', // "Learn Piano - lesson end": after the lesson text, before the pager
+  sideRail: '5793299334', // "Learn Piano - side rail": sticky in the right margin of lessons on wide screens
+  list: '6462996134', // "Learn Piano - list pages": home page, lessons list, trainers list
+} as const;
+
+// The prop is `unit`, not `slot`: `slot` is reserved in Astro (it would move the component into a named slot).
+interface Props {
+  lang: Lang;
+  unit: keyof typeof AD_SLOTS;
+}
+
+const { lang, unit } = Astro.props;
+const t = useTranslations(lang);
+const client = import.meta.env.PUBLIC_ADSENSE_CLIENT;
+const vertical = unit === 'sideRail';
+---
+
+{
+  client ? (
+    <div class:list={['ad', `ad-${unit}`]}>
+      <span class="ad-label">{t.ads.label}</span>
+      <ins
+        class="adsbygoogle"
+        style="display:block"
+        data-ad-client={client}
+        data-ad-slot={AD_SLOTS[unit]}
+        data-ad-format={vertical ? 'vertical' : 'auto'}
+        data-full-width-responsive={vertical ? 'false' : 'true'}
+      />
+      {/* Only request an ad for a visible slot (the side rail is hidden on narrow screens) */}
+      <script is:inline>
+        (function (ins) {
+          if (ins && ins.offsetWidth > 0) (window.adsbygoogle = window.adsbygoogle || []).push({});
+        })(document.currentScript.previousElementSibling);
+      </script>
+    </div>
+  ) : (
+    import.meta.env.DEV && (
+      <div class:list={['ad', `ad-${unit}`, 'ad-placeholder']}>
+        <span class="ad-label">{t.ads.label}</span>
+        <div>{t.ads.placeholder(unit)}</div>
+      </div>
+    )
+  )
+}

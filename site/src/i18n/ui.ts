@@ -60,6 +60,10 @@ const en = {
     license: 'Lessons: CC BY-SA 4.0 · Code: MIT',
     privacy: 'Privacy',
   },
+  ads: {
+    label: 'Advertisement',
+    placeholder: (slot: string) => `Ad space “${slot}” — shown on the live site`,
+  },
 };
 
 const ru: typeof en = {
@@ -119,6 +123,10 @@ const ru: typeof en = {
     author: 'Иван Абраменко (levmyshkin)',
     license: 'Уроки: CC BY-SA 4.0 · Код: MIT',
     privacy: 'Конфиденциальность',
+  },
+  ads: {
+    label: 'Реклама',
+    placeholder: (slot: string) => `Место для рекламы «${slot}» — показывается на сайте`,
   },
 };
 

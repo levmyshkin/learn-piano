@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import AdSlot from '@/components/AdSlot.astro';
 import { langFromParams, langList, langParam } from '@/i18n/config';
 import { useTranslations } from '@/i18n/ui';
 import { localizePath } from '@/i18n/utils';
@@ -42,6 +43,10 @@ const { title, description, level } = lesson.entry.data;
     <h1>{title}</h1>
     <Content />
   </article>
+  <AdSlot lang={lang} unit="lessonEnd" />
+  <aside class="ad-rail">
+    <div class="ad-rail-inner"><AdSlot lang={lang} unit="sideRail" /></div>
+  </aside>
   <nav class="pager">
     <span>
       {prev && <a href={localizePath(lang, `lessons/${prev.slug}`)}>← {t.lessons.previous}: {prev.entry.data.title}</a>}

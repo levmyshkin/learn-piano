@@ -140,6 +140,19 @@ AdSense script and the `google-adsense-account` meta tag to every page; where ad
 publisher ID — crawlers only read it at the root of a domain, so it takes effect with a custom domain. The privacy
 policy that AdSense requires is `site/src/pages/[...lang]/privacy.astro` (linked in the footer).
 
+Ad units (created in AdSense under **Ads → By ad unit**, placed by `site/src/components/AdSlot.astro`):
+
+| Unit | Slot | Where |
+|------|------|-------|
+| Learn Piano - lesson end | `4192056010` | after every lesson, before the previous/next links |
+| Learn Piano - side rail | `5793299334` | sticky in the right margin of lessons, only on screens ≥ 1240 px wide |
+| Learn Piano - list pages | `6462996134` | home page after the course map; lessons list after levels 1 and 3; trainers list after the 4th and 10th trainer |
+
+On the dev server each unit shows as a dashed placeholder; on the live site an empty unit (no ad from Google) hides
+itself. Ads are kept away from trainers and keyboards — ads next to buttons invite accidental clicks, which AdSense
+does not allow. To add a placement: `<AdSlot lang={lang} unit="list" />` (the prop is `unit`, because `slot` is
+reserved in Astro).
+
 ## License
 
 - **Lessons and course content** (`COURSE.md`, `site/src/content/`, lesson diagrams): **CC BY-SA 4.0** — see

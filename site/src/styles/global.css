@@ -589,6 +589,72 @@ tbody tr:hover {
   font-size: 0.95rem;
 }
 
+/* ---------- Ads (src/components/AdSlot.astro) ---------- */
+
+.ad {
+  margin: 40px 0;
+  text-align: center;
+}
+
+.ad-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+/* Google had no ad for this slot: hide the label and the space */
+.ad:has(ins[data-ad-status='unfilled']) {
+  display: none;
+}
+
+.ad-placeholder div {
+  display: grid;
+  place-items: center;
+  min-height: 120px;
+  padding: 12px;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* Side rail: in the empty right margin of a lesson, sticky while scrolling; only where there is room */
+main {
+  position: relative;
+}
+
+.ad-rail {
+  display: none;
+  position: absolute;
+  top: 32px;
+  bottom: 72px;
+  left: calc(100% + 24px);
+  width: clamp(160px, calc((100vw - 860px) / 2 - 56px), 300px);
+}
+
+.ad-rail-inner {
+  position: sticky;
+  top: 90px;
+}
+
+.ad-rail .ad {
+  margin: 0;
+}
+
+.ad-rail .ad-placeholder div {
+  min-height: 600px;
+}
+
+@media (min-width: 1240px) {
+  .ad-rail {
+    display: block;
+  }
+}
+
 /* ---------- Footer ---------- */
 
 .site-footer {

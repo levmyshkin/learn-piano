@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import AdSlot from '@/components/AdSlot.astro';
 import { langFromParams, langStaticPaths } from '@/i18n/config';
 import { useTranslations } from '@/i18n/ui';
 import { localizePath, WORKOUT_PATH } from '@/i18n/utils';
@@ -24,7 +25,8 @@ const t = useTranslations(lang);
     🎹 {t.trainers.midiHint} <a href={localizePath(lang, MIDI_GUIDE_PATH)}>{t.trainers.midiGuide}</a>
   </p>
   {
-    trainers.map((trainer) => (
+    trainers.map((trainer, i) => (
+      <>
       <section class="card">
         <h2>{trainer.title[lang]}</h2>
         <p class="muted">
@@ -35,6 +37,8 @@ const t = useTranslations(lang);
           {t.trainers.open}
         </a>
       </section>
+      {(i === 3 || i === 9) && <AdSlot lang={lang} unit="list" />}
+      </>
     ))
   }
 </BaseLayout>

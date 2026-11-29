@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import AdSlot from '@/components/AdSlot.astro';
 import { langFromParams, langStaticPaths } from '@/i18n/config';
 import { useTranslations } from '@/i18n/ui';
 import { localizePath } from '@/i18n/utils';
@@ -20,6 +21,7 @@ const lessons = await getLessons(lang);
     t.levels.map((level, i) => {
       const levelLessons = lessons.filter((l) => l.entry.data.level === i);
       return (
+        <>
         <section class="card" id={`level-${i}`}>
           <h2>
             {t.lessons.level(i)}. {level.name}
@@ -40,6 +42,8 @@ const lessons = await getLessons(lang);
             <p class="muted">{t.lessons.comingSoon}</p>
           )}
         </section>
+        {(i === 1 || i === 3) && <AdSlot lang={lang} unit="list" />}
+        </>
       );
     })
   }
